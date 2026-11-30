@@ -929,7 +929,7 @@ LePharoRewriteSnippetElement >> safePatternVariableIn: aNode basedOn: aString [
 		withAllNodesDo: [ :each | (each isKindOf: GtPharoVariableNode) ifTrue: [ vars add: each variableName ] ].
 	current := aString.
 	index := 1.
-	[ vars includes: current ]
+	[ vars includesSameContentAs: current ]
 		whileTrue: [ current := aString , index printString.
 			index := index + 1 ].
 	^ current

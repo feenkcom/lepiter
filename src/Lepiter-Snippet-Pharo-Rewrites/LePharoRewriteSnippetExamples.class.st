@@ -92,6 +92,23 @@ LePharoRewriteSnippetExamples >> executeSearch [
 	^ scripter
 ]
 
+{ #category : #'examples - rewrites' }
+LePharoRewriteSnippetExamples >> safePatternVariableAvoidsPatternVariables [
+	"Converting to a pattern variable gives a name that the pattern does not use yet: its variable names are Symbols"
+
+	<gtExample>
+	<return: #ByteString>
+	| ast aName |
+	ast := GtPharoPatternParser
+			parse: 'foo bar: ``@any baz: 2'
+			startingAt: GtPharoPatternParser startingStateForMethodSequence.
+	aName := LePharoRewriteSnippetElement basicNew
+			safePatternVariableIn: ast
+			basedOn: '``@any'.
+	self assert: aName equals: '``@any1'.
+	^ aName
+]
+
 { #category : #examples }
 LePharoRewriteSnippetExamples >> scripterOnInitialExample [
 	<gtExample>
