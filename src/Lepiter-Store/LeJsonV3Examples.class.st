@@ -230,3 +230,22 @@ LeJsonV3Examples >> time [
 	self assert: object equals: time.
 	^ object
 ]
+
+{ #category : #examples }
+LeJsonV3Examples >> unknownSnippetTypeIsReadAsUnknownSnippet [
+	"A V3 snippet of a type the reader does not know is an unknown snippet when it has all the keys of a snippet: the keys of the
+	JSON are Strings, those of the snippet mapping Symbols"
+
+	<gtExample>
+	<return: #LeUnknownSnippet>
+	| map snippet |
+	map := GtStringContentDictionary new.
+	(LeSnippet leJsonV3AttributeMapping collect: #key) do: [ :each | map at: each asString put: nil ].
+	map
+		at: 'children' put: LeSnippets new;
+		at: 'uid' put: LeUID new;
+		at: '__type' put: 'someNewSnippet'.
+	snippet := LeJsonV3Reader new unknownSnippetTypeFrom: map.
+	self assert: snippet class equals: LeUnknownSnippet.
+	^ snippet
+]

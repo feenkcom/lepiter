@@ -30,7 +30,7 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 					with: [ spec repository: 'github://j-brant/SmaCC:/src' ];
 				baseline: 'JSONParser' with: [ spec repository: 'github://j-brant/SmaCC:/src' ];
 				baseline: 'Beacon'
-					with: [ spec repository: 'github://feenkcom/pharo-beacon:main/src' ];
+					with: [ spec repository: 'github://feenkcom/beacon-st:main/src' ];
 				baseline: 'JSONWebToken'
 					with: [ spec repository: 'github://feenkcom/JSONWebToken/source' ];
 				baseline: 'ZincHTTPComponentsRest'

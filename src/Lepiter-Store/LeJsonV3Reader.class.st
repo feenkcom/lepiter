@@ -120,7 +120,7 @@ LeJsonV3Reader >> unknownSnippetTypeFrom: map [
 	| children snippet |
 
 	"map is considered a snippet if it has all the keys of LeBlock"
-	((LeSnippet leJsonV3AttributeMapping collect: #key as: Set) difference: map keys) ifNotEmpty: 
+	((LeSnippet leJsonV3AttributeMapping collect: #key as: GtStringContentSet) difference: map keys) ifNotEmpty: 
 		[ self error: 'Unknown snippet type' ].
 
 	children := map at: #children.
