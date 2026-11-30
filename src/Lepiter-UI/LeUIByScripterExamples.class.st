@@ -497,6 +497,54 @@ LeUIByScripterExamples >> page50OfDatabaseWithManyPagesOfDifferentCreateTimesAnd
 	^ aScripter
 ]
 
+{ #category : #examples }
+LeUIByScripterExamples >> page50OfDatabaseWithManyPagesOfDifferentCreateTimesAndToC_DisplaySidebar_RemoveToCPage [
+	<gtExample>
+	<return: #BlScripter>
+	| aScripter aSidebar aDatabase aToCPage |
+	aScripter := self
+			page50OfDatabaseWithManyPagesOfDifferentCreateTimesAndToC_DisplaySidebar.
+	aSidebar := (aScripter element query // LeDatabaseSidebarTreeElement) anyOne.
+	aDatabase := aScripter model database.
+	aToCPage := aDatabase tableOfContents.
+
+	aScripter
+		doStep: [ :aStep | 
+			aStep
+				label: 'Select the table of contents in the sidebar';
+				block: [ aSidebar treeElement selectOne: 1 ] ].
+	aScripter assert
+		label: 'Assert the table of contents is selected';
+		value: [ :anElement | aSidebar selection pageModel ] equals: aToCPage;
+		play.
+
+	aScripter click
+		label: 'Click on the dropdown button';
+		// LePageActionTargetDropdownButtonId;
+		play.
+	aScripter menuStep
+		label: 'Click on the remove page menu item';
+		hoverMenuItemWithId: LePageRemoveActionId;
+		onPopover;
+		play.
+	aScripter click
+		label: 'Confirm page removal';
+		onPopover;
+		// LePageConfirmationActionId;
+		play.
+
+	aScripter assert
+		label: 'Assert the table of contents was removed';
+		value: [ :anElement | aDatabase tableOfContents ] equals: nil;
+		play.
+	aScripter assert
+		label: 'Assert the sidebar tree selection is empty';
+		value: [ :anElement | aSidebar treeElement selectedIndices isEmpty ]
+			equals: true;
+		play.
+	^ aScripter
+]
+
 { #category : #'examples - removed page' }
 LeUIByScripterExamples >> page50OfDatabaseWithManyPagesOfDifferentCreateTimes_DisplaySidebar [
 
