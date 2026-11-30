@@ -34,6 +34,22 @@ GtPythonCoderModelExamples >> pageVariablesSentAndReturned [
 ]
 
 { #category : #examples }
+GtPythonCoderModelExamples >> renamePageVariable [
+	"Renaming a page variable in a Pharo snippet renames it in the Python snippets of the page too; the name is a Symbol"
+
+	<gtExample>
+	<return: #GtPythonCoderModel>
+	| coder |
+	coder := GtPythonCoderModel new.
+	coder currentSourceString: 'x = x + 1
+y = x'.
+	coder renameImplicitTemporary: #x to: 'z'.
+	self assert: coder currentSourceString equals: 'z = z + 1
+y = z'.
+	^ coder
+]
+
+{ #category : #examples }
 GtPythonCoderModelExamples >> returnWithAssignment [
 	"Ensure that the python parser indicates the last statement in the script is a statement with the correct value"
 
