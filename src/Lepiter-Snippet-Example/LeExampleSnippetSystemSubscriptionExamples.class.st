@@ -69,7 +69,6 @@ LeExampleSnippetSystemSubscriptionExamples >> isPreviewCurrentAndDisplayedIn: an
 { #category : #'examples - model' }
 LeExampleSnippetSystemSubscriptionExamples >> modifyTemporaryExampleWithoutDisplayedSnippet [
 	<gtExample>
-	<after: #cleanUp>
 	<return: #LePage>
 	| aPage theAnnouncements |
 	aPage := self pageWithTemporaryExampleSnippet.
@@ -102,7 +101,6 @@ LeExampleSnippetSystemSubscriptionExamples >> pageWithExampleSnippetReferencing:
 { #category : #'examples - model' }
 LeExampleSnippetSystemSubscriptionExamples >> pageWithTemporaryClassSideExampleSnippet [
 	<gtExample>
-	<after: #cleanUp>
 	<return: #LePage>
 	self compileTemporaryClassSideExampleReturning: 42.
 	^ self pageWithExampleSnippetReferencing: self temporaryClass name , ' class'
@@ -111,7 +109,6 @@ LeExampleSnippetSystemSubscriptionExamples >> pageWithTemporaryClassSideExampleS
 { #category : #'examples - model' }
 LeExampleSnippetSystemSubscriptionExamples >> pageWithTemporaryExampleSnippet [
 	<gtExample>
-	<after: #cleanUp>
 	<return: #LePage>
 	self compileTemporaryExampleReturning: 42.
 	^ self pageWithExampleSnippetReferencing: self temporaryClass name
@@ -177,7 +174,6 @@ LeExampleSnippetSystemSubscriptionExamples >> scripterForPage: aPageBlock [
 { #category : #'examples - scripter' }
 LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryClassSideExampleSnippet [
 	<gtExample>
-	<after: #cleanUp>
 	<return: #BlScripter>
 	^ self scripterForPage: [ self pageWithTemporaryClassSideExampleSnippet ]
 ]
@@ -185,7 +181,6 @@ LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryClassSideExam
 { #category : #'examples - scripter' }
 LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryClassSideExampleSnippet_removeExampleClass [
 	<gtExample>
-	<after: #cleanUp>
 	<return: #BlScripter>
 	| aScripter |
 	aScripter := self scripterWithTemporaryClassSideExampleSnippet.
@@ -204,7 +199,6 @@ LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryClassSideExam
 { #category : #'examples - scripter' }
 LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryExampleSnippet [
 	<gtExample>
-	<after: #cleanUp>
 	<return: #BlScripter>
 	^ self scripterForPage: [ self pageWithTemporaryExampleSnippet ]
 ]
@@ -212,7 +206,6 @@ LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryExampleSnippe
 { #category : #'examples - scripter' }
 LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryExampleSnippet_addElementBack [
 	<gtExample>
-	<after: #cleanUp>
 	<return: #BlScripter>
 	| aScripter |
 	aScripter := self scripterWithTemporaryExampleSnippet_removeElement.
@@ -231,7 +224,6 @@ LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryExampleSnippe
 { #category : #'examples - scripter' }
 LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryExampleSnippet_modifyExample [
 	<gtExample>
-	<after: #cleanUp>
 	<return: #BlScripter>
 	| aScripter theAnnouncements |
 	aScripter := self scripterWithTemporaryExampleSnippet.
@@ -263,7 +255,6 @@ LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryExampleSnippe
 { #category : #'examples - scripter' }
 LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryExampleSnippet_modifyExampleWhileRemoved [
 	<gtExample>
-	<after: #cleanUp>
 	<return: #BlScripter>
 	| aScripter |
 	aScripter := self scripterWithTemporaryExampleSnippet_removeElement.
@@ -291,7 +282,6 @@ LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryExampleSnippe
 { #category : #'examples - scripter' }
 LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryExampleSnippet_removeElement [
 	<gtExample>
-	<after: #cleanUp>
 	<return: #BlScripter>
 	| aScripter |
 	aScripter := self scripterWithTemporaryExampleSnippet.
@@ -310,7 +300,6 @@ LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryExampleSnippe
 { #category : #'examples - scripter' }
 LeExampleSnippetSystemSubscriptionExamples >> scripterWithTemporaryExampleSnippet_removeExampleClass [
 	<gtExample>
-	<after: #cleanUp>
 	<return: #BlScripter>
 	| aScripter |
 	aScripter := self scripterWithTemporaryExampleSnippet.
@@ -332,7 +321,6 @@ LeExampleSnippetSystemSubscriptionExamples >> scripterWithTwoTemporaryExampleSni
 	not the preview of their previous view model until the requested update arrives"
 
 	<gtExample>
-	<after: #cleanUp>
 	<return: #BlScripter>
 	| aScripter |
 	aScripter := self
