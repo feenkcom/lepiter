@@ -48,6 +48,16 @@ LeDatabaseSidebarTreeElement >> expandSuchThat: aBlock [
 	self applyExpandSuchThat
 ]
 
+{ #category : #private }
+LeDatabaseSidebarTreeElement >> hasSelectedNavigationPage [
+	| aPageViewModel |
+	self hasSelection ifFalse: [ ^ false ].
+	aPageViewModel := self selection.
+	aPageViewModel class = LeContentViewModel ifTrue: [ ^ false ].
+	^ self treeElement selectedItems
+		anySatisfy: [ :aNode | aNode isForPage and: [ aNode page = aPageViewModel pageModel ] ]
+]
+
 { #category : #accessing }
 LeDatabaseSidebarTreeElement >> hasSelection [
 	^ navigationModel notNil and: [ navigationModel hasPage ]
@@ -161,6 +171,20 @@ LeDatabaseSidebarTreeElement >> onTreeSelectionChanged: aBrSelectionChanged [
 			self notifyListSelectionChangedTo: aNode value ] ]
 ]
 
+{ #category : #private }
+LeDatabaseSidebarTreeElement >> selectFallbackPageAt: aPreviousIndex [
+	| aTree |
+	aPreviousIndex ifNil: [ ^ self ].
+	aTree := self treeElement.
+	(aPreviousIndex min: aTree viewModel itemCount)
+		to: 1
+		by: -1
+		do: [ :anIndex | 
+			| aNode |
+			aNode := (aTree nodeAt: anIndex) value.
+			aNode isForPage ifTrue: [ ^ self notifyListSelectionChangedTo: aNode ] ]
+]
+
 { #category : #accessing }
 LeDatabaseSidebarTreeElement >> selection [
 	^ navigationModel page
@@ -222,10 +246,17 @@ LeDatabaseSidebarTreeElement >> updateSelection [
 
 { #category : #'private - updating' }
 LeDatabaseSidebarTreeElement >> updateTreeItems [
-	self treeElement
+	| aTree aPreviousIndex |
+	aTree := self treeElement.
+	aPreviousIndex := aTree selectedIndices
+			ifEmpty: [ nil ]
+			ifNotEmpty: [ :theIndices | theIndices first ].
+	aTree
 		items: self items
-		immediate: [ :aTreeNode | 
-			self childrenBlock value: aTreeNode ].
+		immediate: [ :aTreeNode | self childrenBlock value: aTreeNode ].
 	self applyExpandSuchThat.
-	self updateSelection.
+	self hasSelection
+		ifTrue: [ self updateSelection ]
+		ifFalse: [ self selectFallbackPageAt: aPreviousIndex ].
+	self hasSelectedNavigationPage ifFalse: [ aTree deselectAll ]
 ]
