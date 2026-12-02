@@ -27,7 +27,8 @@ LeFileReferenceAnnotationStylerExamples >> assertForegroundOfText: text hasColor
 	foregroundAttribute := attributes
 			detect: [ :each | each class = BlTextForegroundAttribute ]
 			ifNone: [ self assert: false description: 'Missing foreground attribute' ].
-	textColor := foregroundAttribute paint.
+	textColor := foregroundAttribute paint
+			blocResolveColorForTheme: BrGlamorousLightTheme new.
 	self assert: textColor equals: expectedColor
 ]
 

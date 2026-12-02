@@ -9,8 +9,8 @@ LePlainTextCoderSnippetElementWithRustTextEditorStencil >> create [
 	<return: #BlElement>
 	^ self basicElement
 		initializeEditorElement: (GtTextEditorElement new
-				defaultFont: BlTheme default editor defaultCodeFont;
-				defaultForeground: Color black;
+				defaultFont: BlTheme default editor defaultTextFont;
+				defaultForeground: BlTheme default editor defaultTextForeground;
 				in: [ :anEditor | anEditor privateEditorHandle enableInMemoryCommandsRecorder ];
 				yourself)
 ]

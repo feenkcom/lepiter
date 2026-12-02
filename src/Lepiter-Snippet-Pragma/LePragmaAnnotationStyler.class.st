@@ -51,10 +51,11 @@ LePragmaAnnotationStyler >> snippetViewModel [
 LePragmaAnnotationStyler >> styleAnnotation: aPragmaAnnotation [
 	| aLinkColor |
 	aLinkColor := (self pragmaExists: aPragmaAnnotation)
-		ifTrue: [ BrGlamorousColors textMarkupColor ]
-		ifFalse: [ BrGlamorousColors linkWithErrorColor ].
-	(self text from: aPragmaAnnotation parent startPosition to: aPragmaAnnotation parent stopPosition)
-		foreground: aLinkColor
+			ifTrue: [ self composite styler theme markup foreground ]
+			ifFalse: [ self composite styler theme link errorColor ].
+	(self text
+		from: aPragmaAnnotation parent startPosition
+		to: aPragmaAnnotation parent stopPosition) foreground: aLinkColor
 ]
 
 { #category : #styling }

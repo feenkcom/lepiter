@@ -82,6 +82,34 @@ LeSnippetStylerVisitorExamples >> boldDelimitersAreHiddenInitially [
 ]
 
 { #category : #examples }
+LeSnippetStylerVisitorExamples >> codeSpansUseThemeCodeFont [
+	<gtExample>
+	<return: #BlText>
+	| aTheme aCodeFont aSource aText aStyler |
+	aTheme := BrGlamorousDarkTheme new.
+	aCodeFont := BlFont new
+			familyName: 'Menlo';
+			fontSize: 23;
+			yourself.
+	aTheme editor defaultCodeFont: aCodeFont.
+	aSource := 'Some `inlineCode` here.', String lf, String lf, '```text', String lf, 'fencedCode', String lf, '```'.
+	aText := aSource asRopedText.
+	aText defaultFont: aTheme editor defaultTextFont.
+	aStyler := LeSnippetStyler new
+			snippetViewModel: LeTextSnippet new asSnippetViewModel;
+			yourself.
+	aStyler privateStyle: aText.
+	#('inlineCode' 'fencedCode') do: [ :aMarker |
+		| aStyle |
+		aStyle := BlTextFontAndStyleBuilder new.
+		(aText attributesAt: (aSource findString: aMarker)) do: [ :anAttribute |
+			anAttribute applyOnFontAndStyleBuilder: aStyle theme: aTheme ].
+		self assert: aStyle resolvedFontFamilyName equals: aCodeFont familyName.
+		self assert: aStyle resolvedFontSize value equals: aCodeFont fontSize value ].
+	^ aText
+]
+
+{ #category : #examples }
 LeSnippetStylerVisitorExamples >> doubleBacktickCodeDelimitersAreHiddenInitially [
 	<gtExample>
 	<return: #BlText>

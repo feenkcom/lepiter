@@ -57,9 +57,11 @@ LeWordAnnotationStyler >> snippetViewModel [
 LeWordAnnotationStyler >> styleAnnotation: aWordAnnotation [
 	| aLinkColor |
 	aLinkColor := aWordAnnotation hasWordSpecified
-		ifTrue: [ BrGlamorousColors textMarkupColor ]
-		ifFalse: [ BrGlamorousColors linkWithErrorColor ].
-	(self text from: aWordAnnotation parent startPosition to: aWordAnnotation parent stopPosition) foreground: aLinkColor
+			ifTrue: [ self composite styler theme markup foreground ]
+			ifFalse: [ self composite styler theme link errorColor ].
+	(self text
+		from: aWordAnnotation parent startPosition
+		to: aWordAnnotation parent stopPosition) foreground: aLinkColor
 ]
 
 { #category : #private }

@@ -103,9 +103,10 @@ LeObjectReferenceAnnotationStyler >> snippetViewModel [
 LeObjectReferenceAnnotationStyler >> styleAnnotation: anObjectAnnotation [
 	| aLinkColor |
 	aLinkColor := (self objectExists: anObjectAnnotation)
-				ifTrue: [BrGlamorousColors textMarkupColor]
-				ifFalse: [BrGlamorousColors linkWithErrorColor].
-	(self text from: anObjectAnnotation parent startPosition
+			ifTrue: [ self composite styler theme markup foreground ]
+			ifFalse: [ self composite styler theme link errorColor ].
+	(self text
+		from: anObjectAnnotation parent startPosition
 		to: anObjectAnnotation parent stopPosition) foreground: aLinkColor
 ]
 

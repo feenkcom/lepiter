@@ -46,7 +46,7 @@ LeSymbolAnnotationStyler >> styleAnnotation: aSymbolAnnotation [
 	(self text
 		from: aSymbolAnnotation parent startPosition
 		to: aSymbolAnnotation parent stopPosition)
-		foreground: BrGlamorousColors textMarkupColor
+		foreground: self composite styler theme markup foreground
 ]
 
 { #category : #private }

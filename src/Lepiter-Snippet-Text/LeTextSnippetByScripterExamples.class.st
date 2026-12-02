@@ -410,18 +410,19 @@ LeTextSnippetByScripterExamples >> insertPageRemoteLink [
 				assertStep: [ :s | 
 					s
 						label: 'Page Two link is valid';
-						value: [ :aText | 
-								aText iterator
-									detectAttribute: [ :each | each class = BlTextForegroundAttribute ]
-									ifFound: [ :that | that paint ]
-									ifNone: [ nil ] ]
-							equals: [ BrGlamorousColors linkColor ];
+						value: [ :aLabel | 
+								aLabel text iterator
+									detectAttribute: [ :each | each isKindOf: BlTextForegroundAttribute ]
+									ifFound: [ :anAttribute | 
+										(anAttribute paint blocResolveColorForTheme: aLabel theme)
+											= (aLabel theme link color blocResolveColorForTheme: aLabel theme) ]
+									ifNone: [ false ] ]
+							equals: true;
 						in: [ :theStep | LeUIByScripterExamples targetPageInfiniteElement: theStep ];
 						onChildAt: 1;
 						id: GtSourceCoderEditorId;
 						onBreadthFirstChildOfClass: BrButton;
-						/ #label;
-						onChildFromMessage: #text ] ].
+						/ #label ] ].
 
 	^ aScripter
 ]

@@ -70,30 +70,38 @@ LeSnippetStylerVisitor class >> textLinkButtonPadding: additionalPadding margin:
 LeSnippetStylerVisitor class >> textLinkButtonPadding: additionalPadding margin: additionalMargin valid: isValid [
 	"Answer a button used for in-text links in Lepiter.
 	This sets a common font, size, color and style for the button"
-	| color button |
 
+	| button aLabelAptitude |
 	button := BrButton new.
 	button connector beVisualSource.
-
-	color := isValid 
-		ifTrue: [ BrGlamorousColors linkColor ]
-		ifFalse: [ BrGlamorousColors linkWithErrorColor ].
-
-	button 
-		addAptitude: (BrGlamorousButtonLabelAptitude new 
-			defaultColor: color;
-			hoveredColor: color muchDarker);
+	aLabelAptitude := BrGlamorousButtonLabelAptitude new.
+	isValid
+		ifTrue: [ aLabelAptitude
+				defaultColor: button theme link color;
+				hoveredColor: button theme link hoveredColor ]
+		ifFalse: [ aLabelAptitude
+				defaultColor: button theme link errorColor;
+				hoveredColor: button theme link hoveredErrorColor ].
+	button
+		addAptitude: aLabelAptitude;
 		placeholderAlignment: #alignBottom;
-		padding: (BlInsets top: 0 left: 0 bottom: -1 right: 0) + additionalPadding;
-		margin: (BlInsets top: 0 left: 0 bottom: 0 right: 0) + additionalMargin;
+		padding: (BlInsets
+				top: 0
+				left: 0
+				bottom: -1
+				right: 0) + additionalPadding;
+		margin: (BlInsets
+				top: 0
+				left: 0
+				bottom: 0
+				right: 0) + additionalMargin;
 		icon: BrGlamorousVectorIcons inspect;
 		beNoneSize;
 		layout: BlLinearLayout horizontal;
-		constraintsDo: [ :c |
+		constraintsDo: [ :c | 
 			c horizontal fitContent.
-			c vertical fitContent. ].
+			c vertical fitContent ].
 	^ button
-
 ]
 
 { #category : #accessing }
@@ -478,11 +486,11 @@ LeSnippetStylerVisitor >> styleCode: aCodeNode size: anInteger [
 	aSubText := self text from: aCodeNode startPosition to: aCodeNode stopPosition.
 
 	self isNewFluentStylableAPI
-		ifTrue: [ aSubText glamorousCodeFont.
+		ifTrue: [ aSubText defaultFont: self styler theme editor defaultCodeFont.
 			aSubText hideMarkupLeft: 1 right: 1.
 			^ self ].
 
-	aSubText glamorousCodeFont.
+	aSubText defaultFont: self styler theme editor defaultCodeFont.
 	self
 		styleAutoHiding: aLeft
 		and: aRight
@@ -494,7 +502,7 @@ LeSnippetStylerVisitor >> styleCodeBlock: aCodeNode [
 	aCodeNode isForSmalltalk
 		ifTrue: [ self styleSmalltalkCodeBlock: aCodeNode ].
 	(self text from: aCodeNode startPosition to: aCodeNode stopPosition)
-		glamorousCodeFont.
+		defaultFont: self styler theme editor defaultCodeFont.
 	"self
 		styleAutoHiding: (aCodeNode startPosition to: aCodeNode code startPosition - 1)
 		and: (aCodeNode code stopPosition + 1 to: aCodeNode stopPosition)
@@ -538,20 +546,22 @@ LeSnippetStylerVisitor >> styleExternalLink: anExternalLink [
 			to: anExternalLink stopPosition.
 	urlString := anExternalLink url.
 	isValid := self isValidLink: urlString.
+	self styleLinkText: linkText valid: isValid.
 
 	self isNewFluentStylableAPI
 		ifTrue: [ | urlUtility aPreviewText color |
 			urlUtility := self resolveUrl: urlString.
 			anExternalLink attributes at: #urlUtility put: urlUtility.
 			color := isValid
-					ifTrue: [ BrGlamorousColors linkColor ]
-					ifFalse: [ BrGlamorousColors linkWithErrorColor ].
-			aPreviewText := anExternalLink displayLabel asRopedText foreground: color.
+					ifTrue: [ self styler theme link color ]
+					ifFalse: [ self styler theme link errorColor ].
+			aPreviewText := anExternalLink displayLabel asRopedText
+					defaultFont: self styler theme editor defaultTextFont;
+					foreground: color.
 
 			linkText previewAsText: aPreviewText.
 			^ self ].
 
-	self styleLinkText: linkText valid: isValid.
 	self styleAutoHiding: anExternalLink sourceInterval text: linkText.
 	self styleExternalLinkButton: anExternalLink text: linkText
 ]
@@ -691,12 +701,13 @@ LeSnippetStylerVisitor >> styleLinkButton: aLink text: aSubText [
 { #category : #'private - styling' }
 LeSnippetStylerVisitor >> styleLinkText: aSubText valid: hasValidTarget [
 	"Set the colour of the source markup text"
+
 	| aColor |
 	aColor := hasValidTarget
-		ifTrue: [ BrGlamorousColors textMarkupColor ]
-		ifFalse: [ BrGlamorousColors linkWithErrorColor ].
-	
-	aSubText foreground: aColor.
+			ifTrue: [ self styler theme markup foreground ]
+			ifFalse: [ self styler theme link errorColor ].
+
+	aSubText foreground: aColor
 ]
 
 { #category : #'private - styling' }
@@ -751,12 +762,15 @@ LeSnippetStylerVisitor >> styleOpenExternalLinkButton: aLink text: aSubText [
 			aLink attributes at: #urlUtility put: urlUtility.
 			button := self class
 					textLinkButtonPadding: aTBrTextEditorTextualPiece wordPadding
-					margin: aTBrTextEditorTextualPiece wordMargin.
+					margin: aTBrTextEditorTextualPiece wordMargin
+					valid: urlUtility isValid.
 			oldLook := button aptitude.
 			button
 				id: #'lepiter--external-link';
 				removeAptitude: oldLook;
-				addAptitude: (BrGlamorousButtonLabelAndIconAptitude new defaultColor: oldLook defaultColor);
+				addAptitude: (BrGlamorousButtonLabelAndIconAptitude new
+						defaultColor: oldLook defaultColor;
+						hoveredColor: oldLook hoveredColor);
 				addAptitude: (BrGlamorousWithExplicitTooltipAptitude text: aLink url asString asRopedText);
 				icon: BrGlamorousVectorIcons link;
 				label: aLink displayLabel;
@@ -934,7 +948,7 @@ LeSnippetStylerVisitor >> visitTable: aTable [
 	| sourceText |
 	self showMarkup ifTrue: [ ^ self visitContent: aTable ].
 	sourceText := text from: aTable startPosition to: aTable stopPosition.
-	sourceText glamorousCodeFont.
+	sourceText defaultFont: self styler theme editor defaultCodeFont.
 	self styleAutoHiding: aTable sourceInterval text: sourceText.
 	(text from: aTable stopPosition to: aTable stopPosition)
 		attribute: (BrTextAdornmentDynamicAttribute new

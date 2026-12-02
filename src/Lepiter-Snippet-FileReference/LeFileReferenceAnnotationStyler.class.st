@@ -52,13 +52,17 @@ LeFileReferenceAnnotationStyler >> snippetViewModel [
 { #category : #styling }
 LeFileReferenceAnnotationStyler >> styleAnnotation: anAnnotation [
 	| aLinkColor |
-	anAnnotation pathArgument ifNil: [
-		aLinkColor := BrGlamorousColors linkWithErrorColor.
-		(self text from: anAnnotation parent startPosition to: anAnnotation parent stopPosition) foreground: aLinkColor.
-		^ self ].
+	anAnnotation pathArgument
+		ifNil: [ aLinkColor := self composite styler theme link errorColor.
+			(self text
+				from: anAnnotation parent startPosition
+				to: anAnnotation parent stopPosition) foreground: aLinkColor.
+			^ self ].
 
-	(self text from: anAnnotation parent startPosition to: anAnnotation parent stopPosition)
-		foreground: BrGlamorousColors textMarkupColor
+	(self text
+		from: anAnnotation parent startPosition
+		to: anAnnotation parent stopPosition)
+		foreground: self composite styler theme markup foreground
 ]
 
 { #category : #styling }

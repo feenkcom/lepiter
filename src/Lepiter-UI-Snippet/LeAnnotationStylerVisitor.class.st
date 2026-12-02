@@ -209,10 +209,10 @@ LeAnnotationStylerVisitor >> sourceDirectory [
 
 { #category : #styling }
 LeAnnotationStylerVisitor >> styleAnnotationWithMarkup: anAnnotation [
-	self utility
-		subtleMarkupsInText: self text
-		start: anAnnotation parent startPosition
-		stop: anAnnotation parent stopPosition
+	(self text
+		from: anAnnotation parent startPosition
+		to: anAnnotation parent stopPosition)
+		foreground: self styler theme markup foreground
 ]
 
 { #category : #styling }
@@ -303,7 +303,7 @@ LeAnnotationStylerVisitor >> styleButton: anAnnotation for: object defaultLabel:
 				button := LeSnippetStylerVisitor
 						textLinkButtonPadding: (BlInsets top: 2)
 						margin: BlInsets empty.
-				button aptitude glamorousCodeFont.
+				button aptitude defaultFont: button theme editor defaultCodeFont.
 				
 				anAnnotation hasContextMenuModel ifTrue: [
 					button addAptitude: (BrGlamorousWithExplicitContextMenuAptitude new 
@@ -357,66 +357,64 @@ LeAnnotationStylerVisitor >> styleButton: anAnnotation for: object withTool: aBl
 { #category : #styling }
 LeAnnotationStylerVisitor >> styleButton: anAnnotation forValuable: aValuable defaultLabel: aLabelBlock withTool: aBlock [
 	"Style the buttons for gtClass and gtMethod annotations"
-	| attribute anId |
 
-	anAnnotation isDefined
-		ifFalse: [ ^ self ].
-		
-	anId := LeTextSnippetAttributeLabelElementId indexed: self nextUniqueId. 
-		
+	| attribute anId |
+	anAnnotation isDefined ifFalse: [ ^ self ].
+
+	anId := LeTextSnippetAttributeLabelElementId indexed: self nextUniqueId.
+
 	attribute := GtButtonAttribute new
-		beAppend;
-		stencil: [
-			| button |
-			button := LeSnippetStylerVisitor 
-				textLinkButtonPadding: (BlInsets top: 2) 
-				margin: BlInsets empty.
-			button aptitude glamorousCodeFont.
-			button
-				id: anId;
-				beSmallSize;
-				label: '?';
-				enabled: false.
-				
-			button withAsyncFutureDo: [ :anElementFuture | 
-				anElementFuture
-					whenPending: [ :theButton |
-						button 
-							label: '?';
-							enabled: false ];
-					whenError: [ :theButton :anError |
-						| aLabel |
-						aLabel := (anError messageText ifEmpty: [ anError printString ]) asRopedText.
-						aLabel foreground: BrGlamorousColors errorBackgroundColor.
-						theButton label: aLabel.
-						theButton action: [ :aButton | aButton phlow spawnObject: anError ].
-						theButton enabled: true.
-					];
-					whenSuccess: [ :theButton :anObject | 
-						| aLabel |
-						aLabel := anObject
-							ifNil: [ anAnnotation nameNode
-									ifNil: [ '' ]
-									ifNotNil: [ :aName | (aName value ifNil: [ aName ]) source ] ]
-							ifNotNil: [ :theObject | 
-								anAnnotation labelNode
-									ifNil: [ aLabelBlock value: theObject ]
-									ifNotNil: [ :node | node labelFor: theObject ] ].
-						theButton label: aLabel.
-						
-						theButton action: [ :aButton | aButton phlow spawnTool: (aBlock cull: aButton) ].
-						theButton enabled: true
-					].
-					
-					anElementFuture future: aValuable asAsyncFuture flatten.
-				].
-				
-			button ].
+			beAppend;
+			stencil: [ | button |
+				button := LeSnippetStylerVisitor
+						textLinkButtonPadding: (BlInsets top: 2)
+						margin: BlInsets empty.
+				button aptitude defaultFont: button theme editor defaultCodeFont.
+				button
+					id: anId;
+					beSmallSize;
+					label: '?';
+					enabled: false.
+
+				button
+					withAsyncFutureDo: [ :anElementFuture | 
+						anElementFuture
+							whenPending: [ :theButton | 
+								button
+									label: '?';
+									enabled: false ];
+							whenError: [ :theButton :anError | 
+								| aLabel |
+								aLabel := (anError messageText ifEmpty: [ anError printString ])
+										asRopedText.
+								aLabel foreground: theButton theme status errorTextForeground.
+								theButton label: aLabel.
+								theButton action: [ :aButton | aButton phlow spawnObject: anError ].
+								theButton enabled: true ];
+							whenSuccess: [ :theButton :anObject | 
+								| aLabel |
+								aLabel := anObject
+										ifNil: [ anAnnotation nameNode
+												ifNil: [ '' ]
+												ifNotNil: [ :aName | (aName value ifNil: [ aName ]) source ] ]
+										ifNotNil: [ :theObject | 
+											anAnnotation labelNode
+												ifNil: [ aLabelBlock value: theObject ]
+												ifNotNil: [ :node | node labelFor: theObject ] ].
+								theButton label: aLabel.
+
+								theButton
+									action: [ :aButton | aButton phlow spawnTool: (aBlock cull: aButton) ].
+								theButton enabled: true ].
+
+						anElementFuture future: aValuable asAsyncFuture flatten ].
+
+				button ].
 
 	self text
 		attribute: attribute
 		from: anAnnotation parent startPosition
-		to: anAnnotation parent stopPosition.
+		to: anAnnotation parent stopPosition
 ]
 
 { #category : #styling }
@@ -523,13 +521,11 @@ LeAnnotationStylerVisitor >> styleLinkButton: aLink text: aSubText [
 { #category : #styling }
 LeAnnotationStylerVisitor >> styleName: aClassAnnotation [
 	| nameNode aLinkColor |
-
-	(nameNode := aClassAnnotation nameNode)
-		ifNil: [ ^ self ].
+	(nameNode := aClassAnnotation nameNode) ifNil: [ ^ self ].
 
 	aLinkColor := nameNode isDefined
-		ifTrue: [ BrGlamorousColors textMarkupColor ]
-		ifFalse: [ BrGlamorousColors linkWithErrorColor ].
+			ifTrue: [ self styler theme markup foreground ]
+			ifFalse: [ self styler theme link errorColor ].
 
 	(self text from: nameNode startPosition to: nameNode stopPosition)
 		foreground: aLinkColor
@@ -538,20 +534,16 @@ LeAnnotationStylerVisitor >> styleName: aClassAnnotation [
 { #category : #styling }
 LeAnnotationStylerVisitor >> styleTag: aPackageAnnotation [
 	| nameNode aLinkColor tagNode |
+	(nameNode := aPackageAnnotation nameNode) ifNil: [ ^ self ].
 
-	(nameNode := aPackageAnnotation nameNode)
-		ifNil: [ ^ self ].
-
-	(tagNode := aPackageAnnotation tagNode)
-		ifNil: [ ^ self ].
+	(tagNode := aPackageAnnotation tagNode) ifNil: [ ^ self ].
 
 	aLinkColor := (tagNode isDefinedIn: nameNode imageObject)
-		ifTrue: [ BrGlamorousColors textMarkupColor ]
-		ifFalse: [ BrGlamorousColors linkWithErrorColor ].
+			ifTrue: [ self styler theme markup foreground ]
+			ifFalse: [ self styler theme link errorColor ].
 
 	(self text from: tagNode startPosition to: tagNode stopPosition)
-		foreground: aLinkColor.
-		
+		foreground: aLinkColor
 ]
 
 { #category : #accessing }
@@ -675,35 +667,34 @@ LeAnnotationStylerVisitor >> visitPageAnnotation: aPageAnnotation [
 { #category : #visiting }
 LeAnnotationStylerVisitor >> visitTodoAnnotation: aTodoAnnotation [
 	self visitAnnotation: aTodoAnnotation.
-	(self text from: aTodoAnnotation parent startPosition to: aTodoAnnotation parent stopPosition)
-		appendingAdornment:
-			[ :aTBrTextEditorTextualPiece :anEditorElement | 
+	(self text
+		from: aTodoAnnotation parent startPosition
+		to: aTodoAnnotation parent stopPosition)
+		appendingAdornment: [ :aTBrTextEditorTextualPiece :anEditorElement | 
 			| checkbox |
-			checkbox := (BrCheckbox new)
-				margin: (BlInsets top: 3 left: 2);
-				aptitude: BrGlamorousCheckboxAptitude;
-				checked: aTodoAnnotation isCompleted;
-				whenCheckedDo: [ self markCompleted: aTodoAnnotation ];
-				whenUncheckedDo: [ self markUncompleted: aTodoAnnotation ];
-				beSmallSize.
+			checkbox := BrCheckbox new
+					margin: (BlInsets top: 3 left: 2);
+					aptitude: BrGlamorousCheckboxAptitude;
+					checked: aTodoAnnotation isCompleted;
+					whenCheckedDo: [ self markCompleted: aTodoAnnotation ];
+					whenUncheckedDo: [ self markUncompleted: aTodoAnnotation ];
+					beSmallSize.
 			aTodoAnnotation label
 				ifNil: [ checkbox ]
-				ifNotNil:
-					[ :text | 
+				ifNotNil: [ :text | 
 					| button |
 					button := BrButton new.
 					button
-						addAptitude:
-								((BrGlamorousButtonLabelAptitude new)
-										defaultColor: BrGlamorousColors textMarkupColor;
-										hoveredColor: BrGlamorousColors textMarkupColor muchDarker);
+						addAptitude: (BrGlamorousButtonLabelAptitude new
+								defaultColor: button theme markup foreground;
+								hoveredColor: button theme button hoveredTextColor);
 						padding: aTBrTextEditorTextualPiece wordPadding;
 						margin: (BlInsets top: -1) + aTBrTextEditorTextualPiece wordMargin;
 						layout: BlLinearLayout horizontal;
 						fitContent;
 						label: text.
 					button action: [ :aButton | checkbox checked: checkbox isChecked not ].
-					(BrHorizontalPane new)
+					BrHorizontalPane new
 						margin: (BlInsets top: -1);
 						fitContent;
 						addChild: checkbox;
