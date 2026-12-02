@@ -311,7 +311,6 @@ LeAnnotationStylerVisitor >> styleButton: anAnnotation for: object defaultLabel:
 				
 				button
 					id: anId;
-					beSmallSize;
 					label: label;
 					action: [ :aButton | aButton phlow spawnTool: (aBlock cull: aButton) ].
 

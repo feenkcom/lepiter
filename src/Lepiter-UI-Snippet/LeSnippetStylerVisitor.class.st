@@ -71,17 +71,18 @@ LeSnippetStylerVisitor class >> textLinkButtonPadding: additionalPadding margin:
 	"Answer a button used for in-text links in Lepiter.
 	This sets a common font, size, color and style for the button"
 
-	| button aLabelAptitude |
+	| button aLabelAptitude aLinkTheme |
 	button := BrButton new.
 	button connector beVisualSource.
 	aLabelAptitude := BrGlamorousButtonLabelAptitude new.
+	aLinkTheme := aLabelAptitude theme link.
 	isValid
 		ifTrue: [ aLabelAptitude
-				defaultColor: button theme link color;
-				hoveredColor: button theme link hoveredColor ]
+				defaultColor: aLinkTheme color;
+				hoveredColor: aLinkTheme hoveredColor ]
 		ifFalse: [ aLabelAptitude
-				defaultColor: button theme link errorColor;
-				hoveredColor: button theme link hoveredErrorColor ].
+				defaultColor: aLinkTheme errorColor;
+				hoveredColor: aLinkTheme hoveredErrorColor ].
 	button
 		addAptitude: aLabelAptitude;
 		placeholderAlignment: #alignBottom;
