@@ -239,12 +239,6 @@ LepiterConstants class >> icebergFileAnnotationName [
 	^ #icebergFile
 ]
 
-{ #category : #files }
-LepiterConstants class >> icebergRepositoriesLocation [
-	<return: #FileReference>
-	^ GtResourcesUtility default repositoriesLocation
-]
-
 { #category : #ui }
 LepiterConstants class >> infoButtonIcon [
 	^ BrGlamorousVectorIcons inspect

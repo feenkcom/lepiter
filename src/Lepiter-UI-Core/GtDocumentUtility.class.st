@@ -117,7 +117,7 @@ GtDocumentUtility class >> icebergFileReferenceFrom: aString [
 	aFile := aFile exists ifTrue: [ ^ aFile ].
 	aFile := GtFileUtility
 		fileReferenceOfFileName: aString
-		relativeTo: self constants icebergRepositoriesLocation.
+		relativeTo: IceLibgitRepository repositoriesLocation.
 	aFile := aFile exists ifTrue: [ ^ aFile ].
 	aFile := GtFileUtility
 		fileReferenceOfFileName: aString

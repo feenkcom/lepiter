@@ -92,7 +92,7 @@ GtPythonCoderModel >> computeAst: theSourceString [
 { #category : #'api - ast' }
 GtPythonCoderModel >> implicitVariableReferencesTo: aString do: aBlock [
 	self astSync withAllNodesOfType: PyVariableExpressionNode do: [ :node | 
-		node nameToken source = aString ifTrue: [ aBlock value: node ] ]
+		(node nameToken source sameContentAs: aString) ifTrue: [ aBlock value: node ] ]
 ]
 
 { #category : #initialize }

@@ -86,7 +86,7 @@ GtJavaScriptCoderModel >> computeAst: theSourceString [
 { #category : #'api - ast' }
 GtJavaScriptCoderModel >> implicitVariableReferencesTo: aString do: aBlock [
 	self astSync allNodesOfType: JSNameExpressionNode do: [ :node | 
-		node name source = aString ifTrue: [ 
+		(node name source sameContentAs: aString) ifTrue: [ 
 			(node parent isKindOf: JSVariableDeclarationNode)
 				ifTrue: [ ^ self ]
 				ifFalse: [ aBlock value: node ] ] ]
