@@ -7,39 +7,38 @@ The snippet toolbar is taken into account when calculating the height of a snipp
 Class {
 	#name : #LeSnippetExpandableAptitude,
 	#superclass : #LeSnippetWithToolbarAptitude,
+	#instVars : [
+		'shadowAptitude'
+	],
 	#category : #'Lepiter-UI-Snippet-Looks'
 }
 
 { #category : #private }
-LeSnippetExpandableAptitude >> visuallyFocus [
+LeSnippetExpandableAptitude >> showShadowWithColor: aColor [
 	| aTheme |
-	super visuallyFocus.
 	aTheme := snippetContainer theme.
+	shadowAptitude ifNil: [ shadowAptitude := BrShadowAptitude new ].
+	shadowAptitude color: (aColor blocResolveColorForTheme: aTheme).
 	snippetContainer
-		effect: (BlGaussianShadowEffect
-				color: aTheme default primaryShadowColor
-				width: 2
-				offset: 0 @ 1);
+		addAptitude: shadowAptitude;
 		background: aTheme default contentBackground
 ]
 
 { #category : #private }
+LeSnippetExpandableAptitude >> visuallyFocus [
+	super visuallyFocus.
+	self showShadowWithColor: snippetContainer theme default primaryShadowColor
+]
+
+{ #category : #private }
 LeSnippetExpandableAptitude >> visuallyHover [
-	| aTheme |
 	super visuallyHover.
-	aTheme := snippetContainer theme.
-	snippetContainer
-		effect: (BlGaussianShadowEffect
-				color: aTheme default defaultShadowColor
-				width: 2
-				offset: 0 @ 1);
-		background: aTheme default contentBackground
+	self showShadowWithColor: snippetContainer theme default defaultShadowColor
 ]
 
 { #category : #private }
 LeSnippetExpandableAptitude >> visuallyUnfocusAndUnhover [
 	super visuallyUnfocusAndUnhover.
-
-	snippetContainer effect: BlNullEffect new.
+	shadowAptitude ifNotNil: [ snippetContainer removeAptitude: shadowAptitude ].
 	snippetContainer background: Color transparent
 ]

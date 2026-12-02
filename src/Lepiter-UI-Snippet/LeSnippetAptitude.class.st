@@ -46,6 +46,14 @@ Class {
 	#category : #'Lepiter-UI-Snippet-Looks'
 }
 
+{ #category : #'instance creation' }
+LeSnippetAptitude class >> newPlusElement [
+	<return: #BlElement>
+	^ GtInspectorRoundButtonStencil small asElement
+		icon: BrGlamorousVectorIcons add asElement;
+		yourself
+]
+
 { #category : #'private - bottom toolbar' }
 LeSnippetAptitude >> bottomToolbarMargin [
 	^ -8
@@ -255,9 +263,7 @@ LeSnippetAptitude >> newAddSnippetDropdown [
 { #category : #'instance creation' }
 LeSnippetAptitude >> newPlusElement [
 	<return: #BlElement>
-	^ GtInspectorRoundButtonStencil small asElement
-		icon: BrGlamorousVectorIcons add asElement;
-		yourself
+	^ self class newPlusElement
 ]
 
 { #category : #'private - event management' }

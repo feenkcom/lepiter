@@ -28,38 +28,54 @@ LePageEditableTitleElement >> acceptPageTitleWith: aString [
 	self pageViewModel pageTitle: aString
 ]
 
+{ #category : #private }
+LePageEditableTitleElement >> addTitleShadowTo: aStyle color: aColor [
+	| aShadow |
+	aShadow := BrShadowAptitude new
+			color: (aColor blocResolveColorForTheme: titleElement theme);
+			yourself.
+	aStyle
+		do: [ titleElement addAptitude: aShadow ]
+		after: [ titleElement removeAptitude: aShadow ]
+]
+
 { #category : #initialization }
 LePageEditableTitleElement >> createAddButton [
 	| aButton |
 	aButton := self plusButton
-		elevation: (BlRelativeElevation elevation: 20);
-		constraintsDo: [ :c | 
-			c ignoreByLayout.
-			c ignored horizontal alignCenter.
-			c ignored vertical alignBottom ];
-		visibility: BlVisibility hidden;
-		addAptitude: (BrGlamorousWithExplicitDropdownAptitude
-				handle: [ self plusButton
-						aptitude: BrIconAptitude;
-						background: BrGlamorousColors secondaryHeaderBackgroundColor ]
-				content: [ GtSpotterDropdownButtonStencil new
-						valuable: (LeContextMenuSpotterStart new database: pageViewModel database);
-						extent: [ 300 @ 400 ];
-						spotterModelDo: [ :aSpotter | 
-							aSpotter hidePreview.
-							aSpotter announcer weak
-								when: GtSpotterExitAnnouncement
-								send: #onSpotterExitAnnouncement:
-								to: self ];
-						objectActOn: [ :anActOnEvent :aMenuItem :theButton | 
-							self pageViewModel pageModel addSnippet: aMenuItem asSnippet beforeIndex: 1.
-							self titleElement requestFocus.	"ideally the new snippet would gain focus here"
-							anActOnEvent beActed ];
-						spotterElementFor: aButton ]
-				containerDo: [ :aMenuContainer | 
-					aMenuContainer background: BrGlamorousColors secondaryHeaderBackgroundColor ])
-				doNotHideWidget.
-				
+			elevation: (BlRelativeElevation elevation: 20);
+			constraintsDo: [ :c | 
+				c ignoreByLayout.
+				c ignored horizontal alignCenter.
+				c ignored vertical alignBottom ];
+			visibility: BlVisibility hidden;
+			addAptitude: (BrGlamorousWithExplicitDropdownAptitude
+					handle: [ self plusButton
+							aptitude: BrGlamorousButtonIconAptitude;
+							background: self theme header secondaryBackgroundColor ]
+					content: [ GtSpotterDropdownButtonStencil new
+							valuable: (LeContextMenuSpotterStart new database: pageViewModel database);
+							extent: [ 300 @ 400 ];
+							spotterModelDo: [ :aSpotter | 
+								aSpotter hidePreview.
+								aSpotter announcer weak
+									when: GtSpotterExitAnnouncement
+									send: #onSpotterExitAnnouncement:
+									to: self ];
+							objectActOn: [ :anActOnEvent :aMenuItem :theButton | 
+								self pageViewModel pageModel addSnippet: aMenuItem asSnippet beforeIndex: 1.
+								self titleElement requestFocus.	"ideally the new snippet would gain focus here"
+								anActOnEvent beActed ];
+							spotterElementFor: aButton ]
+					containerDo: [ :aMenuContainer | 
+						aMenuContainer
+							theme: self theme;
+							background: self theme header secondaryBackgroundColor.
+						self
+							when: BlElementThemeChanged
+							do: [ aMenuContainer theme == self theme
+									ifFalse: [ aMenuContainer theme: self theme ] ] ]) doNotHideWidget.
+
 	^ aButton
 ]
 
@@ -141,12 +157,9 @@ LePageEditableTitleElement >> initialize [
 		addAptitude: (BrLazyStyleCommonAptitude new
 				when: BlElementState focused | BlElementState hovered
 					style: [ :aStyle | aStyle do: [ self showAddButton ] after: [ self hideAddButton ] ];
-				when: BlElementState focused & BlElementState hovered
-					style: [ :aStyle | aStyle do: [ self visuallyFocus ] after: [ self visuallyUnfocusAndUnhover ] ];
-				when: BlElementState focused & BlElementState hovered not
-					style: [ :aStyle | aStyle do: [ self visuallyFocus ] after: [ self visuallyUnfocusAndUnhover ] ];
+				focused: [ :aStyle :aTheme | self addTitleShadowTo: aStyle color: aTheme default primaryShadowColor ];
 				when: BlElementState hovered & BlElementState focused not
-					style: [ :aStyle | aStyle do: [ self visuallyHover ] after: [ self visuallyUnfocusAndUnhover ] ]).
+					style: [ :aStyle :aTheme | self addTitleShadowTo: aStyle color: aTheme default defaultShadowColor ]).
 
 	self
 		vFitContent;
@@ -205,11 +218,7 @@ LePageEditableTitleElement >> onSpotterExitAnnouncement: anAnnouncement [
 
 { #category : #initialization }
 LePageEditableTitleElement >> plusButton [
-	^ GtInspectorRoundButtonStencil small asElement
-		icon: (GtInspectorPlusIconStencil add
-				thickness: 1;
-				radius: 4;
-				asElement)
+	^ LeSnippetAptitude newPlusElement
 ]
 
 { #category : #focus }
@@ -266,26 +275,4 @@ LePageEditableTitleElement >> updatePageTitle [
 								for: (page type defaultTitle asRopedText glamorousRegularFontAndSize
 										foreground: Color lightGray))) ]
 		ifFalse: [ self titleElement text: self pageViewModel pageTitle ]
-]
-
-{ #category : #initialization }
-LePageEditableTitleElement >> visuallyFocus [
-	titleElement effect: (BlGaussianShadowEffect
-		color: (BrGlamorousColors primaryBorderColor)
-		width: 2
-		offset: 0 @ 1)
-]
-
-{ #category : #initialization }
-LePageEditableTitleElement >> visuallyHover [
-	titleElement
-		effect: (BlGaussianShadowEffect
-				color: BrGlamorousColors defaultShadowColor
-				width: 2
-				offset: 0 @ 1).
-]
-
-{ #category : #initialization }
-LePageEditableTitleElement >> visuallyUnfocusAndUnhover [
-	titleElement effect: BlNullEffect new
 ]
