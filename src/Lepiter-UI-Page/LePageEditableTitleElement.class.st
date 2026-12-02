@@ -72,11 +72,9 @@ LePageEditableTitleElement >> createTitleElement [
 					setDefaultBorderColor: Color transparent;
 					setFocusedBorderColor: Color transparent;
 					initialize)
-					fontSize: 25;
+					defaultFont: self theme header titleFont;
 					defaultBackground: Color transparent;
-					editableBackground: aBackground;
-					glamorousRegularFont;
-					bold);
+					editableBackground: aBackground);
 			margin: (BlInsets
 					top: 8
 					left: LeSnippetView contentPaddingLeft + 3
