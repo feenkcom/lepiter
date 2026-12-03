@@ -156,3 +156,18 @@ LeSmaCCRewriteSnippetExamples >> sourceDirectory [
 	dir / 'README.txt' writeStreamDo: [ :stream | stream << 'Testing' ].
 	^ dir
 ]
+
+{ #category : #examples }
+LeSmaCCRewriteSnippetExamples >> startingStateIsKeptWhenTheParserIsSetAgain [
+	"A starting state picked in the UI (a Symbol, LeSmaCCRewriteSnippetElement>>#updateStartingState) is kept when the parser is set again"
+
+	<gtExample>
+	<return: #LeSmaCCRewriteSnippet>
+	| snippet |
+	snippet := LeSmaCCRewriteSnippet new.
+	snippet parser: #JavaParser.
+	snippet startingState: #block_statement.
+	snippet parser: #JavaParser.
+	self assert: snippet startingState equals: #block_statement.
+	^ snippet
+]

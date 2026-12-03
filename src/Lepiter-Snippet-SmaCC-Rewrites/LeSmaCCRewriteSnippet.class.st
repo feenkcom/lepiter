@@ -273,9 +273,10 @@ LeSmaCCRewriteSnippet >> parser: aString [
 				source: self;
 				snippet: self;
 				parser: parser).
+	"The starting state picked in the UI is a Symbol, the parser's starting state names are Strings"
 	(self parserClass
 		ifNil: [ false ]
-		ifNotNil: [ self parserClass startingStateNames includes: startingState ])
+		ifNotNil: [ self parserClass startingStateNames includesSameContentAs: startingState ])
 		ifFalse: [ self startingState: nil ]
 ]
 
