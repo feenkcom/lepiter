@@ -141,25 +141,24 @@ LeObjectReferenceAnnotationStyler >> styleExpandingObject: anObjectAnnotation [
 LeObjectReferenceAnnotationStyler >> styleLinkButton: anObjectAnnotation [
 	| attribute uuid object label |
 	uuid := anObjectAnnotation uuid.
-	uuid ifNil: [^self].
+	uuid ifNil: [ ^ self ].
 	object := self objectForId: uuid.
 	label := object
-				ifNotNil: [self labelFor: anObjectAnnotation object: object]
-				ifNil: [anObjectAnnotation fallbackLabelString ifNil: [uuid]].
-	attribute := (GtButtonAttribute new)
-				beAppend;
-				stencil: 
-						[| button |
-						button := LeSnippetStylerVisitor
-									textLinkButtonPadding: (BlInsets top: 2)
-									margin: BlInsets empty
-									valid: (self objectExists: anObjectAnnotation).
-						button aptitude glamorousCodeFont.
-						button
-							beSmallSize;
-							label: label;
-							action: [:aButton | object ifNotNil: [aButton phlow spawnObject: object]].
-						button].
+			ifNotNil: [ self labelFor: anObjectAnnotation object: object ]
+			ifNil: [ anObjectAnnotation fallbackLabelString ifNil: [ uuid ] ].
+	attribute := GtButtonAttribute new
+			beAppend;
+			stencil: [ | button |
+				button := LeSnippetStylerVisitor
+						textLinkButtonPadding: (BlInsets top: 2)
+						margin: BlInsets empty
+						valid: (self objectExists: anObjectAnnotation).
+				button aptitude defaultFont: button theme editor defaultCodeFont.
+				button
+					beSmallSize;
+					label: label;
+					action: [ :aButton | object ifNotNil: [ aButton phlow spawnObject: object ] ].
+				button ].
 	self text
 		attribute: attribute
 		from: anObjectAnnotation parent startPosition

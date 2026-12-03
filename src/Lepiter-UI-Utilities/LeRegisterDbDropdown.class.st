@@ -154,25 +154,26 @@ LeRegisterDbDropdown >> statusIcon [
 { #category : #private }
 LeRegisterDbDropdown >> statusText [
 	| properties dbName text infoString |
-
 	properties := LeLocalStore current localRoot: directory.
 	dbName := properties propertyAt: #databaseName ifAbsent: [ '<none>' ].
-	text := (self class isUnregisteredLepiterDb: directory) ifTrue:
-		[ 'Register this Lepiter database?' ]
-	ifFalse:
-		[ 'This database is already registered:' ].
-	text := text asRopedText glamorousRegularFont.
-	infoString := String streamContents: [ :stream |
-		stream 
-			cr; cr;
-			<< 'Name:       ';
-				<< dbName; cr;
-			<< 'Directory:  ';
-				<< directory asAbsolute fullName; cr;
-			<< 'Page count: ';
-				print: (directory childrenMatching: '*', properties storage dbFileExtension) size ].
-	^ text, infoString asRopedText glamorousCodeFont.
-
+	text := (self class isUnregisteredLepiterDb: directory)
+			ifTrue: [ 'Register this Lepiter database?' ]
+			ifFalse: [ 'This database is already registered:' ].
+	infoString := String
+			streamContents: [ :stream | 
+				stream
+					cr;
+					cr;
+					<< 'Name: ';
+					<< dbName;
+					cr;
+					<< 'Directory: ';
+					<< directory asAbsolute fullName;
+					cr;
+					<< 'Page count: ';
+					print: (directory childrenMatching: '*' , properties storage dbFileExtension) size ].
+	^ (text , infoString) asRopedText
+		defaultFont: self theme editor defaultTextFont
 ]
 
 { #category : #private }

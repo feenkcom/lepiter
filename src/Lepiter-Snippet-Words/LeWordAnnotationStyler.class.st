@@ -68,18 +68,19 @@ LeWordAnnotationStyler >> styleAnnotation: aWordAnnotation [
 LeWordAnnotationStyler >> styleButton: anAnnotation [
 	| attribute |
 	anAnnotation hasWordSpecified ifFalse: [ ^ self ].
-	attribute := (GtButtonAttribute new)
-		beAppend;
-		stencil:
-				[ | button label |
-					label := anAnnotation word.
-					button := LeSnippetStylerVisitor textLinkButtonPadding: (BlInsets top: 2) margin: BlInsets empty.
-					button aptitude glamorousCodeFont.
-					button
-						beSmallSize;
-						label: label;
-						action: [ :aButton | aButton phlow spawnObject: (self dictionary lookup: label) ].
-					button ].
+	attribute := GtButtonAttribute new
+			beAppend;
+			stencil: [ | button label |
+				label := anAnnotation word.
+				button := LeSnippetStylerVisitor
+						textLinkButtonPadding: (BlInsets top: 2)
+						margin: BlInsets empty.
+				button aptitude defaultFont: button theme editor defaultCodeFont.
+				button
+					beSmallSize;
+					label: label;
+					action: [ :aButton | aButton phlow spawnObject: (self dictionary lookup: label) ].
+				button ].
 	self text
 		attribute: attribute
 		from: anAnnotation parent startPosition
