@@ -75,18 +75,18 @@ LeFileReferenceAnnotationStyler >> styleButton: anAnnotation [
 	isValid := fileReference exists.
 
 	attribute := GtButtonAttribute new
-		beAppend;
-		stencil: [ | button |
-			button := LeSnippetStylerVisitor
-				textLinkButtonPadding: (BlInsets top: 2)
-				margin: BlInsets empty
-				valid: isValid.
-			button aptitude glamorousCodeFont.
-			button
-				beSmallSize;
-				label: labelString;
-				action: [ :aButton | aButton phlow spawnObject: fileReference ].
-			button ].
+			beAppend;
+			stencil: [ | button |
+				button := LeSnippetStylerVisitor
+						textLinkButtonPadding: (BlInsets top: 2)
+						margin: BlInsets empty
+						valid: isValid.
+				button aptitude defaultFont: button theme editor defaultCodeFont.
+				button
+					beSmallSize;
+					label: labelString;
+					action: [ :aButton | aButton phlow spawnObject: fileReference ].
+				button ].
 
 	self text
 		attribute: attribute

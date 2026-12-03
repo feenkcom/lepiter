@@ -64,7 +64,7 @@ LeSymbolAnnotationStyler >> styleButton: aSymbolAnnotation [
 						textLinkButtonPadding: (BlInsets top: 2)
 						margin: BlInsets empty
 						valid: true.
-				button aptitude glamorousCodeFont.
+				button aptitude defaultFont: button theme editor defaultCodeFont.
 				LeSnippetStylerVisitor
 					textLinkButton: button
 					contextMenuTarget: LeSymbolAnnotationActionTarget

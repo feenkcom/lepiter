@@ -77,18 +77,16 @@ LePharoCreateExampleElement >> createClass [
 
 { #category : #initialization }
 LePharoCreateExampleElement >> createEditableLabel: aBlock [
-	^ (BrEditableLabel new)
-		aptitude:
-				((BrGlamorousEditableLabelAptitude new)
-						glamorousCodeFont;
-						defaultForeground: Color black;
-						fontSize: 10);
-		margin:
-				(BlInsets
-						top: 3
-						left: 0
-						bottom: 3
-						right: 5);
+	^ BrEditableLabel new
+		aptitude: (BrGlamorousEditableLabelAptitude new
+				defaultFont: self theme editor defaultCodeFont;
+				defaultForeground: Color black;
+				fontSize: 10);
+		margin: (BlInsets
+				top: 3
+				left: 0
+				bottom: 3
+				right: 5);
 		text: '';
 		when: BrEditorAcceptWish do: aBlock
 ]
