@@ -69,6 +69,14 @@ TLeExportResource >> beRequiredResource [
 		ifTrue: [ self state: LeExportResourceState uninitialized ]
 ]
 
+{ #category : #testing }
+TLeExportResource >> canAssembleConcurrently [
+	"Can an assembler assemble me while it assembles other resources (see LeExportResourcesAssembler>>#assembleConcurrently:workers:)?
+	Only resources rendered in their own scripter space (example figures) say yes."
+
+	^ false
+]
+
 { #category : #initialization }
 TLeExportResource >> defaultState [
 	<return: #LeExportResourceState>
