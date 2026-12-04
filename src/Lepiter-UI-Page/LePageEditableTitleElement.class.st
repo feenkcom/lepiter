@@ -32,7 +32,7 @@ LePageEditableTitleElement >> acceptPageTitleWith: aString [
 LePageEditableTitleElement >> addTitleShadowTo: aStyle color: aColor [
 	| aShadow |
 	aShadow := BrShadowAptitude new
-			color: (aColor blocResolveColorForTheme: titleElement theme);
+			color: aColor;
 			yourself.
 	aStyle
 		do: [ titleElement addAptitude: aShadow ]
@@ -157,7 +157,7 @@ LePageEditableTitleElement >> initialize [
 		addAptitude: (BrLazyStyleCommonAptitude new
 				when: BlElementState focused | BlElementState hovered
 					style: [ :aStyle | aStyle do: [ self showAddButton ] after: [ self hideAddButton ] ];
-				focused: [ :aStyle :aTheme | self addTitleShadowTo: aStyle color: aTheme default primaryShadowColor ];
+				focused: [ :aStyle :aTheme | self addTitleShadowTo: aStyle color: aTheme default focusedShadowColor ];
 				when: BlElementState hovered & BlElementState focused not
 					style: [ :aStyle :aTheme | self addTitleShadowTo: aStyle color: aTheme default defaultShadowColor ]).
 

@@ -18,7 +18,7 @@ LeSnippetExpandableAptitude >> showShadowWithColor: aColor [
 	| aTheme |
 	aTheme := snippetContainer theme.
 	shadowAptitude ifNil: [ shadowAptitude := BrShadowAptitude new ].
-	shadowAptitude color: (aColor blocResolveColorForTheme: aTheme).
+	shadowAptitude color: aColor.
 	snippetContainer
 		addAptitude: shadowAptitude;
 		background: aTheme default contentBackground
@@ -27,7 +27,7 @@ LeSnippetExpandableAptitude >> showShadowWithColor: aColor [
 { #category : #private }
 LeSnippetExpandableAptitude >> visuallyFocus [
 	super visuallyFocus.
-	self showShadowWithColor: snippetContainer theme default primaryShadowColor
+	self showShadowWithColor: snippetContainer theme default focusedShadowColor
 ]
 
 { #category : #private }
