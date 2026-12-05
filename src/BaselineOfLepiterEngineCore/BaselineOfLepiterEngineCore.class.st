@@ -10,28 +10,28 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'Brick' with: [
-				spec repository: 'github://feenkcom/Brick:v0.9.207/src' ].
+				spec repository: 'github://feenkcom/Brick:v0.9.208/src' ].
 		spec
 			baseline: 'GToolkitFileUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.79/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.80/src' ].
 		spec
 			baseline: 'GToolkitInspector' with: [
-				spec repository: 'github://feenkcom/gtoolkit-inspector:v0.9.397/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-inspector:v0.9.398/src' ].
 		spec
 			baseline: 'GToolkitCoder' with: [
-				spec repository: 'github://feenkcom/gtoolkit-coder:v0.9.304/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-coder:v0.9.305/src' ].
 		spec
 			baseline: 'GToolkit4Pharo' with: [
-				spec repository: 'github://feenkcom/gt4pharo:v0.7.389/src' ].
+				spec repository: 'github://feenkcom/gt4pharo:v0.7.390/src' ].
 		spec
 			baseline: 'GToolkit4Json' with: [
-				spec repository: 'github://feenkcom/gt4json:v0.7.399/src' ].
+				spec repository: 'github://feenkcom/gt4json:v0.7.400/src' ].
 		spec
 			baseline: 'GToolkitReleaser' with: [
-				spec repository: 'github://feenkcom/gtoolkit-releaser:v0.8.406/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-releaser:v0.8.407/src' ].
 		spec
 			baseline: 'LepiterXDoc' with: [
-				spec repository: 'github://feenkcom/lepiter:v0.7.487/src' ].
+				spec repository: 'github://feenkcom/lepiter:v0.7.488/src' ].
 		spec
 			baseline: 'SmaCCRuntime' with: [
 				spec repository: 'github://j-brant/SmaCC:938a566719bbd53ab314a1d973b9f7fb1931fd9c/src' ].

@@ -1,24 +1,24 @@
 {
 	"repositories" : {
-		"github://feenkcom/Brick/src" : "v0.9.207",
-		"github://feenkcom/gtoolkit-utility/src" : "v0.9.79",
+		"github://feenkcom/Brick/src" : "v0.9.208",
+		"github://feenkcom/gtoolkit-utility/src" : "v0.9.80",
 		"github://feenkcom/gtoolkit-chrome/src" : "v0.6.6",
 		"github://feenkcom/gt4dockerengine/src" : "v0.5.135",
 		"github://feenkcom/JSONWebToken/source" : "v0.5.155",
 		"github://feenkcom/zinc/repository" : "v3.1.4",
 		"github://j-brant/SmaCC/src" : "938a566719bbd53ab314a1d973b9f7fb1931fd9c",
 		"github://feenkcom/gtoolkit-remote-python/src" : "v0.6.19",
-		"github://feenkcom/gtoolkit-inspector/src" : "v0.9.397",
-		"github://feenkcom/gtoolkit-remote/src" : "v0.9.260",
-		"github://feenkcom/gtoolkit-visualizer/src" : "v0.9.436",
-		"github://feenkcom/gt4json/src" : "v0.7.399",
-		"github://feenkcom/xdoc/src" : "v0.9.100",
+		"github://feenkcom/gtoolkit-inspector/src" : "v0.9.398",
+		"github://feenkcom/gtoolkit-remote/src" : "v0.9.261",
+		"github://feenkcom/gtoolkit-visualizer/src" : "v0.9.437",
+		"github://feenkcom/gt4json/src" : "v0.7.400",
+		"github://feenkcom/xdoc/src" : "v0.9.101",
 		"github://feenkcom/gtoolkit-debugadapterprotocol/src" : "v0.6.18",
-		"github://feenkcom/gt4lsp/src" : "v0.7.284",
-		"github://feenkcom/gtoolkit-releaser/src" : "v0.8.406",
+		"github://feenkcom/gt4lsp/src" : "v0.7.285",
+		"github://feenkcom/gtoolkit-releaser/src" : "v0.8.407",
 		"github://feenkcom/beacon-st/src" : "v0.5.129",
-		"github://feenkcom/gtoolkit-coder/src" : "v0.9.304",
-		"github://feenkcom/gt4pharo/src" : "v0.7.389",
-		"github://feenkcom/gtoolkit-remote-javascript/src" : "v0.6.73"
+		"github://feenkcom/gtoolkit-coder/src" : "v0.9.305",
+		"github://feenkcom/gt4pharo/src" : "v0.7.390",
+		"github://feenkcom/gtoolkit-remote-javascript/src" : "v0.6.74"
 	}
 }
