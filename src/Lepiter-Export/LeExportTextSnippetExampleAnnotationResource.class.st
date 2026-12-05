@@ -27,6 +27,13 @@ LeExportTextSnippetExampleAnnotationResource >> annotation: anObject [
 ]
 
 { #category : #testing }
+LeExportTextSnippetExampleAnnotationResource >> canAssembleConcurrently [
+	"My figure is the example's view rendered by its own scripter (LeExampleToPngExporter)."
+
+	^ true
+]
+
+{ #category : #testing }
 LeExportTextSnippetExampleAnnotationResource >> canExampleBeExecuted [
 	^ self hasExample and: [ self example canBeExecuted ]
 ]
