@@ -46,7 +46,7 @@ LeSymbolAnnotationStyler >> styleAnnotation: aSymbolAnnotation [
 	(self text
 		from: aSymbolAnnotation parent startPosition
 		to: aSymbolAnnotation parent stopPosition)
-		foreground: BrGlamorousColors textMarkupColor
+		foreground: self composite styler theme markup foreground
 ]
 
 { #category : #private }
@@ -64,7 +64,7 @@ LeSymbolAnnotationStyler >> styleButton: aSymbolAnnotation [
 						textLinkButtonPadding: (BlInsets top: 2)
 						margin: BlInsets empty
 						valid: true.
-				button aptitude glamorousCodeFont.
+				button aptitude defaultFont: button theme editor defaultCodeFont.
 				LeSnippetStylerVisitor
 					textLinkButton: button
 					contextMenuTarget: LeSymbolAnnotationActionTarget

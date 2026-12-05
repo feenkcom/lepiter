@@ -18,11 +18,6 @@ LeSnippetExpandableWithBarAptitude >> contentContainer [
 	^ contentContainer
 ]
 
-{ #category : #accessing }
-LeSnippetExpandableWithBarAptitude >> decorationBarWidth: aNumber [
-	snippetExpander width: aNumber
-]
-
 { #category : #initialization }
 LeSnippetExpandableWithBarAptitude >> initializeSnippetContainer [
 	contentContainer := BrVerticalPane new
@@ -45,9 +40,7 @@ LeSnippetExpandableWithBarAptitude >> initializeSnippetContainer [
 { #category : #initialization }
 LeSnippetExpandableWithBarAptitude >> initializeSnippetExpander [
 	snippetExpander := BlElement new
-			constraintsDo: [ :c | 
-				c horizontal exact: 8.
-				c vertical matchParent ];
+			constraintsDo: [ :c | c vertical matchParent ];
 			geometry: (BlRoundedRectangleGeometry
 					cornerRadii: (BlCornerRadii new
 							topLeft: 4;
@@ -57,7 +50,10 @@ LeSnippetExpandableWithBarAptitude >> initializeSnippetExpander [
 	self
 		add: (BrLazyStyleCommonAptitude new
 				@ snippetExpander;
-				default: [ :aStyle :aTheme | aStyle background: aTheme button fadedBackgroundColor ];
+				default: [ :aStyle :aTheme | 
+					aStyle
+						background: aTheme button fadedBackgroundColor;
+						hExact: (aTheme button expanderWidth blocResolveNumberForTheme: aTheme) ];
 				when: BlElementState focused
-					style: [ :aStyle :aTheme | aStyle background: aTheme default primaryBorderColor ])
+					style: [ :aStyle :aTheme | aStyle background: aTheme button focusedFadedBackgroundColor ])
 ]

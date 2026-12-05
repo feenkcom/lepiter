@@ -617,6 +617,26 @@ LeParserExamples >> nestedCodeBlockWithLanguage [
 ]
 
 { #category : #'examples - annotations' }
+LeParserExamples >> packageAndPageAnnotationsTellIfTheirReferenceExists [
+	"Package and page annotations answer #doesReferenceExist, as class and method annotations do: a package annotation whether the
+	package exists, a page annotation whether it names a page (#isDefined; the annotation does not know the database of the page)"
+
+	<gtExample>
+	<return: #Array>
+	| annotations |
+	annotations := #('{{gtPackage:GToolkit-Coder}}' '{{gtPackage:GToolkit-NoSuchPackage}}' '{{gtPage:Some page}}')
+			collect: [ :aString | 
+				| anAnnotation |
+				anAnnotation := nil.
+				(self parse: aString)
+					allNodesDo: [ :each | ((each isKindOf: LePackageAnnotationNode) or: [ each isKindOf: LePageAnnotationNode ]) ifTrue: [ anAnnotation := each ] ].
+				anAnnotation ].
+	self assert: (annotations collect: [ :each | each doesReferenceExist ]) equals: #(true false true).
+	self assert: annotations last doesReferenceExist equals: annotations last nameNode isDefined.
+	^ annotations
+]
+
+{ #category : #'examples - annotations' }
 LeParserExamples >> packageAnnotation [
 	<gtExample>
 	<return: #LeStringNode>

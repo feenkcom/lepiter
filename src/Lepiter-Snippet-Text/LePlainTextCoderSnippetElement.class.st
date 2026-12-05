@@ -53,7 +53,7 @@ LePlainTextCoderSnippetElement >> initialize [
 { #category : #initialization }
 LePlainTextCoderSnippetElement >> initializeEditorElement [
 	editorElement := GtTextualCoderElement new.
-	editorElement editorElement aptitudeDo: [ :aLook | aLook glamorousRegularDefaultFont ].
+	editorElement editorElement aptitudeDo: [ :aLook | aLook defaultFont: self theme editor defaultTextFont ].
 
 	editorElement padding: (BlInsets top: 5 bottom: 5).
 	editorElement margin: BlInsets empty.
@@ -65,7 +65,8 @@ LePlainTextCoderSnippetElement >> initializeEditorElement [
 
 { #category : #initialization }
 LePlainTextCoderSnippetElement >> initializeEditorElement: aNewEditorElement [
-	editorElement initializeEditorElement: aNewEditorElement
+	editorElement initializeEditorElement: aNewEditorElement.
+	aNewEditorElement aptitudeDo: [ :aLook | aLook defaultFont: self theme editor defaultTextFont ]
 ]
 
 { #category : #'private - event handling' }

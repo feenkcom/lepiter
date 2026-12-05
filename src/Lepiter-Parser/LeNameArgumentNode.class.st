@@ -9,6 +9,13 @@ LeNameArgumentNode >> acceptVisitor: anAnnotationParseVisitor [
 	^ anAnnotationParseVisitor visitNameArgument: self
 ]
 
+{ #category : #testing }
+LeNameArgumentNode >> doesReferenceExist [
+	"Return true if a referenced object is defined"
+
+	^ self isDefined
+]
+
 { #category : #accessing }
 LeNameArgumentNode >> imageObject [
 	^ self subclassResponsibility

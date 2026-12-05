@@ -94,11 +94,6 @@ LeSnippetView >> create [
 	^ aSnippetElementContainer
 ]
 
-{ #category : #'private - accessing' }
-LeSnippetView >> decorationBarWidth [
-	^ 8
-]
-
 { #category : #accessing }
 LeSnippetView >> desiredSnippetWidth [
 	^ desiredSnippetWidth
@@ -149,7 +144,7 @@ LeSnippetView >> needsEmbellishments: anObject [
 LeSnippetView >> newSnippetElementLook [
 	^ self needsContentDecorationBar
 		ifFalse: [ LeSnippetExpandableAptitude new ]
-		ifTrue: [ LeSnippetExpandableWithBarAptitude new decorationBarWidth: self decorationBarWidth ]
+		ifTrue: [ LeSnippetExpandableWithBarAptitude new ]
 ]
 
 { #category : #printing }

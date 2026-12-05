@@ -52,13 +52,17 @@ LeFileReferenceAnnotationStyler >> snippetViewModel [
 { #category : #styling }
 LeFileReferenceAnnotationStyler >> styleAnnotation: anAnnotation [
 	| aLinkColor |
-	anAnnotation pathArgument ifNil: [
-		aLinkColor := BrGlamorousColors linkWithErrorColor.
-		(self text from: anAnnotation parent startPosition to: anAnnotation parent stopPosition) foreground: aLinkColor.
-		^ self ].
+	anAnnotation pathArgument
+		ifNil: [ aLinkColor := self composite styler theme link errorColor.
+			(self text
+				from: anAnnotation parent startPosition
+				to: anAnnotation parent stopPosition) foreground: aLinkColor.
+			^ self ].
 
-	(self text from: anAnnotation parent startPosition to: anAnnotation parent stopPosition)
-		foreground: BrGlamorousColors textMarkupColor
+	(self text
+		from: anAnnotation parent startPosition
+		to: anAnnotation parent stopPosition)
+		foreground: self composite styler theme markup foreground
 ]
 
 { #category : #styling }
@@ -71,18 +75,18 @@ LeFileReferenceAnnotationStyler >> styleButton: anAnnotation [
 	isValid := fileReference exists.
 
 	attribute := GtButtonAttribute new
-		beAppend;
-		stencil: [ | button |
-			button := LeSnippetStylerVisitor
-				textLinkButtonPadding: (BlInsets top: 2)
-				margin: BlInsets empty
-				valid: isValid.
-			button aptitude glamorousCodeFont.
-			button
-				beSmallSize;
-				label: labelString;
-				action: [ :aButton | aButton phlow spawnObject: fileReference ].
-			button ].
+			beAppend;
+			stencil: [ | button |
+				button := LeSnippetStylerVisitor
+						textLinkButtonPadding: (BlInsets top: 2)
+						margin: BlInsets empty
+						valid: isValid.
+				button aptitude defaultFont: button theme editor defaultCodeFont.
+				button
+					beSmallSize;
+					label: labelString;
+					action: [ :aButton | aButton phlow spawnObject: fileReference ].
+				button ].
 
 	self text
 		attribute: attribute

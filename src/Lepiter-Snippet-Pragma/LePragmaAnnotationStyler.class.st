@@ -51,10 +51,11 @@ LePragmaAnnotationStyler >> snippetViewModel [
 LePragmaAnnotationStyler >> styleAnnotation: aPragmaAnnotation [
 	| aLinkColor |
 	aLinkColor := (self pragmaExists: aPragmaAnnotation)
-		ifTrue: [ BrGlamorousColors textMarkupColor ]
-		ifFalse: [ BrGlamorousColors linkWithErrorColor ].
-	(self text from: aPragmaAnnotation parent startPosition to: aPragmaAnnotation parent stopPosition)
-		foreground: aLinkColor
+			ifTrue: [ self composite styler theme markup foreground ]
+			ifFalse: [ self composite styler theme link errorColor ].
+	(self text
+		from: aPragmaAnnotation parent startPosition
+		to: aPragmaAnnotation parent stopPosition) foreground: aLinkColor
 ]
 
 { #category : #styling }
@@ -86,21 +87,22 @@ LePragmaAnnotationStyler >> styleLinkButton: aPragmaAnnotation [
 	| attribute pragmaName pragmaType |
 	pragmaName := aPragmaAnnotation pragmaName.
 	pragmaName ifNil: [ ^ self ].
-	pragmaType := GtPragmaType new keyword: pragmaName asSymbol; yourself.
+	pragmaType := GtPragmaType new
+			keyword: pragmaName asSymbol;
+			yourself.
 	attribute := GtButtonAttribute new
-		beAppend;
-		stencil: [
-			| button |
-			button := LeSnippetStylerVisitor
-				textLinkButtonPadding: (BlInsets top: 2)
-				margin: BlInsets empty
-				valid: (self pragmaExists: aPragmaAnnotation).
-			button aptitude glamorousCodeFont.
-			button
-				beSmallSize;
-				label: '<', pragmaName, '>';
-				action: [ :aButton | aButton phlow spawnObject: pragmaType ].
-			button ].
+			beAppend;
+			stencil: [ | button |
+				button := LeSnippetStylerVisitor
+						textLinkButtonPadding: (BlInsets top: 2)
+						margin: BlInsets empty
+						valid: (self pragmaExists: aPragmaAnnotation).
+				button aptitude defaultFont: button theme editor defaultCodeFont.
+				button
+					beSmallSize;
+					label: '<' , pragmaName , '>';
+					action: [ :aButton | aButton phlow spawnObject: pragmaType ].
+				button ].
 	self text
 		attribute: attribute
 		from: aPragmaAnnotation parent startPosition
