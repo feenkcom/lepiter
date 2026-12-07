@@ -26,9 +26,12 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 					with: [ spec repository: 'github://feenkcom/gtoolkit-releaser:main/src' ];
 				baseline: 'LepiterXDoc'
 					with: [ spec repository: 'github://feenkcom/lepiter:main/src' ];
+				baseline: 'PetitParser2Core'
+					with: [ spec repository: 'github://feenkcom/petitparser2:main' ];
 				baseline: 'SmaCCRuntime'
 					with: [ spec repository: 'github://j-brant/SmaCC:/src' ];
-				baseline: 'JSONParser' with: [ spec repository: 'github://j-brant/SmaCC:/src' ];
+				baseline: 'JSONParser'
+					with: [ spec repository: 'github://j-brant/SmaCC:/src' ];
 				baseline: 'Beacon'
 					with: [ spec repository: 'github://feenkcom/beacon-st:main/src' ];
 				baseline: 'JSONWebToken'
@@ -54,7 +57,8 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 				package: 'Lepiter-UI-Core'
 					with: [ spec requires: #('Lepiter-Core' 'GToolkitInspector' 'Brick') ];
 				package: 'Lepiter-UI-Snippet'
-					with: [ spec requires: #('Lepiter-Core' 'Lepiter-UI-Core' 'Lepiter-Parser') ];
+					with: [ spec
+							requires: #('Lepiter-Core' 'Lepiter-UI-Core' 'Lepiter-Parser' 'PetitParser2Core') ];
 				package: 'Lepiter-UI-Page'
 					with: [ spec requires: #('Lepiter-Core' 'Lepiter-UI-Core' 'Lepiter-UI-Snippet') ];
 				package: 'Lepiter-UI-IncomingReferences'
@@ -85,9 +89,8 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 				package: 'Lepiter-MemoryMetrics'
 					with: [ spec requires: #('Lepiter-Core' 'Lepiter-Snippet-Text' 'GToolkitReleaser') ];
 				package: 'Lepiter-BasicServer'
-					with: [ spec requires: #(Beacon JSONWebToken ZincHTTPComponentsRest) ]
-					";
+					with: [  ";
 				package: 'LepiterLatex'
-					with: [ spec requires: #('Lepiter-Core') ] "
-					]
+					with: [ spec requires: #('Lepiter-Core') ] "spec
+							requires: #(Beacon JSONWebToken ZincHTTPComponentsRest) ] ]
 ]
