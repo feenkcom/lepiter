@@ -201,10 +201,10 @@ LeSnippetStylerVisitorExamples >> markdownFileLineRangeParser [
 LeSnippetStylerVisitorExamples >> markdownFileLinkSelectsInclusiveRange [
 	<gtExample>
 	| file source contents |
-	file := FileReference newTempFilePrefix: 'lepiter-source-' suffix: '.txt'.
+	file := FileReference newTempFilePrefix: 'lepiter source) ' suffix: '.txt'.
 	[ file
 		writeStreamDo: [ :stream | stream nextPutAll: (String crlf join: #('Éléments' 'Second' 'Troisième')) ].
-	source := '[Source](' , file asZnUrl asString , ':2-3)'.
+	source := '[Source](<' , file asZnUrl asString , ':2-3>)'.
 	contents := file contents.
 	^ self
 		assertMarkdownFileLink: source
