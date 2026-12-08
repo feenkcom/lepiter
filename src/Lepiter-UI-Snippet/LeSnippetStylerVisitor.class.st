@@ -201,6 +201,13 @@ LeSnippetStylerVisitor >> expanded [
 ]
 
 { #category : #private }
+LeSnippetStylerVisitor >> fileReferenceWithLineRangeFor: aUrlString [
+	^ LeRangedFileLinkResolver
+		fileReferenceFor: aUrlString
+		resolveUrl: [ :url | self resolveUrl: url ]
+]
+
+{ #category : #private }
 LeSnippetStylerVisitor >> findFileUrlPath: pathString in: rootDir [
 	"Try to find the supplied path resolved against the supplied root directory or as an absolute path.
 	Answer nil if path not found"
@@ -541,15 +548,16 @@ LeSnippetStylerVisitor >> styleExpandingButton: aLink text: aSubText [
 
 { #category : #'private - styling' }
 LeSnippetStylerVisitor >> styleExternalLink: anExternalLink [
-	| linkText isValid urlString |
+	| linkText rangedFile isValid urlString |
 	linkText := self text
 			from: anExternalLink startPosition
 			to: anExternalLink stopPosition.
 	urlString := anExternalLink url.
-	isValid := self isValidLink: urlString.
+	rangedFile := self fileReferenceWithLineRangeFor: urlString.
+	isValid := rangedFile isNotNil or: [ self isValidLink: urlString ].
 	self styleLinkText: linkText valid: isValid.
 
-	self isNewFluentStylableAPI
+	(self isNewFluentStylableAPI and: [ rangedFile isNil ])
 		ifTrue: [ | urlUtility aPreviewText color |
 			urlUtility := self resolveUrl: urlString.
 			anExternalLink attributes at: #urlUtility put: urlUtility.
@@ -758,13 +766,17 @@ LeSnippetStylerVisitor >> styleOpenExternalLinkButton: aLink text: aSubText [
 
 	aSubText
 		appendingAdornment: [ :aTBrTextEditorTextualPiece :anEditorElement | 
-			| button oldLook urlUtility |
-			urlUtility := self resolveUrl: aLink url.
+			| button oldLook url rangedFile urlUtility |
+			url := aLink url.
+			rangedFile := self fileReferenceWithLineRangeFor: url.
+			urlUtility := rangedFile
+					ifNil: [ self resolveUrl: url ]
+					ifNotNil: [ self resolveUrl: rangedFile fullName ].
 			aLink attributes at: #urlUtility put: urlUtility.
 			button := self class
 					textLinkButtonPadding: aTBrTextEditorTextualPiece wordPadding
 					margin: aTBrTextEditorTextualPiece wordMargin
-					valid: urlUtility isValid.
+					valid: (rangedFile isNotNil or: [ urlUtility isValid ]).
 			oldLook := button aptitude.
 			button
 				id: #'lepiter--external-link';
@@ -772,13 +784,19 @@ LeSnippetStylerVisitor >> styleOpenExternalLinkButton: aLink text: aSubText [
 				addAptitude: (BrGlamorousButtonLabelAndIconAptitude new
 						defaultColor: oldLook defaultColor;
 						hoveredColor: oldLook hoveredColor);
-				addAptitude: (BrGlamorousWithExplicitTooltipAptitude text: aLink url asString asRopedText);
+				addAptitude: (BrGlamorousWithExplicitTooltipAptitude text: url asRopedText);
 				icon: BrGlamorousVectorIcons link;
 				label: aLink displayLabel;
 				action: [ :aButton | 
-					urlUtility isFile
-						ifTrue: [ aButton phlow spawnObject: urlUtility asFileReference ]
-						ifFalse: [ WebBrowser openOn: urlUtility asString ] ].
+					| currentRange |
+					currentRange := self fileReferenceWithLineRangeFor: url.
+					currentRange
+						ifNotNil: [ aButton phlow spawnObject: currentRange ]
+						ifNil: [ | currentUrl |
+							currentUrl := self resolveUrl: url.
+							currentUrl isFile
+								ifTrue: [ aButton phlow spawnObject: currentUrl asFileReference ]
+								ifFalse: [ WebBrowser openOn: currentUrl asString ] ] ].
 			aLink addContextMenuTo: button.
 			button ]
 ]

@@ -71,6 +71,49 @@ LeSnippetStylerVisitorExamples >> assertDelimitersIn: source size: delimiterSize
 	^ text
 ]
 
+{ #category : #asserting }
+LeSnippetStylerVisitorExamples >> assertMarkdownFileLink: aSource clickLabel: aClickLabel opens: aFile atLine: aLine highlights: aString [
+	| styler styledText editor scripter button tool reference ranges range |
+	styler := LeLocalFileSnippetStyler new
+			rootDirectory: aFile parent;
+			snippetViewModel: LeTextSnippet new asSnippetViewModel;
+			yourself.
+	styledText := styler privateStyle: aSource asRopedText.
+	self assert: styledText asString equals: aSource.
+	editor := BrEditor new
+			aptitude: BrGlamorousRegularEditorAptitude;
+			beReadOnlyWithSelection;
+			hExact: 800;
+			vFitContent;
+			text: styledText;
+			yourself.
+	scripter := BlScripter new element: editor.
+	button := (editor query // BrButton) anyOne.
+	self assert: button label asString equals: 'Source'.
+	button
+		when: GtPhlowObjectToSpawn
+		do: [ :event | 
+			tool := event tool.
+			event consumed: true ].
+	scripter
+		clickStep: [ :step | 
+			step
+				label: aClickLabel;
+				id: #'lepiter--external-link' ].
+	self assert: (tool isKindOf: GtInspectorTool).
+	reference := tool object.
+	self assert: (reference isKindOf: GtFileReferenceWithRanges).
+	self assert: reference fullName equals: aFile asAbsolute fullName.
+	self assert: reference firstStartLine equals: aLine.
+	ranges := reference highlightedRanges.
+	self assert: ranges size equals: 1.
+	range := ranges first.
+	self
+		assert: (reference contents copyFrom: range startIndex to: range endIndex)
+		equals: aString.
+	^ scripter
+]
+
 { #category : #examples }
 LeSnippetStylerVisitorExamples >> boldDelimitersAreHiddenInitially [
 	<gtExample>
@@ -137,6 +180,56 @@ LeSnippetStylerVisitorExamples >> italicDelimitersAreHiddenInitially [
 		assertDelimitersIn: '*something*'
 		size: 1
 		showMarkup: false
+]
+
+{ #category : #examples }
+LeSnippetStylerVisitorExamples >> markdownFileLineRangeParser [
+	<gtExample>
+	| parser |
+	parser := LeRangedFileLinkResolver parser.
+	self
+		assert: (parser parse: 'src/code.rs:44')
+		equals: 'src/code.rs' -> (44 to: 44).
+	self
+		assert: (parser parse: 'file:///src/build:8/code.rs:44-46')
+		equals: 'file:///src/build:8/code.rs' -> (44 to: 46).
+	self assert: (parser parse: 'src/code.rs:44-') isPetit2Failure.
+	^ parser
+]
+
+{ #category : #examples }
+LeSnippetStylerVisitorExamples >> markdownFileLinkSelectsInclusiveRange [
+	<gtExample>
+	| file source contents |
+	file := FileReference newTempFilePrefix: 'lepiter source) ' suffix: '.txt'.
+	[ file
+		writeStreamDo: [ :stream | stream nextPutAll: (String crlf join: #('Éléments' 'Second' 'Troisième')) ].
+	source := '[Source](<' , file asZnUrl asString , ':2-3>)'.
+	contents := file contents.
+	^ self
+		assertMarkdownFileLink: source
+		clickLabel: 'Open the selected source range'
+		opens: file
+		atLine: 2
+		highlights: (contents
+				copyFrom: (contents intervalOfLine: 2) first
+				to: (contents intervalOfLine: 3) last) ] ensure: [ file ensureDelete ]
+]
+
+{ #category : #examples }
+LeSnippetStylerVisitorExamples >> markdownFileLinkSelectsLine [
+	<gtExample>
+	| file source |
+	file := FileReference newTempFilePrefix: 'lepiter source ' suffix: '.txt'.
+	[ file
+		writeStreamDo: [ :stream | stream nextPutAll: (String lf join: #('First' 'Second' 'Third')) ].
+	source := '[Source](<' , file basename , ':2>)'.
+	^ self
+		assertMarkdownFileLink: source
+		clickLabel: 'Open the selected source line'
+		opens: file
+		atLine: 2
+		highlights: 'Second' , String lf ] ensure: [ file ensureDelete ]
 ]
 
 { #category : #examples }
