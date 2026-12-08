@@ -102,7 +102,7 @@ LeAnnotationStylerVisitor >> markCompleted: aTodoAnnotation [
 		modifyTodoAnnotation: aTodoAnnotation
 		with: [ :model :source | 
 			| property |
-			property := 'completed=' , Date today iso8601.
+			property := 'completed=' , Date today asIso8601.
 			aTodoAnnotation completed
 				ifNil: [ model
 						insertText: ((aTodoAnnotation items isEmpty ifTrue: [ '' ] ifFalse: [ '|' ]) , property)
