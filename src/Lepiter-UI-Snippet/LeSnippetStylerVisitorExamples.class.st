@@ -200,18 +200,20 @@ LeSnippetStylerVisitorExamples >> markdownFileLineRangeParser [
 { #category : #examples }
 LeSnippetStylerVisitorExamples >> markdownFileLinkSelectsInclusiveRange [
 	<gtExample>
-	| file source |
+	| file source contents |
 	file := FileReference newTempFilePrefix: 'lepiter-source-' suffix: '.txt'.
 	[ file
 		writeStreamDo: [ :stream | stream nextPutAll: (String crlf join: #('Éléments' 'Second' 'Troisième')) ].
 	source := '[Source](' , file asZnUrl asString , ':2-3)'.
+	contents := file contents.
 	^ self
 		assertMarkdownFileLink: source
 		clickLabel: 'Open the selected source range'
 		opens: file
 		atLine: 2
-		highlights: 'Second' , String crlf , 'Troisième' ]
-		ensure: [ file ensureDelete ]
+		highlights: (contents
+				copyFrom: (contents intervalOfLine: 2) first
+				to: (contents intervalOfLine: 3) last) ] ensure: [ file ensureDelete ]
 ]
 
 { #category : #examples }
