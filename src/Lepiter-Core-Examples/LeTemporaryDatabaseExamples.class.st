@@ -42,22 +42,18 @@ LeTemporaryDatabaseExamples >> explicitDatabaseIsGarbageCollected [
 	<gtExample>
 	<return: #FileReference>
 	| temporaryDatabase reference database |
-	temporaryDatabase := self explicitDatabase.
+	DefaultExecutionEnvironment
+		beActiveDuring: [ temporaryDatabase := self explicitDatabase ].
 	reference := temporaryDatabase reference.
 	database := temporaryDatabase database.
-
 	self assert: reference exists.
 	self assert: database hasMonitor.
 	self assert: database monitor isRunning.
-
 	temporaryDatabase := nil.
-
 	2 timesRepeat: [ Smalltalk garbageCollect ].
-
 	self assert: reference exists not.
 	self assert: database hasMonitor.
 	self assert: database monitor isRunning not.
-
 	^ reference
 ]
 
@@ -93,22 +89,18 @@ LeTemporaryDatabaseExamples >> explicitReferenceIsGarbageCollected [
 	<gtExample>
 	<return: #FileReference>
 	| temporaryDatabase reference database |
-	temporaryDatabase := self explicitReference.
+	DefaultExecutionEnvironment
+		beActiveDuring: [ temporaryDatabase := self explicitReference ].
 	reference := temporaryDatabase reference.
 	database := temporaryDatabase database.
-
 	self assert: reference exists.
 	self assert: database hasMonitor.
 	self assert: database monitor isRunning.
-
 	temporaryDatabase := nil.
-
 	2 timesRepeat: [ Smalltalk garbageCollect ].
-
 	self assert: reference exists not.
 	self assert: database hasMonitor.
 	self assert: database monitor isRunning not.
-
 	^ reference
 ]
 
@@ -138,21 +130,17 @@ LeTemporaryDatabaseExamples >> implicitDatabaseIsGarbageCollected [
 	<gtExample>
 	<return: #FileReference>
 	| temporaryDatabase reference database |
-	temporaryDatabase := self implicitDatabase.
+	DefaultExecutionEnvironment
+		beActiveDuring: [ temporaryDatabase := self implicitDatabase ].
 	reference := temporaryDatabase reference.
 	database := temporaryDatabase database.
-
 	self assert: reference exists.
 	self assert: database hasMonitor.
 	self assert: database monitor isRunning.
-
 	temporaryDatabase := nil.
-
 	2 timesRepeat: [ Smalltalk garbageCollect ].
-
 	self assert: reference exists not.
 	self assert: database hasMonitor.
 	self assert: database monitor isRunning not.
-
 	^ reference
 ]
