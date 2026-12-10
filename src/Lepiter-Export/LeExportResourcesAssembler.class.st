@@ -61,24 +61,24 @@ LeExportResourcesAssembler >> assembleConcurrently: aCollection workers: aNumber
 	An example may run while another example's view is still loading: examples whose figures
 	depend on global state that other examples change should be exported with #maxConcurrency: 1."
 
-	| resources promises failures |
+	| asyncResources asyncPromises allFailures |
 	aCollection ifEmpty: [ ^ self ].
-	resources := aCollection asArray.
-	promises := resources
-			collect: [ :each |
+	asyncResources := aCollection asArray.
+	asyncPromises := asyncResources
+			collect: [ :each | 
 				[ self assembleSafely: each ] asAsyncFuture
 					await: (self figuresConfigurationFor: aNumberOfWorkers) ].
-	failures := OrderedCollection new.
-	[ resources
-		with: promises
-		do: [ :aResource :aPromise |
+	allFailures := OrderedCollection new.
+	[ asyncResources
+		with: asyncPromises
+		do: [ :aResource :aPromise | 
 			| aResult |
 			aResult := aPromise wait.
 			(aResult isKindOf: Exception)
 				ifTrue: [ aResource beAssembledException: aResult.
-					failures add: aResource -> aResult ] ] ]
-		ifCurtailed: [ promises do: [ :each | each cancelHard ] ].
-	self signalFailures: failures
+					allFailures add: aResource -> aResult ] ] ]
+		ifCurtailed: [ asyncPromises do: [ :each | each cancelHard ] ].
+	self signalFailures: allFailures
 ]
 
 { #category : #'private - assembling' }
