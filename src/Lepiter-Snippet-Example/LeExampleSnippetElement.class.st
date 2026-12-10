@@ -406,7 +406,7 @@ LeExampleSnippetElement >> updateExamplePreviewWithRendingElement [
 			geometry: (BlRoundedRectangleGeometry cornerRadius: 4);
 			alignCenter;
 			addChild: (BrLabel new
-					aptitude: (BrGlamorousLabelAptitude new light foreground: Color veryDarkGray);
+					aptitude: BrGlamorousMetadataLabelAptitude new;
 					text: 'Rendering...').
 
 	exampleContainer removeChildNamed: #example.
