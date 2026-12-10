@@ -26,7 +26,7 @@ LePage >> exportAsMarkdownInBackgroundFrom: aButton [
 					action: [ aButton enable.
 						aButton phlow spawnObject: (GtPhlowExceptionFreezer freeze: anException) ].
 				anException ].
-	aPromise := aFuture await: self markdownExportConfiguration.
+	aPromise := aFuture await: self exportConfiguration.
 	aButton enqueueTask: (BlPromiseTask new promise: aPromise).
 	aButton
 		fireEvent: (BrAsyncElementFutureScheduledEvent new futurePromise: aPromise).
@@ -46,12 +46,4 @@ LePage >> gtMarkdownLocalExportActionFor: anAction [
 		target: LePageActionTarget;
 		icon: BrGlamorousVectorIcons save;
 		action: [ :aButton | self exportAsMarkdownInBackgroundFrom: (aButton anchor ifNil: [ aButton ]) ]
-]
-
-{ #category : #'*Lepiter-Markdown' }
-LePage >> markdownExportConfiguration [
-	^ AsyncFutureExecutionConfiguration new
-		customGroup: #LepiterExport;
-		lowPriority;
-		yourself
 ]
