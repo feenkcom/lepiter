@@ -14,6 +14,13 @@ LeExportExampleSnippetResource >> acceptVisitor: aVisitor [
 ]
 
 { #category : #testing }
+LeExportExampleSnippetResource >> canAssembleConcurrently [
+	"My figure is the example's view rendered by its own scripter (LeExampleToPngExporter)."
+
+	^ true
+]
+
+{ #category : #testing }
 LeExportExampleSnippetResource >> canExampleBeExecuted [
 	^ self hasExample and: [ self example canBeExecuted ]
 ]
