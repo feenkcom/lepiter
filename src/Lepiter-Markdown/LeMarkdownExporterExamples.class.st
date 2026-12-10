@@ -5,6 +5,30 @@ Class {
 }
 
 { #category : #examples }
+LeMarkdownExporterExamples >> backgroundExportFromButton [
+	"The Export as Markdown button exports as a low-priority future. Its promise is registered
+	with the button, so a scripter waits for the export; the result is spawned from the button."
+
+	<gtExample>
+	| database page button scripter spawned |
+	database := LeDatabase new.
+	page := LePage named: 'Background export'.
+	page addSnippet: (LeTextSnippet string: 'Exported in the background.').
+	database addPage: page.
+	button := BrButton new.
+	button when: GtPhlowObjectToSpawn do: [ :anEvent | spawned := anEvent object ].
+	scripter := BlScripter new element: button; yourself.
+	page exportAsMarkdownInBackgroundFrom: button.
+	self assert: button isEnabled not.
+	scripter pulseUntilReady.
+	self assert: button isEnabled.
+	self assert: (spawned isKindOf: LeMarkdownPage).
+	self
+		assert: (spawned pageFile contents includesSubstring: 'Exported in the background.').
+	^ spawned
+]
+
+{ #category : #examples }
 LeMarkdownExporterExamples >> exampleAnnotationLabel [
 	<gtExample>
 	| page exporter output |
