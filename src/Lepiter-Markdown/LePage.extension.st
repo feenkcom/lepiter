@@ -7,19 +7,30 @@ LePage >> exportAsMarkdownInBackgroundFrom: aButton [
 	The promise is registered with aButton: a scripter waits for it, and closing the button's pane
 	cancels it. When done, spawn the result from aButton, or the exception if the export failed."
 
-	| tempDir promise |
-	tempDir := GtTemporaryDirectory new.
+	| aFuture aPromise |
 	aButton disable.
-	promise := [ LeMarkdownPageExporter exportPage: self to: tempDir reference ] asAsyncFuture
-			await: self markdownExportConfiguration.
-	promise
-		then: [ :output |
-			output optionAt: GtTemporaryDirectory put: tempDir.
-			self spawn: output from: aButton ]
-		otherwise: [ :anException | self spawn: anException freeze from: aButton ].
-	aButton enqueueTask: (BlPromiseTask new promise: promise).
-	aButton fireEvent: (BrAsyncElementFutureScheduledEvent new futurePromise: promise).
-	^ promise
+	aFuture := [ | aTempDir anOutput |
+		aTempDir := GtTemporaryDirectory new.
+		anOutput := LeMarkdownPageExporter exportPage: self to: aTempDir reference.
+		anOutput optionAt: GtTemporaryDirectory put: aTempDir.
+		BlTaskAction
+			enqueueElement: aButton
+			action: [ aButton enable.
+				aButton phlow spawnObject: anOutput ].
+		anOutput ] asAsyncFuture.
+	aFuture := aFuture
+			on: Error
+			do: [ :anException | 
+				BlTaskAction
+					enqueueElement: aButton
+					action: [ aButton enable.
+						aButton phlow spawnObject: (GtPhlowExceptionFreezer freeze: anException) ].
+				anException ].
+	aPromise := aFuture await: self markdownExportConfiguration.
+	aButton enqueueTask: (BlPromiseTask new promise: aPromise).
+	aButton
+		fireEvent: (BrAsyncElementFutureScheduledEvent new futurePromise: aPromise).
+	^ aPromise
 ]
 
 { #category : #'*Lepiter-Markdown' }
@@ -34,21 +45,13 @@ LePage >> gtMarkdownLocalExportActionFor: anAction [
 		priority: 11;
 		target: LePageActionTarget;
 		icon: BrGlamorousVectorIcons save;
-		action: [ :aButton | self exportAsMarkdownInBackgroundFrom: aButton ]
+		action: [ :aButton | self exportAsMarkdownInBackgroundFrom: (aButton anchor ifNil: [ aButton ]) ]
 ]
 
 { #category : #'*Lepiter-Markdown' }
 LePage >> markdownExportConfiguration [
 	^ AsyncFutureExecutionConfiguration new
-		customGroup: #LepiterMarkdownExport;
+		customGroup: #LepiterExport;
 		lowPriority;
 		yourself
-]
-
-{ #category : #'*Lepiter-Markdown' }
-LePage >> spawn: anObject from: aButton [
-	aButton
-		enqueueTask: (BlTaskAction new
-				action: [ aButton enable.
-					aButton phlow spawnObject: anObject ])
 ]
