@@ -1,9 +1,5 @@
 "
-I am a simple utility object that holds a {{gtClass:LeDatabase}} object.
-The referenced database is stopped and its {{gtMethod: LeDatabase >> localStoreRootDirectory | label=local store}} directory is removed on the object finalization.
-I am not supposed to be polymorphic to {{gtClass:LeDatabase}}.
-I should rather be used in examples (and similar code).
-
+I hold a {{gtClass:LeDatabase}} and its temporary store directory for use in examples and similar code. I am not polymorphic with {{gtClass:LeDatabase}}. During managed tests and examples, {{gtClass:LeTemporaryDatabaseTestService}} stops the database monitor and {{gtClass:GtTemporaryDirectoryTestService}} removes its directory after the run. Outside managed runs, object finalization stops the monitor and eventually removes the directory when I become unreachable.
 "
 Class {
 	#name : #LeTemporaryDatabase,
@@ -16,6 +12,13 @@ Class {
 	#category : #'Lepiter-Core-Examples-Support'
 }
 
+{ #category : #private }
+LeTemporaryDatabase class >> registerInCurrentExecutionEnvironment: aTemporaryDatabase [
+	LeTemporaryDatabaseTestService
+		serviceDo: [ :aService | aService register: aTemporaryDatabase ]
+		ifAbsent: [ ^ self ]
+]
+
 { #category : #'api - accessing' }
 LeTemporaryDatabase >> database [
 	<return: #LeDatabase>
@@ -25,39 +28,32 @@ LeTemporaryDatabase >> database [
 
 { #category : #'api - initialization' }
 LeTemporaryDatabase >> database: aDatabase [
-	self 
-		assert: [ aDatabase isNotNil ] 
-		description: [ 'Database must be non-nil' ].
-	
+	self assert: [ aDatabase isNotNil ] description: [ 'Database must be non-nil' ].
 	self
-		assert: [ (aDatabase localStoreRootDirectory isNotNil and: [ 
-			aDatabase localStoreRootDirectory isDirectory ]) ]
+		assert: [ aDatabase localStoreRootDirectory isNotNil
+				and: [ aDatabase localStoreRootDirectory isDirectory ] ]
 		description: [ 'Database store root directory must be an existing directory' ].
-
-	mutex critical: [
-		self
-			assert: [ database isNil ]
-			description: [ 'Database can be set only once' ].
-	
-		database := aDatabase.
-		temporaryDirectory := GtTemporaryDirectory new reference: aDatabase localStoreRootDirectory.
-		
-		"Remove the directory when the object is not used."
-		self class finalizationRegistry add: self ]
+	mutex
+		critical: [ self
+				assert: [ database isNil ]
+				description: [ 'Database can be set only once' ].
+			database := aDatabase.
+			temporaryDirectory := GtTemporaryDirectory new
+					reference: aDatabase localStoreRootDirectory.
+			self class finalizationRegistry add: self.
+			self class registerInCurrentExecutionEnvironment: self ]
 ]
 
 { #category : #'private - initialization' }
 LeTemporaryDatabase >> ensureCreateTemporaryDatabase [
-	^ mutex critical: [
-		database ifNil: [
-			self ensureCreateTemporaryDirectory.
-			
-			database := LeLocalStoreLoad current loadAndMonitorFrom: temporaryDirectory reference.
-			
-			"Remove the database when the object is not used."
-			self class finalizationRegistry add: self ].
-		
-		database ]
+	^ mutex
+		critical: [ database
+				ifNil: [ self ensureCreateTemporaryDirectory.
+					database := LeLocalStoreLoad current
+							loadAndMonitorFrom: temporaryDirectory reference.
+					self class finalizationRegistry add: self.
+					self class registerInCurrentExecutionEnvironment: self ].
+			database ]
 ]
 
 { #category : #'private - initialization' }
