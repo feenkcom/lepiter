@@ -177,7 +177,7 @@ LepiterConstants class >> exportMaxConcurrency [
 	"How many example figures an export assembles at once (1: one after the other).
 	See LeExportResourcesAssembler class>>#defaultMaxConcurrency."
 
-	^ 2
+	^ 1
 ]
 
 { #category : #files }
