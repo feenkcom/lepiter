@@ -28,10 +28,10 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 				spec repository: 'github://feenkcom/gt4json:v0.7.419/src' ].
 		spec
 			baseline: 'GToolkitReleaser' with: [
-				spec repository: 'github://feenkcom/gtoolkit-releaser:v0.8.414/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-releaser:v0.8.415/src' ].
 		spec
 			baseline: 'LepiterXDoc' with: [
-				spec repository: 'github://feenkcom/lepiter:v0.7.508/src' ].
+				spec repository: 'github://feenkcom/lepiter:v0.7.509/src' ].
 		spec
 			baseline: 'PetitParser2Core' with: [
 				spec repository: 'github://feenkcom/petitparser2:6db23d03ea9e61e2c4f276df73d4859d0ab199b9' ].
