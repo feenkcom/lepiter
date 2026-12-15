@@ -23,7 +23,7 @@ LeExportTooManyAnnotationResourcesLogItem >> annotation: anObject [
 
 { #category : #accessing }
 LeExportTooManyAnnotationResourcesLogItem >> color [
-	^ BrGlamorousColors errorBackgroundColor
+	^ BlTheme default status errorTextForeground
 ]
 
 { #category : #accessing }

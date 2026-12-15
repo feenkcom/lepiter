@@ -293,24 +293,23 @@ LeSnippetStylerVisitor >> isValidLink: urlString [
 { #category : #'private - instance creation' }
 LeSnippetStylerVisitor >> newExpandedElement: aLink [
 	| aTarget anElement aContainer |
-	aContainer := BrFrame new
+	aContainer := BrFrame new.
+	aContainer
 		addAptitude: BrShadowAptitude;
 		addAptitude: BrGlamorousWithVerticalResizerAptitude;
-		background: Color white;
+		background: aContainer theme default contentBackground;
 		padding: (BlInsets all: 5);
 		margin: (BlInsets all: 10);
-		constraintsDo: [ :c | 
-			c textFlow pushLine ];
+		constraintsDo: [ :c | c textFlow pushLine ];
 		hMatchParent;
 		vExact: 300.
 	aTarget := self snippetViewModel snippetModel linkTarget: aLink.
 	anElement := aTarget
-		ifNil: [ BrLabel new
-				aptitude: BrGlamorousLabelAptitude;
-				text: 'empty';
-				alignCenter ]
-		ifNotNil: [ aTarget asPreviewElement
-				matchParent ].
+			ifNil: [ BrLabel new
+					aptitude: BrGlamorousLabelAptitude;
+					text: 'empty';
+					alignCenter ]
+			ifNotNil: [ aTarget asPreviewElement matchParent ].
 	aContainer addChild: anElement.
 	^ aContainer
 ]
@@ -674,9 +673,12 @@ LeSnippetStylerVisitor >> styleLinkButton: aLink text: aSubText [
 			highlight
 				ifTrue: [ button
 						aptitude: (BrGlamorousLinkButtonLabelAptitude new
-								labelDo: [ :aLabelElement | aLabelElement padding: (BlInsets all: 0) ]);
+								labelDo: [ :aLabelElement | 
+									aLabelElement
+										padding: (BlInsets all: 0);
+										defaultTextForeground: button theme button defaultTextColor ]);
 						addAptitude: (BrGlamorousLinkButtonExteriorInnerAptitude new
-								backgroundPaint: (BrGlamorousColors textHighlightColor alpha: 0.5));
+								backgroundPaint: (button theme button textHighlightColor alpha: 0.5));
 						geometry: (BlRoundedRectangleGeometry cornerRadius: 4) ].
 
 			button

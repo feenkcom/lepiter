@@ -12,7 +12,7 @@ Class {
 
 { #category : #accessing }
 LeExportUnsupportedTextSnippetNodeLogItem >> color [
-	^ BrGlamorousColors errorBackgroundColor
+	^ BlTheme default status errorTextForeground
 ]
 
 { #category : #accessing }

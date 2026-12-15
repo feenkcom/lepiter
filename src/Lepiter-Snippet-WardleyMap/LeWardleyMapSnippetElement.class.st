@@ -40,24 +40,25 @@ LeWardleyMapSnippetElement >> gtWardleyScriptFor: aView [
 { #category : #initialization }
 LeWardleyMapSnippetElement >> initialize [
 	super initialize.
-	
+
 	wardleyMapElement := GtWardleyMapElement new.
 	wardleyMapElement vExact: 300.
-	
-	wardleyMapElement addAptitude: BrGlamorousWithVerticalResizerAptitude new beBottom.
+
+	wardleyMapElement
+		addAptitude: BrGlamorousWithVerticalResizerAptitude new beBottom.
 	wardleyMapElement
 		when: BlResizerResizedEvent
 		do: [ :aResizerEvent | self snippet height: aResizerEvent extent y ].
 
 	maximizerAptitude := BrGlamorousWithMaximizerAptitude new
-		// GtWardleyMapElement;
-		preferredBackground: Color white.
-		
+			// GtWardleyMapElement;
+			preferredBackground: self theme default contentBackground.
+
 	wardleyMapContainer := BrVerticalPane new
-		fitContent;
-		clipChildren: true;
-		addAptitude: maximizerAptitude;
-		addChild: wardleyMapElement.
+			fitContent;
+			clipChildren: true;
+			addAptitude: maximizerAptitude;
+			addChild: wardleyMapElement.
 	self onSnippetViewModelFocused: false
 ]
 

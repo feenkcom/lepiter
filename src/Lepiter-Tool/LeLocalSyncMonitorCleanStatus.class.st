@@ -21,7 +21,7 @@ LeLocalSyncMonitorCleanStatus >> shortName [
 
 { #category : #accessing }
 LeLocalSyncMonitorCleanStatus >> statusColor [
-	^ Color green muchDarker
+	^ BlTheme default status successTextForeground
 ]
 
 { #category : #accessing }

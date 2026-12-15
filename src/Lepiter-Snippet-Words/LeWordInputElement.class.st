@@ -81,11 +81,15 @@ LeWordInputElement >> newEditorElement [
 { #category : #'private - instance creation' }
 LeWordInputElement >> newLabelElement [
 	^ BrLabel new
-		aptitude: (BrGlamorousLabelAptitude new foreground: Color gray);
+		aptitude: BrGlamorousMetadataLabelAptitude new;
 		text: 'Word';
-		margin: (BlInsets top: 0 right: 5 bottom: 0 left: 0);
+		margin: (BlInsets
+				top: 0
+				right: 5
+				bottom: 0
+				left: 0);
 		constraintsDo: [ :c | c linear vertical alignCenter ];
-		fitContent.
+		fitContent
 ]
 
 { #category : #'api - editor' }

@@ -10,7 +10,8 @@ GtPharoPatternStyler >> visitMessage: aMessage [
 		ifTrue: [ aMessage selectorParts
 				do: [ :each | 
 					self
-						attributes: {BlTextForegroundAttribute color: Color blue darker}
+						attributes: {BlTextForegroundAttribute
+									color: self theme editor pharoDeclaredVariableForeground}
 						from: each startPosition
 						to: each stopPosition ] ].
 	^ super visitMessage: aMessage
@@ -40,7 +41,8 @@ GtPharoPatternStyler >> visitNamedVariable: aNamedVariable [
 { #category : #visiting }
 GtPharoPatternStyler >> visitPatternVariable: aNamedVariable [
 	self
-		attributes: {BlTextForegroundAttribute color: Color blue darker}
+		attributes: {BlTextForegroundAttribute
+					color: self theme editor pharoDeclaredVariableForeground}
 		from: aNamedVariable startPosition
 		to: aNamedVariable stopPosition
 ]

@@ -54,7 +54,9 @@ LeSearchClassReferencesFilter >> leHighlighters [
 								variableNames: #(value)
 								styleBlock: [ :styler :token | 
 									(token source sameContentAs: self name)
-										ifTrue: [ styler underlineColor: BrGlamorousColors textHighlightColor thickness: 3 ] ]});
+										ifTrue: [ styler
+												underlineColor: BlTheme default editor sourceReferenceHighlight
+												thickness: 3 ] ]});
 		yourself
 ]
 

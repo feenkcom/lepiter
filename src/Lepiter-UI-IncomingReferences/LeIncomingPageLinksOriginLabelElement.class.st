@@ -9,8 +9,8 @@ Class {
 { #category : #initialization }
 LeIncomingPageLinksOriginLabelElement >> initialize [
 	super initialize.
-	
-	self aptitude: (BrGlamorousLabelAptitude new tightMeasurement foreground: Color gray)
+
+	self aptitude: BrGlamorousMetadataLabelAptitude new tightMeasurement
 ]
 
 { #category : #'api - incoming page links origin label view model' }

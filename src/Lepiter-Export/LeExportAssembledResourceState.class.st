@@ -17,7 +17,7 @@ LeExportAssembledResourceState >> asTotalStateFromSameTypes: someStates [
 
 { #category : #accessing }
 LeExportAssembledResourceState >> color [
-	^ BrGlamorousColors successBackgroundColor
+	^ BlTheme default status successTextForeground
 ]
 
 { #category : #'api - duration' }
@@ -61,9 +61,9 @@ LeExportAssembledResourceState >> isReady [
 LeExportAssembledResourceState >> label [
 	| aText aDuration |
 	aText := 'ready' asRopedText foreground: self color.
-	aDuration := ' ({1})' format: { self duration gtShortPrintString }.
-	aText append: (aDuration asRopedText 
-		foreground: BrGlamorousColors disabledButtonTextColor).
+	aDuration := ' ({1})' format: {self duration gtShortPrintString}.
+	aText
+		append: (aDuration asRopedText foreground: BlTheme default label metadataTextForeground).
 
 	^ aText
 ]

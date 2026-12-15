@@ -9,8 +9,7 @@ Class {
 
 { #category : #converting }
 LeLepiterToolStencil >> asPreviewElement [
-	^ BlElement new
-		background: Color white
+	^ BlElement new background: BlTheme default default backdropBackground
 ]
 
 { #category : #'api - instantiation' }

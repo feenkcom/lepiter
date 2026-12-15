@@ -54,7 +54,9 @@ LePage >> asPreviewElement [
 
 { #category : #'*Lepiter-UI' }
 LePage >> dependenciesMapFor: aMondrian [
-	| all |
+	| all aTheme somePageColors |
+	aTheme := aMondrian root theme.
+	somePageColors := aTheme default distinctTenStrongColors.
 	all := {self} asSet
 			, (self incomingLinks
 					collect: [ :x | 
@@ -70,11 +72,15 @@ LePage >> dependenciesMapFor: aMondrian [
 			| element |
 			element := BlElement new
 					size: (each = self ifTrue: [ 10 @ 10 ] ifFalse: [ 5 @ 5 ]);
-					border: (each = self ifTrue: [ BlBorder paint: Color black ] ifFalse: [ BlBorder empty ]);
+					border: (each = self
+							ifTrue: [ BlBorder paint: aTheme label defaultTextForeground ]
+							ifFalse: [ BlBorder empty ]);
 					when: BlClickEvent do: [ :e | e target phlow spawnObject: each ];
 					aptitude: (self hoverPage: each forNodeElement: element);
 					geometry: BlCircleGeometry new;
-					background: (each isDailyNote ifTrue: [ Color blue ] ifFalse: [ Color red ]) ];
+					background: (each isDailyNote
+							ifTrue: [ somePageColors second ]
+							ifFalse: [ somePageColors first ]) ];
 		with: all.
 	aMondrian edges
 		fromNearestTightCircle;
@@ -82,8 +88,9 @@ LePage >> dependenciesMapFor: aMondrian [
 		stencil: [ :each | 
 			BlLineElement new
 				zIndex: -1;
-				border: (BlBorder paint: (Color lightGray alpha: 0.5) width: 1);
-				toHead: (BlArrowheadSimpleArrow new border: (BlBorder paint: Color lightGray width: 1)) ];
+				border: (BlBorder paint: (aTheme default subtleBorderColor alpha: 0.5) width: 1);
+				toHead: (BlArrowheadSimpleArrow new
+						border: (BlBorder paint: aTheme default subtleBorderColor width: 1)) ];
 		connect: all
 			toAll: [ :each | 
 				each allChildOutgoingTextualLinks
@@ -340,7 +347,8 @@ LePage >> reachablePagesMapFor: aMondrian from: aStartPage [
 	The map shows the current page in blue, reachable pages in dark green, and unreachable pages in red. To avoid clutter, the ToC page is not included, but is considered for reachability. Nodes are scaled according to their word count.
 	Only named pages are included."
 
-	| nonTocPages allReachedPages minSize maxSize maxWordVal |
+	| nonTocPages allReachedPages minSize maxSize maxWordVal aTheme |
+	aTheme := aMondrian root theme.
 	nonTocPages := self database pagesByName reject: #isTableOfContents.
 
 	allReachedPages := aStartPage
@@ -355,13 +363,13 @@ LePage >> reachablePagesMapFor: aMondrian from: aStartPage [
 		stencil: [ :each | 
 			| element color size scaledSize |
 			color := (allReachedPages includes: each)
-					ifTrue: [ Color green muchDarker ]
-					ifFalse: [ Color red ].
+					ifTrue: [ aTheme status successTextForeground ]
+					ifFalse: [ aTheme status errorTextForeground ].
 			scaledSize := ((maxSize - minSize) * each wordCount sqrt / maxWordVal)
 					truncated + minSize.
 			size := scaledSize @ scaledSize.
 			each = aStartPage
-				ifTrue: [ color := Color blue.
+				ifTrue: [ color := aTheme link color.
 					size := 30 @ 30 ].
 			element := BlElement new
 					background: color;
@@ -373,8 +381,8 @@ LePage >> reachablePagesMapFor: aMondrian from: aStartPage [
 		with: nonTocPages.
 	aMondrian edges
 		stencil: [ BlLineElement new
-				border: Color veryLightGray;
-				toHead: (BlArrowheadSimpleArrow new border: Color veryLightGray);
+				border: aTheme default subtleBorderColor;
+				toHead: (BlArrowheadSimpleArrow new border: aTheme default subtleBorderColor);
 				zIndex: -1 ];
 		connectToAll: [ :page | page allOutgoingTextualLinks collectAsSet: #target ].
 	aMondrian layout force

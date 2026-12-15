@@ -10,7 +10,7 @@ TLeExportResourceState >> asTotalStateFromSameTypes: someStates [
 
 { #category : #accessing }
 TLeExportResourceState >> color [
-	^ Color black
+	^ BlTheme default label defaultTextForeground
 ]
 
 { #category : #testing }

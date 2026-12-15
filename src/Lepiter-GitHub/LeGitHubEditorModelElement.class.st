@@ -60,28 +60,32 @@ LeGitHubEditorModelElement >> initializeInputFieldsElement [
 LeGitHubEditorModelElement >> initializeToolbarElement [
 	| anAcceptButton |
 	toolbarElement := BrToolbar new
-		aptitude: BrGlamorousToolbarAptitude;
-		hMatchParent;
-		vFitContent.
-	
+			aptitude: BrGlamorousToolbarAptitude;
+			hMatchParent;
+			vFitContent.
+
 	anAcceptButton := BrButton new
-		aptitude: BrGlamorousButtonWithIconAptitude;
-		icon: BrGlamorousVectorIcons accept;
-		label: 'Accept';
-		action: [ :aButton | self onAcceptAction: aButton ];
-		margin: (BlInsets top: 0 right: 0 bottom: 0 left: 0);
-		constraintsDo: [ :c | c linear horizontal alignLeft ];
-		fitContent.
-		
+			aptitude: BrGlamorousButtonWithIconAptitude;
+			icon: BrGlamorousVectorIcons accept;
+			label: 'Accept';
+			action: [ :aButton | self onAcceptAction: aButton ];
+			margin: (BlInsets
+					top: 0
+					right: 0
+					bottom: 0
+					left: 0);
+			constraintsDo: [ :c | c linear horizontal alignLeft ];
+			fitContent.
+
 	self toolbarElement addItem: anAcceptButton.
-	
+
 	errorLabel := BrLabel new
-		id: LeGitHubErrorMessageElementId;
-		aptitude: (BrGlamorousLabelAptitude new foreground: BrGlamorousColors errorBackgroundColor);
-		text: '';
-		vFitContentLimited;
-		vFitContent.
-		
+			id: LeGitHubErrorMessageElementId;
+			aptitude: (BrGlamorousLabelAptitude new foreground: self theme status errorTextForeground);
+			text: '';
+			vFitContentLimited;
+			vFitContent.
+
 	self toolbarElement addItem: errorLabel
 ]
 
@@ -95,29 +99,35 @@ LeGitHubEditorModelElement >> inputFieldsElement [
 LeGitHubEditorModelElement >> newInputNamed: aName onModificationDo: aModificationBlock [
 	| aLabel anEditor |
 	aLabel := BrLabel new
-		aptitude: (BrGlamorousLabelAptitude new foreground: Color gray);
-		text: aName;
-		margin: (BlInsets top: 0 right: 0 bottom: 5 left: 0);
-		constraintsDo: [ :c | c grid horizontal alignLeft ];
-		fitContent.
+			aptitude: BrGlamorousMetadataLabelAptitude new;
+			text: aName;
+			margin: (BlInsets
+					top: 0
+					right: 0
+					bottom: 5
+					left: 0);
+			constraintsDo: [ :c | c grid horizontal alignLeft ];
+			fitContent.
 	self inputFieldsElement addChild: aLabel.
-	
+
 	anEditor := BrEditor new
-		id: (LeGitHubInputFieldId new name: aName);
-		aptitude: BrGlamorousEditorAptitude + BrGlamorousInputFieldSpacingAptitude;
-		inputFilter: BrTextEditorNoSpaceInputFilter new;
-		margin: (BlInsets top: 0 right: 0 bottom: 5 left: 5);
-		constraintsDo: [ :c | c grid horizontal alignLeft ];
-		vFitContent;
-		hMatchParent.
-	
-	anEditor editor
-		when: BrTextEditorModifiedEvent
-		do: aModificationBlock.
-		
+			id: (LeGitHubInputFieldId new name: aName);
+			aptitude: BrGlamorousEditorAptitude + BrGlamorousInputFieldSpacingAptitude;
+			inputFilter: BrTextEditorNoSpaceInputFilter new;
+			margin: (BlInsets
+					top: 0
+					right: 0
+					bottom: 5
+					left: 5);
+			constraintsDo: [ :c | c grid horizontal alignLeft ];
+			vFitContent;
+			hMatchParent.
+
+	anEditor editor when: BrTextEditorModifiedEvent do: aModificationBlock.
+
 	self inputFieldsElement addChild: anEditor.
-	
-	^ anEditor.
+
+	^ anEditor
 ]
 
 { #category : #'private - instance creation' }

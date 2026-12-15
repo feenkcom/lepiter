@@ -10,7 +10,7 @@ Class {
 
 { #category : #accessing }
 LeLinkReferenceExistsStatus >> color [
-	^ BrGlamorousColors successBackgroundColor
+	^ BlTheme default status successTextForeground
 ]
 
 { #category : #accessing }

@@ -61,7 +61,7 @@ LeExampleSnippetElement >> computeExamplePreviewElement [
 							alignCenter;
 							background: self theme default backdropBackground;
 							addChild: (BrLabel new
-									aptitude: (BrGlamorousLabelAptitude new light foreground: Color veryDarkGray);
+									aptitude: BrGlamorousMetadataLabelAptitude new light;
 									text: 'Example not found')) ].
 
 	aViewModel cacheExamplePreview: anElement withFingerprint: aFingerprint.
@@ -119,80 +119,102 @@ LeExampleSnippetElement >> exportExample [
 { #category : #initialization }
 LeExampleSnippetElement >> initialize [
 	super initialize.
-	
+
 	mutexPreviewComputation := Mutex new.
-	
+
 	exampleContainer := BlElement new
-		constraintsDo: [ :c | 
-			c horizontal matchParent.
-			c vertical fitContent ];
-		layout: BlLinearLayout vertical;
-		padding: (BlInsets top: 5 left: 7 bottom: 5 right: 5);
-		yourself.	
-	
+			constraintsDo: [ :c | 
+				c horizontal matchParent.
+				c vertical fitContent ];
+			layout: BlLinearLayout vertical;
+			padding: (BlInsets
+					top: 5
+					left: 7
+					bottom: 5
+					right: 5);
+			yourself.
+
 	exampleEditor := GtTextualCoderElement new
-		hMatchParent;
-		vFitContent;
-		aptitude: BrGlamorousRegularEditorAptitude + BrGlamorousEditorSpacingAptitude;
-		padding: (BlInsets top: 2 left: 3 bottom: 2 right: 3);
-		margin: (BlInsets left: 2 right: 2).
-		
+			hMatchParent;
+			vFitContent;
+			aptitude: BrGlamorousRegularEditorAptitude + BrGlamorousEditorSpacingAptitude;
+			padding: (BlInsets
+					top: 2
+					left: 3
+					bottom: 2
+					right: 3);
+			margin: (BlInsets left: 2 right: 2).
+
 	LeSnippetEditorElementShortcuter new
 		editor: exampleEditor editorElement;
 		indent;
 		moveUpAndDown;
 		loseFocus.
-	
-	exampleEditor editor 
-		addEventHandler: (LeEditorReachedBorderEventHandler new 
-			snippetElement: self);
+
+	exampleEditor editor
+		addEventHandler: (LeEditorReachedBorderEventHandler new snippetElement: self);
 		ensureNoUndoRedoShortcuts.
-	
+
 	browseExampleButton := BrButton new
-		beSmallSize;
-		disable;
-		aptitude: BrGlamorousButtonWithIconAptitude;
-		icon: BrGlamorousVectorIcons browse;
-		label: 'Browse example code';
-		margin: (BlInsets top: 1 left: 4 bottom: 0 right: 3);
-		action: [ self browseExample ].
+			beSmallSize;
+			disable;
+			aptitude: BrGlamorousButtonWithIconAptitude;
+			icon: BrGlamorousVectorIcons browse;
+			label: 'Browse example code';
+			margin: (BlInsets
+					top: 1
+					left: 4
+					bottom: 0
+					right: 3);
+			action: [ self browseExample ].
 
 	runExampleButton := BrButton new
-		beSmallSize;
-		disable;
-		aptitude: BrGlamorousButtonWithIconAptitude;
-		icon: BrGlamorousVectorIcons playinspect;
-		label: 'Play and inspect example result';
-		margin: (BlInsets top: 1 left: 4 bottom: 0 right: 3);
-		action: [ self runExample ].
-	
+			beSmallSize;
+			disable;
+			aptitude: BrGlamorousButtonWithIconAptitude;
+			icon: BrGlamorousVectorIcons playinspect;
+			label: 'Play and inspect example result';
+			margin: (BlInsets
+					top: 1
+					left: 4
+					bottom: 0
+					right: 3);
+			action: [ self runExample ].
+
 	exportExampleButton := BrButton new
-		beSmallSize;
-		disable;
-		aptitude: BrGlamorousButtonWithIconAptitude;
-		icon: BrGlamorousVectorIcons save;
-		label: 'Export example preview to a file';
-		margin: (BlInsets top: 1 left: 4 bottom: 0 right: 3);
-		action: [ self exportExample ].
-		
+			beSmallSize;
+			disable;
+			aptitude: BrGlamorousButtonWithIconAptitude;
+			icon: BrGlamorousVectorIcons save;
+			label: 'Export example preview to a file';
+			margin: (BlInsets
+					top: 1
+					left: 4
+					bottom: 0
+					right: 3);
+			action: [ self exportExample ].
+
 	toolbarContainer := BrHorizontalPane new
-		hMatchParent;
-		vFitContent;
-		padding: (BlInsets top: 0 left: 3 bottom: 2 right: 3);
-		addChildren: { 
-			BrLabel new
-				margin: (BlInsets top: 1);
-				aptitude: (BrGlamorousLabelAptitude new foreground: Color darkGray);
-				text: '{{gtExample:'.
-			exampleEditor.
-			BrLabel new
-				margin: (BlInsets top: 1);
-				aptitude: (BrGlamorousLabelAptitude new foreground: Color darkGray);
-				text: '}}'.
-			browseExampleButton.
-			exportExampleButton.
-			runExampleButton }.
-	
+			hMatchParent;
+			vFitContent;
+			padding: (BlInsets
+					top: 0
+					left: 3
+					bottom: 2
+					right: 3);
+			addChildren: {BrLabel new
+						margin: (BlInsets top: 1);
+						aptitude: (BrGlamorousLabelAptitude new foreground: self theme markup foreground);
+						text: '{{gtExample:'.
+					exampleEditor.
+					BrLabel new
+						margin: (BlInsets top: 1);
+						aptitude: (BrGlamorousLabelAptitude new foreground: self theme markup foreground);
+						text: '}}'.
+					browseExampleButton.
+					exportExampleButton.
+					runExampleButton}.
+
 	self initializeAsyncFuture
 ]
 

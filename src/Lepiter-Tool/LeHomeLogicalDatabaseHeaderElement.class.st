@@ -27,10 +27,10 @@ LeHomeLogicalDatabaseHeaderElement >> initialize [
 { #category : #initialization }
 LeHomeLogicalDatabaseHeaderElement >> initializeReadOnlyTitleElement [
 	readyOnlyTitleElement := BrLabel new
-		aptitude: (BrGlamorousLabelAptitude new
-			foreground: BrGlamorousColors disabledButtonTextColor;
-			glamorousRegularFontAndSize);
-		text: 'Recent Pages'
+			aptitude: (BrGlamorousLabelAptitude new
+					foreground: self theme label metadataTextForeground;
+					glamorousRegularFontAndSize);
+			text: 'Recent Pages'
 ]
 
 { #category : #'private - accessing' }

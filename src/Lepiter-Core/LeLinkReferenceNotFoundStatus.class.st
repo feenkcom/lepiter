@@ -10,7 +10,7 @@ Class {
 
 { #category : #accessing }
 LeLinkReferenceNotFoundStatus >> color [
-	^ BrGlamorousColors errorBackgroundColor
+	^ BlTheme default status errorTextForeground
 ]
 
 { #category : #accessing }

@@ -67,39 +67,40 @@ LePageCardElement >> initializePreviewElement [
 { #category : #'api - page view model' }
 LePageCardElement >> onPageViewModelChanged [
 	"Is sent when a new page view model is assigned to the element"
-	| summaryElement titleElement summaryText |
 
+	| summaryElement titleElement summaryText |
 	self updateCard.
 
-	titleElement := (BrEditor new
-		aptitude: (BrGlamorousEditorAptitude new glamorousRegularFont bold fontSize: 16);
-		text: self pageViewModel pageTitle;
-		hMatchParent;
-		vFitContent).
-	
+	titleElement := BrEditor new
+			aptitude: (BrGlamorousEditorAptitude new glamorousRegularFont bold fontSize: 16);
+			text: self pageViewModel pageTitle;
+			hMatchParent;
+			vFitContent.
+
 	summaryText := (String
-		streamContents: [ :aStream |
-			"self page allChildrenDepthFirstDo: [ :eachChild | aStream nextPutAll: eachChild content ]" ]
-		limitedTo: 300) asRopedText.
-	
-	summaryElement := (BrEditor new
-		aptitude: (BrGlamorousEditorAptitude new glamorousRegularFont);
-		text: summaryText;
-		"styler: LeBlockStyler new;"
-		matchParent).
-	
+			streamContents: [  "self page allChildrenDepthFirstDo: [ :eachChild | aStream nextPutAll: eachChild content ]":aStream |  ]
+			limitedTo: 300) asRopedText.
+
+	summaryElement := BrEditor new
+			aptitude: BrGlamorousEditorAptitude new glamorousRegularFont;
+			text: summaryText;
+			matchParent.	"styler: LeBlockStyler new;"
+
 	self previewElement removeChildren.
 	self previewElement
 		addChild: titleElement;
 		addChild: summaryElement;
 		addChild: (BrLabel new
-			padding: (BlInsets left: 2 right: 2);
-			aptitude: (BrGlamorousLabelAptitude new fontSize: 10; foreground: Color gray);
-			text: ('{1}' format: { self pageViewModel pageEditOrCreateEmail ifNil: [ '' ] }));
+				padding: (BlInsets left: 2 right: 2);
+				aptitude: (BrGlamorousMetadataLabelAptitude new fontSize: 10);
+				text: ('{1}' format: {self pageViewModel pageEditOrCreateEmail ifNil: [ '' ]}));
 		addChild: (BrLabel new
-			padding: (BlInsets left: 2 right: 2);
-			aptitude: (BrGlamorousLabelAptitude new fontSize: 10; foreground: Color gray);
-			text: ('{1}' format: { self pageViewModel pageLatestEditTime ifNil: [ '' ] ifNotNil: [ :aLeTime | aLeTime asDate asString ] })).
+				padding: (BlInsets left: 2 right: 2);
+				aptitude: (BrGlamorousMetadataLabelAptitude new fontSize: 10);
+				text: ('{1}'
+						format: {self pageViewModel pageLatestEditTime
+									ifNil: [ '' ]
+									ifNotNil: [ :aLeTime | aLeTime asDate asString ]}))
 ]
 
 { #category : #'private - accessing' }

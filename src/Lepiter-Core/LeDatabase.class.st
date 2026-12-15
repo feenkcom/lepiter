@@ -519,19 +519,24 @@ LeDatabase >> gtMapFor: aView [
 	^ aView mondrian
 		title: 'Map';
 		painting: [ :m | 
+			| aTheme somePageColors |
+			aTheme := m root theme.
+			somePageColors := aTheme default distinctTenStrongColors.
 			m nodes
 				stencil: [ :each | 
 					BlElement new
 						size: 5 @ 5;
 						geometry: BlCircleGeometry new;
-						background: (each isDailyNote ifTrue: [ Color blue ] ifFalse: [ Color red ]) ];
+						background: (each isDailyNote
+								ifTrue: [ somePageColors second ]
+								ifFalse: [ somePageColors first ]) ];
 				with: (self pagesByDate
 						select: [ :each | each allChildOutgoingTextualLinks notEmpty or: [ each incomingLinks notEmpty ] ]).
 			m edges
 				stencil: [ :each | 
 					BlLineElement new
 						zIndex: -1;
-						border: (BlBorder paint: (Color veryVeryLightGray alpha: 0.5)) ];
+						border: (BlBorder paint: (aTheme default subtleBorderColor alpha: 0.5)) ];
 				connectToAll: [ :each | 
 					(each allChildOutgoingTextualLinks
 						collect: [ :l | l target ifNotNil: [ :v | v page ] ]) asSet ].

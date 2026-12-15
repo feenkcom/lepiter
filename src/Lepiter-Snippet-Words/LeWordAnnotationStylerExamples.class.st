@@ -22,14 +22,14 @@ LeWordAnnotationStylerExamples >> assertForegroundOfButtonLabel: text hasColor: 
 
 { #category : #asserting }
 LeWordAnnotationStylerExamples >> assertForegroundOfText: text hasColor: expectedColor [
-	| textColor foregroundAttribute attributes |
+	| aTheme textColor foregroundAttribute attributes |
+	aTheme := BlTheme default.
 	attributes := text attributesAt: 1.
 	foregroundAttribute := attributes
 			detect: [ :each | each class = BlTextForegroundAttribute ]
 			ifNone: [ self assert: false description: 'Missing foreground attribute' ].
-	textColor := foregroundAttribute paint
-			blocResolveColorForTheme: BrGlamorousLightTheme new.
-	self assert: textColor equals: expectedColor
+	textColor := foregroundAttribute paint blocResolveColorForTheme: aTheme.
+	self assert: textColor equals: (expectedColor blocResolveColorForTheme: aTheme)
 ]
 
 { #category : #asserting }
@@ -74,11 +74,15 @@ LeWordAnnotationStylerExamples >> styleExistingWordAnnotation [
 	text := self textOfSnippetWithWordAnnotation.
 	attributes := text attributesAt: 1.
 
-	self assertForegroundOfText: text hasColor: BrGlamorousColors textMarkupColor.
-	self assert: (attributes anySatisfy: [ :each | each class = BrTextAdornmentDynamicAttribute ]).
-	self assert: (attributes anySatisfy: [ :each | each class = GtButtonAttribute ]).
-	self assert: (attributes anySatisfy: [ :each | each class = GtCachedTextExpandButtonAttribute ]).
-	self assertForegroundOfButtonLabel: text hasColor: BrGlamorousColors linkColor.
+	self assertForegroundOfText: text hasColor: BlTheme default markup foreground.
+	self
+		assert: (attributes anySatisfy: [ :each | each class = BrTextAdornmentDynamicAttribute ]).
+	self
+		assert: (attributes anySatisfy: [ :each | each class = GtButtonAttribute ]).
+	self
+		assert: (attributes
+				anySatisfy: [ :each | each class = GtCachedTextExpandButtonAttribute ]).
+	self assertForegroundOfButtonLabel: text hasColor: BlTheme default link color.
 
 	^ text
 ]
@@ -91,15 +95,19 @@ LeWordAnnotationStylerExamples >> styleExpandedWordAnnotation [
 	text := self textOfSnippetWithExpandedWordAnnotation.
 	attributes := text attributesAt: 1.
 
-	self assertForegroundOfText: text hasColor: BrGlamorousColors textMarkupColor.
-	self assert: (attributes anySatisfy: [ :each | each class = BrTextAdornmentDynamicAttribute ]).
-	self assert: (attributes anySatisfy: [ :each | each class = GtButtonAttribute ]).
-	self assert: (attributes anySatisfy: [ :each | each class = GtCachedTextExpandButtonAttribute ]).
+	self assertForegroundOfText: text hasColor: BlTheme default markup foreground.
+	self
+		assert: (attributes anySatisfy: [ :each | each class = BrTextAdornmentDynamicAttribute ]).
+	self
+		assert: (attributes anySatisfy: [ :each | each class = GtButtonAttribute ]).
+	self
+		assert: (attributes
+				anySatisfy: [ :each | each class = GtCachedTextExpandButtonAttribute ]).
 	expandedAttribute := attributes
-		detect: [ :each | each class = GtCachedTextExpandButtonAttribute ]
-		ifNone: [ self assert: false description: 'Missing expanded attribute' ].
+			detect: [ :each | each class = GtCachedTextExpandButtonAttribute ]
+			ifNone: [ self assert: false description: 'Missing expanded attribute' ].
 	self assert: expandedAttribute isExpanded.
-	self assertForegroundOfButtonLabel: text hasColor: BrGlamorousColors linkColor.
+	self assertForegroundOfButtonLabel: text hasColor: BlTheme default link color.
 
 	^ text
 ]

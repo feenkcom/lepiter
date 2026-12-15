@@ -11,7 +11,7 @@ Class {
 
 { #category : #accessing }
 LeExportUninitializedResourceState >> color [
-	^ BrGlamorousColors failureBackgroundColor
+	^ BlTheme default status failureTextForeground
 ]
 
 { #category : #testing }

@@ -76,19 +76,17 @@ LeContextMenuSnippetItemsCollector >> createMenuItemFromPragma: aPragma [
 { #category : #'gt - extensions' }
 LeContextMenuSnippetItemsCollector >> gtMenuItemsFor: aView [
 	<gtView>
-	
-	^ aView columnedList 
+	^ aView columnedList
 		title: 'Menu items';
 		items: [ self collectMenuItems ];
 		column: 'Title' text: #title;
 		column: 'Snippet' text: #snippetClass;
-		column: 'Priority' text: [ :aMenuItem | 
-			aMenuItem isDefaultPriority
-				ifTrue: [ 
-					aMenuItem priority asRopedText 
-						foreground: BrGlamorousColors disabledButtonTextColor ] 
-				ifFalse: [ 
-					aMenuItem priority asRopedText ] ]
+		column: 'Priority'
+			text: [ :aMenuItem | 
+				aMenuItem isDefaultPriority
+					ifTrue: [ aMenuItem priority asRopedText
+							foreground: BlTheme default label metadataTextForeground ]
+					ifFalse: [ aMenuItem priority asRopedText ] ]
 ]
 
 { #category : #configuration }

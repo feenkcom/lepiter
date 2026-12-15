@@ -59,14 +59,12 @@ LeLocalSyncLogicalDatabaseMonitorStatus >> shortName [
 
 { #category : #accessing }
 LeLocalSyncLogicalDatabaseMonitorStatus >> statusColor [
+	self isErrorStatus ifTrue: [ ^ BlTheme default status errorTextForeground ].
 
-	self isErrorStatus ifTrue: 
-		[ ^ Color red ].
+	self hasPendingChanges
+		ifTrue: [ ^ BlTheme default status failureTextForeground ].
 
-	self hasPendingChanges ifTrue: 
-		[ ^ Color yellow muchDarker ].
-
-	^ Color green muchDarker
+	^ BlTheme default status successTextForeground
 ]
 
 { #category : #accessing }

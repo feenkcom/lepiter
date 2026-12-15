@@ -31,7 +31,8 @@ LeSnippetGroup >> gtByPageFor: aView [
 				margin: (BlInsets all: 10);
 				headerElementStencil: [ BrLabel new
 						margin: (BlInsets top: 20);
-						aptitude: (BrGlamorousLabelAptitude new foreground: Color gray)
+						aptitude: (BrGlamorousLabelAptitude new
+								foreground: list theme label metadataTextForeground)
 								+ (BrStyleCommonAptitude new
 										default: [ :aStyle | 
 											aStyle

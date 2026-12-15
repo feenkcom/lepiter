@@ -489,29 +489,26 @@ LeElementSnippetElement >> updateCoderHeightTo: aHeight [
 
 { #category : #'private - coder' }
 LeElementSnippetElement >> updateCoderWhenFocused: isFocused [
-	self isCoderCreated
-		ifFalse: [ ^ self ].
+	self isCoderCreated ifFalse: [ ^ self ].
 
 	isFocused
 		ifTrue: [ coderResizer visibility: BlVisibility visible ]
 		ifFalse: [ coderResizer visibility: BlVisibility gone ].
 
 	isFocused
-		ifTrue: [
-			coderDecorationBar constraintsDo: [ :c | c grid vertical span: 2 ].
-			coderDecorationBar background: BrGlamorousColors primaryBorderColor ]
-		ifFalse: [
-			coderDecorationBar constraintsDo: [ :c | c grid vertical span: 1 ].
-			coderDecorationBar background: BrGlamorousColors lightBorderColor ].
-			
+		ifTrue: [ coderDecorationBar constraintsDo: [ :c | c grid vertical span: 2 ].
+			coderDecorationBar
+				background: coderDecorationBar theme default primaryBorderColor ]
+		ifFalse: [ coderDecorationBar constraintsDo: [ :c | c grid vertical span: 1 ].
+			coderDecorationBar
+				background: coderDecorationBar theme default subtleBorderColor ].
+
 	isFocused
-		ifTrue: [
-			coderToolbar constraintsDo: [ :c | c grid horizontal span: 1 ].
+		ifTrue: [ coderToolbar constraintsDo: [ :c | c grid horizontal span: 1 ].
 			coderToolbar visibility: BlVisibility visible ]
-		ifFalse: [
-			coderToolbar constraintsDo: [ :c | c grid horizontal span: 2 ].
+		ifFalse: [ coderToolbar constraintsDo: [ :c | c grid horizontal span: 2 ].
 			coderToolbar visibility: BlVisibility hidden ].
-	
+
 	isFocused
 		ifTrue: [ coderElement requestFocus ]
 		ifFalse: [ coderElement loseFocus ]

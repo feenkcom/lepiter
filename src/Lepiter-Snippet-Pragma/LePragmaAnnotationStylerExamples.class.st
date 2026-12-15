@@ -22,14 +22,14 @@ LePragmaAnnotationStylerExamples >> assertForegroundOfButtonLabel: text hasColor
 
 { #category : #examples }
 LePragmaAnnotationStylerExamples >> assertForegroundOfText: text hasColor: expectedColor [
-	| textColor foregroundAttribute attributes |
+	| aTheme textColor foregroundAttribute attributes |
+	aTheme := BlTheme default.
 	attributes := text attributesAt: 1.
 	foregroundAttribute := attributes
 			detect: [ :each | each class = BlTextForegroundAttribute ]
 			ifNone: [ self assert: false description: 'Missing foreground attribute' ].
-	textColor := foregroundAttribute paint
-			blocResolveColorForTheme: BrGlamorousLightTheme new.
-	self assert: textColor equals: expectedColor
+	textColor := foregroundAttribute paint blocResolveColorForTheme: aTheme.
+	self assert: textColor equals: (expectedColor blocResolveColorForTheme: aTheme)
 ]
 
 { #category : #examples }
@@ -44,10 +44,8 @@ LePragmaAnnotationStylerExamples >> attributesOfExistingPragmaAnnotation [
 	self
 		assert: (attributes
 				anySatisfy: [ :each | each class = GtCachedTextExpandButtonAttribute ]).
-	self assertForegroundOfText: text hasColor: (Color black alpha: 0.6).
-	self
-		assertForegroundOfButtonLabel: text
-		hasColor: BrGlamorousColors linkColor.
+	self assertForegroundOfText: text hasColor: BlTheme default markup foreground.
+	self assertForegroundOfButtonLabel: text hasColor: BlTheme default link color.
 	^ attributes
 ]
 
@@ -85,7 +83,7 @@ LePragmaAnnotationStylerExamples >> styleExpandedPragmaAnnotation [
 	| text attributes expandedAttribute |
 	text := self textOfSnippetWithExpandedPragmaAnnotation.
 	attributes := text attributesAt: 1.
-	self assertForegroundOfText: text hasColor: BrGlamorousColors textMarkupColor.
+	self assertForegroundOfText: text hasColor: BlTheme default markup foreground.
 	self
 		assert: (attributes anySatisfy: [ :each | each class = BrTextAdornmentDynamicAttribute ]).
 	self
@@ -97,7 +95,7 @@ LePragmaAnnotationStylerExamples >> styleExpandedPragmaAnnotation [
 			ifNone: [ self assert: false description: 'Missing expanded attribute' ].
 	self assert: expandedAttribute isExpanded.
 
-	self assertForegroundOfButtonLabel: text hasColor: BrGlamorousColors linkColor.
+	self assertForegroundOfButtonLabel: text hasColor: BlTheme default link color.
 
 	^ text
 ]
@@ -110,9 +108,7 @@ LePragmaAnnotationStylerExamples >> styleMissingPragmaAnnotation [
 	text := self textOfSnippetWithMissingPragmaAnnotation.
 	attributes := text attributesAt: 1.
 
-	self
-		assertForegroundOfText: text
-		hasColor: BrGlamorousColors linkWithErrorColor.
+	self assertForegroundOfText: text hasColor: BlTheme default link errorColor.
 
 	self
 		assert: (attributes anySatisfy: [ :each | each class = BrTextAdornmentDynamicAttribute ]).
@@ -122,7 +118,7 @@ LePragmaAnnotationStylerExamples >> styleMissingPragmaAnnotation [
 
 	self
 		assertForegroundOfButtonLabel: text
-		hasColor: BrGlamorousColors linkWithErrorColor.
+		hasColor: BlTheme default link errorColor.
 
 	^ text
 ]

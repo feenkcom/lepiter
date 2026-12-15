@@ -26,14 +26,15 @@ LePharoLinkSnippetElement >> serverStrategy [
 { #category : #private }
 LePharoLinkSnippetElement >> updateLanguageLabel [
 	| serverAddress label |
-
 	serverAddress := self serverStrategy applicationSettings serverSocketAddress.
-	label := String streamContents: [ :stream |
-		stream
-			<< 'Pharo @ ';
-			<< serverAddress ipOrName;
-			<< ':';
-			print: serverAddress port ].
-	languageElement text: (label asRopedText glamorousRegularFont foreground: BrGlamorousColors textMarkupColor).
-
+	label := String
+			streamContents: [ :stream | 
+				stream
+					<< 'Pharo @ ';
+					<< serverAddress ipOrName;
+					<< ':';
+					print: serverAddress port ].
+	languageElement
+		text: (label asRopedText glamorousRegularFont
+				foreground: languageElement theme markup foreground)
 ]

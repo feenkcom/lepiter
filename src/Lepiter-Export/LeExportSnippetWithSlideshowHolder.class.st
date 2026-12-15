@@ -23,17 +23,15 @@ LeExportSnippetWithSlideshowHolder >> allSlides: anObject [
 LeExportSnippetWithSlideshowHolder >> gtAllSlidesFor: aView [
 	<gtView>
 	allSlides ifNil: [ ^ aView empty ].
-	
+
 	^ aView columnedList
 		title: 'Slides';
 		priority: 15;
 		items: [ allSlides ifNil: [ #() ] ];
-		column: 'Index' 
-			text: [ :eachItem :eachIndex | 
-				eachIndex asRopedText foreground: Color gray ]
+		column: 'Index'
+			text: [ :eachItem :eachIndex | eachIndex asRopedText foreground: BlTheme default label metadataTextForeground ]
 			width: 45;
-		column: 'Item' 
-			text: [ :eachItem | eachItem gtDisplayText ].
+		column: 'Item' text: [ :eachItem | eachItem gtDisplayText ]
 ]
 
 { #category : #'gt - extensions' }

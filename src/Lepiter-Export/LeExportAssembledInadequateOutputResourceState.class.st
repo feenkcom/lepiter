@@ -12,7 +12,7 @@ Class {
 
 { #category : #accessing }
 LeExportAssembledInadequateOutputResourceState >> color [
-	^ BrGlamorousColors failureBackgroundColor
+	^ BlTheme default status failureTextForeground
 ]
 
 { #category : #accessing }

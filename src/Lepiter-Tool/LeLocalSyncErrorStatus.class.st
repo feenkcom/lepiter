@@ -21,7 +21,7 @@ LeLocalSyncErrorStatus >> isErrorStatus [
 
 { #category : #accessing }
 LeLocalSyncErrorStatus >> statusColor [
-	^ Color red
+	^ BlTheme default status errorTextForeground
 ]
 
 { #category : #accessing }

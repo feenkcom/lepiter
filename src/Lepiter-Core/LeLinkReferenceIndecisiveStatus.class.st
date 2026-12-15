@@ -10,7 +10,7 @@ Class {
 
 { #category : #accessing }
 LeLinkReferenceIndecisiveStatus >> color [
-	^ BrGlamorousColors disabledButtonTextColor
+	^ super color
 ]
 
 { #category : #accessing }

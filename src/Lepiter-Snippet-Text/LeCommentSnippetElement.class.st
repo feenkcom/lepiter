@@ -103,7 +103,7 @@ LeCommentSnippetElement >> initializeContentElement [
 { #category : #initalization }
 LeCommentSnippetElement >> initializeEditorElement [
 	super initializeEditorElement.
-	editorElement background: Color paleYellow.
+	editorElement background: editorElement theme default newsBackgroundColor.
 	editorElement padding: (BlInsets all: 5)
 ]
 

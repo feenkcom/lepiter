@@ -39,13 +39,15 @@ LePageStructureNode >> addedNodesCount [
 
 { #category : #'gt - extensions' }
 LePageStructureNode >> backgroundColor [
-	self isAdded 
-		ifTrue: [ ^ Color green muchDarker ].
-	self isModified 
-		ifTrue: [ ^ Color red muchDarker ].
-	self isResolved 
-		ifTrue: [ ^ Color blue muchDarker ].
-	^ Color gray
+	^ self backgroundColorForTheme: BlTheme default
+]
+
+{ #category : #accessing }
+LePageStructureNode >> backgroundColorForTheme: aTheme [
+	self isAdded ifTrue: [ ^ aTheme status successTextForeground ].
+	self isModified ifTrue: [ ^ aTheme status errorTextForeground ].
+	self isResolved ifTrue: [ ^ aTheme link color ].
+	^ aTheme label metadataTextForeground
 ]
 
 { #category : #accessing }
@@ -196,31 +198,32 @@ LePageStructureNode >> movedNodesCount [
 
 { #category : #'gt - extensions' }
 LePageStructureNode >> paintStructureOn: mondrian [
-	mondrian nodes 
-		shape: [ :aNode |
-			BrLabel new 
-				text: aNode typeName; 
+	mondrian nodes
+		shape: [ :aNode | 
+			BrLabel new
+				text: aNode typeName;
 				aptitude: (BrGlamorousLabelAptitude new
-					foreground: aNode backgroundColor;
-					in: [ :aptitude |
-						aNode isMoved ifTrue: [ 
-							aptitude underline ].
-						aNode isRemoved ifTrue: [ 
-							aptitude decorationDo: [ :d | d lineThrough ] ].
-						aptitude ]) ];
+						foreground: (aNode backgroundColorForTheme: mondrian root theme);
+						in: [ :aptitude | 
+							aNode isMoved ifTrue: [ aptitude underline ].
+							aNode isRemoved ifTrue: [ aptitude decorationDo: [ :d | d lineThrough ] ].
+							aptitude ]) ];
 		with: (self withDeepCollect: #childNodes).
 	mondrian edges
-		stencil: [:class | 
-			BlParabollaArcElement new 
+		stencil: [ :class | 
+			BlParabollaArcElement new
 				zIndex: 0;
 				curvatureFraction: 0.3;
-				border: (BlBorder paint: (Color gray alpha: 0.5) width: 2);
+				border: (BlBorder paint: mondrian root theme default subtleBorderColor width: 2);
 				toHead: (BlArrowheadSimpleArrow new
-					border: (BlBorder builder paint: (Color gray alpha: 0.5); width: 2; build)) ];
+						border: (BlBorder builder
+								paint: mondrian root theme default subtleBorderColor;
+								width: 2;
+								build)) ];
 		fromRightCenter;
 		toLeftCenter;
 		connectToAll: #childNodes.
-	mondrian layout  horizontalDominanceTree
+	mondrian layout horizontalDominanceTree
 		levelDistance: 100;
 		nodeDistance: 10
 ]

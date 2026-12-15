@@ -45,7 +45,7 @@ LeSmaCCRewriteReplaceResult >> gtResultsFor: aView [
 							vFitContentLimited;
 							hMatchParent;
 							margin: (BlInsets all: 1);
-							background: Color white ];
+							background: pane theme default contentBackground ];
 					itemDataBinder: [ :element :each :i | 
 						element
 							removeChildren;

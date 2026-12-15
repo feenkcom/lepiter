@@ -46,7 +46,7 @@ LeSearchSubstringSnippetFilter >> leHighlighters [
 											index = 0
 												ifTrue: [ index := string size + 1 ]
 												ifFalse: [ (text from: index to: index + substring size - 1)
-														underlineColor: BrGlamorousColors textHighlightColor
+														underlineColor: BlTheme default editor sourceReferenceHighlight
 														thickness: 3.
 													index := index + substring size ] ] ])
 								continueOnMatch: false;

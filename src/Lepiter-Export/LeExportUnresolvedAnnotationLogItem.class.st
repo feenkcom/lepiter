@@ -31,8 +31,7 @@ LeExportUnresolvedAnnotationLogItem >> annotation: anAnnotationNode [
 
 { #category : #accessing }
 LeExportUnresolvedAnnotationLogItem >> color [
-	^ BrGlamorousColors errorBackgroundColor
-
+	^ BlTheme default status errorTextForeground
 ]
 
 { #category : #accessing }

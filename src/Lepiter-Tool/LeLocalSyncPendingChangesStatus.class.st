@@ -16,7 +16,7 @@ LeLocalSyncPendingChangesStatus >> shortName [
 
 { #category : #accessing }
 LeLocalSyncPendingChangesStatus >> statusColor [
-	^ Color yellow muchDarker
+	^ BlTheme default status failureTextForeground
 ]
 
 { #category : #accessing }
