@@ -22,15 +22,16 @@ Class {
 LeCustomSnippetHowToGuide >> snippetsStructure [
 	<gtExample>
 	<return: #GtMondrian>
-	| view |
+	| view aTheme |
 	view := GtMondrian new.
+	aTheme := view root theme.
 	view nodes
 		shape: [ :eachHierarchy | 
 			BrVerticalPane new
 				alignTopCenter;
 				fitContent;
 				cellSpacing: 10;
-				border: (BlBorder paint: Color gray width: 1);
+				border: (BlBorder paint: aTheme default strongBorderColor width: 1);
 				padding: (BlInsets left: 20 right: 20);
 				addChildren: {BrLabel new
 							aptitude: BrGlamorousLabelAptitude new;
@@ -65,13 +66,15 @@ LeCustomSnippetHowToGuide >> snippetsStructure [
 						and: [ aShortClassName asString endsWith: 'Element' ])
 						ifTrue: [ (aShortClassName
 								from: aShortClassName size + 1 - 'Element' size
-								to: aShortClassName size) foreground: Color gray ].
+								to: aShortClassName size)
+								foreground: aTheme label metadataTextForeground ].
 
 					((eachClass inheritsFrom: LeAbstractSnippetViewModel)
 						and: [ aShortClassName asString endsWith: 'ViewModel' ])
 						ifTrue: [ (aShortClassName
 								from: aShortClassName size + 1 - 'ViewModel' size
-								to: aShortClassName size) foreground: Color gray ].
+								to: aShortClassName size)
+								foreground: aTheme label metadataTextForeground ].
 
 					BrLabel new
 						beSmallSize;
@@ -87,7 +90,9 @@ LeCustomSnippetHowToGuide >> snippetsStructure [
 			view layout horizontalTree nodeDistance: 10 ].
 
 	view edges
-		shape: [ :x | BlLineElement new border: (BlBorder paint: (Color blue alpha: 0.3) width: 2) ];
+		shape: [ :x | 
+			BlLineElement new
+				border: (BlBorder paint: (aTheme link color alpha: 0.3) width: 2) ];
 		passive;
 		fromRightCenter;
 		toLeftCenter;
@@ -100,7 +105,7 @@ LeCustomSnippetHowToGuide >> snippetsStructure [
 	view edges
 		shape: [ :x | 
 			BlLineElement new
-				border: (BlBorder paint: (Color green muchDarker alpha: 0.3) width: 2) ];
+				border: (BlBorder paint: (aTheme status successBorderColor alpha: 0.3) width: 2) ];
 		passive;
 		fromRightCenter;
 		toLeftCenter;

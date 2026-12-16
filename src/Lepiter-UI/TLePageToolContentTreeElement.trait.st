@@ -24,33 +24,38 @@ TLePageToolContentTreeElement >> bindTreeRowData: aTreeNode to: aTreeRowElement 
 				hide: aTreeNode canBeExpanded not;
 				expanded: aTreeNode isExpanded;
 				disabled: aTreeNode canBeExpanded not.
-			aToggleElement margin: ((aToggleElement margin withLeft: aTreeNode depth * 15) withTop: (aTreeNode canBeExpanded ifTrue: [ 6 ] ifFalse: [ 0 ])) ].
-	
-	theLines := aTreeRowElement children select: [ :eachChild | eachChild userData at: #leTreeLine ifAbsent: [ false ] ].
+			aToggleElement
+				margin: ((aToggleElement margin withLeft: aTreeNode depth * 15)
+						withTop: (aTreeNode canBeExpanded ifTrue: [ 6 ] ifFalse: [ 0 ])) ].
+
+	theLines := aTreeRowElement children
+			select: [ :eachChild | eachChild userData at: #leTreeLine ifAbsent: [ false ] ].
 	aTreeRowElement removeChildren: theLines.
 
-	theLines := Array streamContents: [ :aStream |
-		1 to: (aTreeNode depth + aTreeNode isExpanded asBit) do: [ :eachDepthLevel |
-			| eachLine |
-			
-			eachLine := BlElement new
-				constraintsDo: [ :c |
-					c ignoreByLayout.
-					c ignored vertical alignTop.
-					c horizontal exact: 7.
-					c vertical matchParent ];
-				layout: BlFrameLayout new;
-				relocate: (eachDepthLevel * 15 - 10.5) @ 0;
-				padding: (BlInsets top: (aTreeNode depth < eachDepthLevel ifTrue: [ 15 ] ifFalse: [ 0 ]));
-				addChild: (BlElement new
-					background: BrGlamorousColors lightBorderColor;
-					constraintsDo: [ :c |
-						c horizontal exact: 1.
-						c vertical matchParent.
-						c frame horizontal alignCenter ]).
-			eachLine userData at: #leTreeLine put: true.
-			eachLine zIndex: -10.
-			aStream nextPut: eachLine ] ].
+	theLines := Array
+			streamContents: [ :aStream | 
+				1
+					to: aTreeNode depth + aTreeNode isExpanded asBit
+					do: [ :eachDepthLevel | 
+						| eachLine |
+						eachLine := BlElement new
+								constraintsDo: [ :c | 
+									c ignoreByLayout.
+									c ignored vertical alignTop.
+									c horizontal exact: 7.
+									c vertical matchParent ];
+								layout: BlFrameLayout new;
+								relocate: (eachDepthLevel * 15 - 10.5) @ 0;
+								padding: (BlInsets top: (aTreeNode depth < eachDepthLevel ifTrue: [ 15 ] ifFalse: [ 0 ]));
+								addChild: (BlElement new
+										background: aTreeRowElement theme default subtleBorderColor;
+										constraintsDo: [ :c | 
+											c horizontal exact: 1.
+											c vertical matchParent.
+											c frame horizontal alignCenter ]).
+						eachLine userData at: #leTreeLine put: true.
+						eachLine zIndex: -10.
+						aStream nextPut: eachLine ] ].
 
 	aTreeRowElement addChildren: theLines
 ]

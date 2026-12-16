@@ -81,12 +81,10 @@ LeRegisterDbDropdown >> initializeWith: aFileReference [
 
 { #category : #private }
 LeRegisterDbDropdown >> newButton [
-
 	^ BrButton new
-		background: Color white;
+		background: self theme button defaultBackground;
 		icon: self statusIcon;
-		aptitude: BrGlamorousButtonWithIconAptitude 
-			- BrGlamorousButtonExteriorAptitude
+		aptitude: BrGlamorousButtonWithIconAptitude - BrGlamorousButtonExteriorAptitude
 ]
 
 { #category : #private }

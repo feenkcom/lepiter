@@ -77,7 +77,7 @@ LePictureSnippetElement >> initializeCaptionEditor [
 	captionEditorElement editor
 		when: BrTextEditorModifiedEvent
 		do: [ :anEvent | self onCaptionModifiedEvent: anEvent ].
-		
+
 	LeSnippetEditorElementShortcuter new
 		editor: captionEditorElement;
 		indent;
@@ -86,34 +86,36 @@ LePictureSnippetElement >> initializeCaptionEditor [
 
 	snippetToolbar
 		addChild: (BrLabel new
-				aptitude: (BrGlamorousLabelAptitude new foreground: BrGlamorousColors disabledButtonTextColor);
+				aptitude: BrGlamorousMetadataLabelAptitude new;
 				beSmallSize;
 				text: 'Caption:';
-				constraintsDo: [ :c | 
-					c grid vertical alignCenter ]);
+				constraintsDo: [ :c | c grid vertical alignCenter ]);
 		addChild: captionEditorElement
 ]
 
 { #category : #initialization }
 LePictureSnippetElement >> initializePictureContainer [
 	pictureContainer := BlElement new
-		id: LePictureSnippetImageContainerElementId;
-		constraintsDo: [ :c | 
-			c horizontal matchParent.
-			c vertical fitContent ];
-		layout: BlLinearLayout vertical;
-		padding: (BlInsets top: 5 left: 7 bottom: 5 right: 5);
-		yourself.
-		
-	captionLabel := BrLabel new 
-		id: LePictureSnippetCaptionLabelElementId;
-		hFitContentLimited;
-		vFitContent;
-		aptitude: (BrGlamorousLabelAptitude new foreground: BrGlamorousColors disabledButtonTextColor);
-		text: '';
-		constraintsDo: [ :c | 
-			c linear horizontal alignCenter ].
-			
+			id: LePictureSnippetImageContainerElementId;
+			constraintsDo: [ :c | 
+				c horizontal matchParent.
+				c vertical fitContent ];
+			layout: BlLinearLayout vertical;
+			padding: (BlInsets
+					top: 5
+					left: 7
+					bottom: 5
+					right: 5);
+			yourself.
+
+	captionLabel := BrLabel new
+			id: LePictureSnippetCaptionLabelElementId;
+			hFitContentLimited;
+			vFitContent;
+			aptitude: BrGlamorousMetadataLabelAptitude new;
+			text: '';
+			constraintsDo: [ :c | c linear horizontal alignCenter ].
+
 	pictureContainer addChild: captionLabel
 ]
 
@@ -132,7 +134,7 @@ LePictureSnippetElement >> initializeReferenceEditor [
 	referenceEditorElement editor
 		when: BrTextEditorModifiedEvent
 		do: [ :anEvent | self onReferenceModifiedEvent: anEvent ].
-		
+
 	LeSnippetEditorElementShortcuter new
 		editor: referenceEditorElement;
 		indent;
@@ -141,11 +143,10 @@ LePictureSnippetElement >> initializeReferenceEditor [
 
 	snippetToolbar
 		addChild: (BrLabel new
-				aptitude: (BrGlamorousLabelAptitude new foreground: BrGlamorousColors disabledButtonTextColor);
+				aptitude: BrGlamorousMetadataLabelAptitude new;
 				beSmallSize;
 				text: 'Reference:';
-				constraintsDo: [ :c | 
-					c grid vertical alignCenter ]);
+				constraintsDo: [ :c | c grid vertical alignCenter ]);
 		addChild: referenceEditorElement
 ]
 
@@ -176,26 +177,25 @@ LePictureSnippetElement >> initializeToolbar [
 { #category : #initialization }
 LePictureSnippetElement >> initializeUrlEditor [
 	| okButton fileStencil fileSelector urlContainer |
-
 	urlContainer := BrHorizontalPane new
-		hMatchParent;
-		alignCenterLeft;
-		vFitContent;
-		constraintsDo: [ :c | 
-			c grid vertical alignCenter ].
+			hMatchParent;
+			alignCenterLeft;
+			vFitContent;
+			constraintsDo: [ :c | c grid vertical alignCenter ].
 
 	urlEditorElement := BrEditor new
-		id: LePictureSnippetUrlEditorElementId;
-		aptitude: BrGlamorousRegularEditorAptitude new glamorousRegularSmallSize + BrGlamorousInputFieldSpacingAptitude new;
-		vFitContent;
-		hMatchParent;
-		margin: (BlInsets right: 3);
-		constraintsDo: [ :c | c minWidth: 100 ].
+			id: LePictureSnippetUrlEditorElementId;
+			aptitude: BrGlamorousRegularEditorAptitude new glamorousRegularSmallSize
+					+ BrGlamorousInputFieldSpacingAptitude new;
+			vFitContent;
+			hMatchParent;
+			margin: (BlInsets right: 3);
+			constraintsDo: [ :c | c minWidth: 100 ].
 
 	urlEditorElement editor
 		when: BrTextEditorModifiedEvent
 		do: [ :anEvent | self onURLModifiedEvent: anEvent ].
-		
+
 	LeSnippetEditorElementShortcuter new
 		editor: urlEditorElement;
 		indent;
@@ -208,24 +208,23 @@ LePictureSnippetElement >> initializeUrlEditor [
 	fileSelector margin: (BlInsets right: 3).
 
 	okButton := BrButton new
-		id: LePictureSnippetAcceptUrlElementId;
-		aptitude: BrGlamorousButtonWithIconAptitude;
-		icon: BrGlamorousVectorIcons accept;
-		beSmallSize;
-		action: [ :aButton | self updatePicture ].
+			id: LePictureSnippetAcceptUrlElementId;
+			aptitude: BrGlamorousButtonWithIconAptitude;
+			icon: BrGlamorousVectorIcons accept;
+			beSmallSize;
+			action: [ :aButton | self updatePicture ].
 
 	urlContainer
 		addChild: urlEditorElement;
 		addChild: fileSelector;
 		addChild: okButton.
-		
-	snippetToolbar 
+
+	snippetToolbar
 		addChild: (BrLabel new
-			aptitude: (BrGlamorousLabelAptitude new foreground: BrGlamorousColors disabledButtonTextColor);
-			beSmallSize;
-			text: 'URL:';
-			constraintsDo: [ :c | 
-				c grid vertical alignCenter ]);
+				aptitude: BrGlamorousMetadataLabelAptitude new;
+				beSmallSize;
+				text: 'URL:';
+				constraintsDo: [ :c | c grid vertical alignCenter ]);
 		addChild: urlContainer
 ]
 
@@ -303,12 +302,11 @@ LePictureSnippetElement >> onSnippetViewModelFocused: aBoolean [
 { #category : #'private - event handling' }
 LePictureSnippetElement >> onURLModifiedEvent: anEvent [
 	| urlString colour |
-
 	urlString := urlEditorElement text asString.
 	gtUrlUtility urlString: urlString.
-	colour := gtUrlUtility isValid 
-		ifTrue: [ Color black ]
-		ifFalse: [ Color red ].
+	colour := gtUrlUtility isValid
+			ifTrue: [ urlEditorElement theme editor defaultTextForeground ]
+			ifFalse: [ urlEditorElement theme status errorTextForeground ].
 	urlEditorElement text foreground: colour.
 	self snippet urlString: urlString source: self
 ]

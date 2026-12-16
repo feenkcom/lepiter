@@ -17,12 +17,13 @@ LeIncomingPageLinksTypeAndAmountElement >> initialize [
 	super initialize.
 
 	self margin: (BlInsets top: 6).
-	self aptitude: (BrGlamorousLabelAptitude new tightMeasurement foreground: Color gray).
+	self aptitude: BrGlamorousMetadataLabelAptitude new tightMeasurement.
 	self
 		when: BlClickEvent
-		do: [ :anEvent |
+		do: [ :anEvent | 
 			anEvent consumed: true.
-			anEvent currentTarget phlow spawnTool: self incomingPageLinksTypeAndAmountViewModel asPhlowTool ]
+			anEvent currentTarget phlow
+				spawnTool: self incomingPageLinksTypeAndAmountViewModel asPhlowTool ]
 ]
 
 { #category : #'api - incoming page links type and amount view model' }

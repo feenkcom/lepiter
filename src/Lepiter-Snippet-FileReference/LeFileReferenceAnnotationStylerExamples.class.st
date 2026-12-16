@@ -63,7 +63,7 @@ LeFileReferenceAnnotationStylerExamples >> registrationIsIdempotent [
 LeFileReferenceAnnotationStylerExamples >> styleExistingRelativePathWithoutLabel [
 	<gtExample>
 	<return: #FileReference>
-	| string ast text snippet snippetViewModel aFile snippetStyler aVisitor aFileStyler aReference |
+	| string ast text snippet snippetViewModel aFile snippetStyler aVisitor aFileStyler aReference aTheme |
 	string := '{{gtFileReference:path=gtoolkit.yaml}}'.
 	snippet := LeTextSnippet new string: string.
 	text := snippet text.
@@ -72,10 +72,15 @@ LeFileReferenceAnnotationStylerExamples >> styleExistingRelativePathWithoutLabel
 	snippetStyler := LeSnippetStyler new snippetViewModel: snippetViewModel.
 	ast := LeParser parse: string.
 	snippetStyler style: text ast: ast.
-	
-	self assertForegroundOfText: text hasColor: BrGlamorousColors textMarkupColor.
-	self assertForegroundOfButtonLabel: text hasColor: BrGlamorousColors linkColor.
-	
+
+	aTheme := BrGlamorousLightTheme new.
+	self
+		assertForegroundOfText: text
+		hasColor: (aTheme markup foreground blocResolveColorForTheme: aTheme).
+	self
+		assertForegroundOfButtonLabel: text
+		hasColor: (aTheme link color blocResolveColorForTheme: aTheme).
+
 	aVisitor := LeSnippetStylerVisitor new
 			styler: snippetStyler;
 			text: text.
@@ -92,18 +97,23 @@ LeFileReferenceAnnotationStylerExamples >> styleExistingRelativePathWithoutLabel
 LeFileReferenceAnnotationStylerExamples >> styleMissingFullPathWithLabel [
 	<gtExample>
 	<return: #BlText>
-	| string ast text snippetStyler snippet snippetViewModel |
+	| string ast text snippetStyler snippet snippetViewModel aTheme |
 	string := '{{gtFileReference:path=/tmp/readme.md|label="Read me"}}'.
 	snippet := LeTextSnippet new string: string.
 	text := snippet text.
-	
+
 	snippetViewModel := snippet asSnippetViewModel.
 	snippetStyler := LeSnippetStyler new snippetViewModel: snippetViewModel.
 	ast := LeParser parse: string.
 	snippetStyler style: text ast: ast.
 
-	self assertForegroundOfText: text hasColor: BrGlamorousColors textMarkupColor.
-	self assertForegroundOfButtonLabel: text hasColor: BrGlamorousColors linkWithErrorColor.
+	aTheme := BrGlamorousLightTheme new.
+	self
+		assertForegroundOfText: text
+		hasColor: (aTheme markup foreground blocResolveColorForTheme: aTheme).
+	self
+		assertForegroundOfButtonLabel: text
+		hasColor: (aTheme link errorColor blocResolveColorForTheme: aTheme).
 
 	^ text
 ]

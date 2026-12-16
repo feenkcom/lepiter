@@ -23,7 +23,7 @@ LeExportMissingAnnotationResourcesLogItem >> annotation: anObject [
 
 { #category : #accessing }
 LeExportMissingAnnotationResourcesLogItem >> color [
-	^ BrGlamorousColors errorBackgroundColor
+	^ BlTheme default status errorTextForeground
 ]
 
 { #category : #accessing }

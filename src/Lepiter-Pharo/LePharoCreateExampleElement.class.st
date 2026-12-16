@@ -80,7 +80,6 @@ LePharoCreateExampleElement >> createEditableLabel: aBlock [
 	^ BrEditableLabel new
 		aptitude: (BrGlamorousEditableLabelAptitude new
 				defaultFont: self theme editor defaultCodeFont;
-				defaultForeground: Color black;
 				fontSize: 10);
 		margin: (BlInsets
 				top: 3
@@ -103,11 +102,10 @@ LePharoCreateExampleElement >> createExample [
 
 { #category : #initialization }
 LePharoCreateExampleElement >> createLabel: aString [
-	^ (BrLabel new)
-		aptitude:
-				((BrGlamorousLabelAptitude new glamorousRegularFontAndSize)
-						foreground: Color gray;
-						fontSize: 12);
+	^ BrLabel new
+		aptitude: (BrGlamorousLabelAptitude new glamorousRegularFontAndSize
+				foreground: self theme label metadataTextForeground;
+				fontSize: 12);
 		text: aString;
 		focusability: BlFocusability none;
 		margin: (BlInsets top: 5 right: 2);

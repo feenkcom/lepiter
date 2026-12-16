@@ -18,7 +18,7 @@ LeSnippetHeaderElement >> initialize [
 	pageButton := BrButton new
 			fitContent;
 			aptitude: (BrGlamorousLabelAptitude new
-					foreground: BrGlamorousColors defaultButtonTextColor;
+					foreground: self theme button defaultTextForeground;
 					glamorousRegularSmallSize)
 					+ (BrStyleCommonAptitude new
 							default: [ :aStyle | 
@@ -32,7 +32,7 @@ LeSnippetHeaderElement >> initialize [
 			fitContent;
 			aptitude: (BrGlamorousLabelAptitude new
 					glamorousRegularSmallSize;
-					foreground: BrGlamorousColors defaultButtonTextColor);
+					foreground: self theme label metadataTextForeground);
 			text: ''.
 	self
 		addChild: (BrHorizontalPane new

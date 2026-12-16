@@ -228,15 +228,19 @@ LeObjectReferenceAnnotationStylerExamples >> styledTextMissingObject [
 	styler style: text.
 	range := self annotationRangeIn: string.
 	self
-		assert: (self hasAttribute: BlTextForegroundAttribute inRange: range of: text).
+		assert: (self
+				hasAttribute: BlTextForegroundAttribute
+				inRange: range
+				of: text).
 	foregroundAttr := (text attributesAt: range first)
-				detect: [:a | a isKindOf: BlTextForegroundAttribute].
-	self assert: foregroundAttr paint
-		equals: BrGlamorousColors linkWithErrorColor.
-	self assert: (self labelForAnnotation: self missingId
-				withRegistry: self sampleRegistry)
+			detect: [ :a | a isKindOf: BlTextForegroundAttribute ].
+	self
+		assert: (foregroundAttr paint blocResolveColorForTheme: styler theme)
+		equals: (styler theme link errorColor blocResolveColorForTheme: styler theme).
+	self
+		assert: (self labelForAnnotation: self missingId withRegistry: self sampleRegistry)
 		equals: self missingId.
-	^text
+	^ text
 ]
 
 { #category : #examples }
@@ -266,24 +270,31 @@ LeObjectReferenceAnnotationStylerExamples >> styledTextWithFallbackLabel [
 	| styler text string range foregroundAttr |
 	styler := self exampleStyler.
 	string := '\{\{gtObject:id={1}|fallbackLabelString=''missingWidget''\}\}'
-				format: {self missingId}.
+			format: {self missingId}.
 	text := string asRopedText.
 	styler style: text.
 	range := self annotationRangeIn: string.
 	self
-		assert: (self hasAttribute: BlTextForegroundAttribute inRange: range of: text).
+		assert: (self
+				hasAttribute: BlTextForegroundAttribute
+				inRange: range
+				of: text).
 	foregroundAttr := (text attributesAt: range first)
-				detect: [:a | a isKindOf: BlTextForegroundAttribute].
-	self assert: foregroundAttr paint
-		equals: BrGlamorousColors linkWithErrorColor.
+			detect: [ :a | a isKindOf: BlTextForegroundAttribute ].
 	self
-		assert: (self hasAttribute: GtButtonAttribute inRange: range of: text).
+		assert: (foregroundAttr paint blocResolveColorForTheme: styler theme)
+		equals: (styler theme link errorColor blocResolveColorForTheme: styler theme).
 	self
-		assert: (self labelForAnnotation: self missingId
-						, '|fallbackLabelString=''missingWidget'''
+		assert: (self
+				hasAttribute: GtButtonAttribute
+				inRange: range
+				of: text).
+	self
+		assert: (self
+				labelForAnnotation: self missingId , '|fallbackLabelString=''missingWidget'''
 				withRegistry: self sampleRegistry)
 		equals: 'missingWidget'.
-	^text
+	^ text
 ]
 
 { #category : #examples }

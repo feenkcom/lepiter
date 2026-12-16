@@ -55,7 +55,7 @@ LePageTitleButtonsAttribute >> makeButtonsFor: anEditorElement [
 			beTinySize;
 			aptitude: BrGlamorousButtonWithIconAptitude;
 			icon: BrGlamorousVectorIcons cancel;
-			action: [ :anEvent | anEditorElement text: self textFromTitle ].
+			action: [ :anEvent | anEditorElement text: (self textFromTitleForTheme: anEditorElement theme) ].
 
 	frame
 		addChild: acceptButton;
@@ -75,6 +75,11 @@ LePageTitleButtonsAttribute >> pageViewModel: aPageViewModel [
 
 { #category : #initialization }
 LePageTitleButtonsAttribute >> textFromTitle [
+	^ self textFromTitleForTheme: BlTheme default
+]
+
+{ #category : #initialization }
+LePageTitleButtonsAttribute >> textFromTitleForTheme: aTheme [
 	| page |
 	"I must be called from a UI process."
 	page := self pageViewModel pageModel.
@@ -82,6 +87,6 @@ LePageTitleButtonsAttribute >> textFromTitle [
 		ifTrue: [ '' asRopedText
 				attribute: (BrGhostTextAttribute
 						for: (page type defaultTitle asRopedText glamorousRegularFontAndSize
-								foreground: Color lightGray)) ]
+								foreground: aTheme label metadataTextForeground)) ]
 		ifFalse: [ self pageViewModel pageTitle ]
 ]

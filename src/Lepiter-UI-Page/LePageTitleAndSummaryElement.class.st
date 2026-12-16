@@ -65,17 +65,17 @@ LePageTitleAndSummaryElement >> initializeDateAndEmailElement [
 { #category : #initialization }
 LePageTitleAndSummaryElement >> initializeDateElement [
 	dateElement := BrLabel new
-		aptitude: (BrGlamorousLabelAptitude new glamorousRegularFont; foreground: Color gray);
-		hMatchParent;
-		vFitContent
+			aptitude: BrGlamorousMetadataLabelAptitude;
+			hMatchParent;
+			vFitContent
 ]
 
 { #category : #initialization }
 LePageTitleAndSummaryElement >> initializeEmailElement [
 	emailElement := BrLabel new
-		aptitude: (BrGlamorousLabelAptitude new glamorousRegularFont; foreground: Color gray);
-		hMatchParent;
-		vFitContent
+			aptitude: BrGlamorousMetadataLabelAptitude;
+			hMatchParent;
+			vFitContent
 ]
 
 { #category : #initialization }

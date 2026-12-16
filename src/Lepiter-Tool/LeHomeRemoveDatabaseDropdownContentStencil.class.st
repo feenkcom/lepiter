@@ -147,18 +147,22 @@ LeHomeRemoveDatabaseDropdownContentStencil >> newStorageDescriptionElement [
 	aQuestion := 'Remove database <1s>?' expandMacrosWith: self databaseName.
 	aPageCount := self database pageCount.
 	anExplanation := aPageCount isZero
-		ifTrue: [ 'The database is empty.' ]
-		ifFalse: [ 'The database has <1s> <2s>.' expandMacrosWith: aPageCount asString with: ('page' asPluralBasedOn: aPageCount) ].
+			ifTrue: [ 'The database is empty.' ]
+			ifFalse: [ 'The database has <1s> <2s>.'
+					expandMacrosWith: aPageCount asString
+					with: ('page' asPluralBasedOn: aPageCount) ].
 	^ BrVerticalPane new
 		fitContent;
 		margin: (BlInsets all: 10);
 		addChild: (BrLabel new
-			margin: (BlInsets bottom: 3);
-			aptitude: BrGlamorousLabelAptitude new glamorousRegularFont;
-			text: aQuestion);
+				margin: (BlInsets bottom: 3);
+				aptitude: BrGlamorousLabelAptitude new glamorousRegularFont;
+				text: aQuestion);
 		addChild: (BrLabel new
-			aptitude: (BrGlamorousLabelAptitude new glamorousRegularFont; foreground: BrGlamorousColors disabledButtonTextColor);
-			text: anExplanation)
+				aptitude: (BrGlamorousLabelAptitude new
+						glamorousRegularFont;
+						foreground: BlTheme default label metadataTextForeground);
+				text: anExplanation)
 ]
 
 { #category : #'private - actions' }

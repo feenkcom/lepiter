@@ -36,20 +36,20 @@ LeSmaCCRewriteSearchResult >> gtGroupedResultsView: aView [
 	^ aView explicit
 		title: 'Grouped results';
 		stencil: [ | list editor selectedItem highlightAttribute |
+			list := BrGroupedList new.
 			highlightAttribute := BlTextDecorationAttribute new underline
 					beNotOverwritableByStyler;
-					color: BrGlamorousColors textHighlightColor;
+					color: list theme button textHighlightColor;
 					thickness: 3.
 			editor := BrEditor new
 					matchParent;
 					beReadOnlyWithSelection;
 					aptitude: BrShadowAptitude + BrGlamorousCodeEditorAptitude;
-					background: Color white;
+					background: list theme default contentBackground;
 					margin: (BlInsets all: 10).
-			list := BrGroupedList new.
 			list
 				margin: (BlInsets all: 10);
-				background: Color white;
+				background: list theme default contentBackground;
 				when: BrSelectionChanged
 					do: [ :event | 
 						| newSelection |
@@ -73,7 +73,8 @@ LeSmaCCRewriteSearchResult >> gtGroupedResultsView: aView [
 				headerElementStencil: [ BrLabel new
 						hMatchParent;
 						margin: (BlInsets top: 10);
-						aptitude: (BrGlamorousLabelAptitude new foreground: Color gray) ];
+						aptitude: (BrGlamorousLabelAptitude new
+								foreground: list theme label metadataTextForeground) ];
 				headerDataBinder: [ :label :each | label text: each domainObject file gtDisplayString ];
 				stream: (self fileResultsStream
 						collect: [ :each | 
@@ -109,15 +110,16 @@ LeSmaCCRewriteSearchResult >> gtResultsView: aView [
 		column: 'File'
 			text: [ :each | 
 				(each isKindOf: LeSmaCCRewriteSearchFileResult)
-					ifTrue: [ each file asRopedText
-							foreground: (each nodes items size isZero ifTrue: [ Color gray ] ifFalse: [ Color black ]) ]
+					ifTrue: [ each nodes items isEmpty
+							ifTrue: [ each file asRopedText foreground: BlTheme default label metadataTextForeground ]
+							ifFalse: [ each file asRopedText ] ]
 					ifFalse: [ each source ] ];
 		column: 'Nodes'
 			text: [ :each | 
 				(each isKindOf: LeSmaCCRewriteSearchFileResult)
 					ifTrue: [ | nodeCount |
-				nodeCount := each nodes items size.
-				nodeCount isZero ifTrue: [ '' ] ifFalse: [ nodeCount ] ]
+						nodeCount := each nodes items size.
+						nodeCount isZero ifTrue: [ '' ] ifFalse: [ nodeCount ] ]
 					ifFalse: [ '' ] ]
 			width: 100
 ]

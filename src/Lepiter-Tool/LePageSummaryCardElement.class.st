@@ -91,17 +91,19 @@ LePageSummaryCardElement >> initialize [
 { #category : #initialization }
 LePageSummaryCardElement >> initializeDateElement [
 	dateElement := BrLabel new
-		beSmallSize;
-		aptitude: (BrGlamorousLabelAptitude new foreground: Color gray);
-		text: ''
+			beSmallSize;
+			aptitude: (BrGlamorousLabelAptitude new
+					foreground: self theme label metadataTextForeground);
+			text: ''
 ]
 
 { #category : #initialization }
 LePageSummaryCardElement >> initializeEmailElement [
 	emailElement := BrLabel new
-		beSmallSize;
-		aptitude: (BrGlamorousLabelAptitude new foreground: Color gray);
-		text: ''
+			beSmallSize;
+			aptitude: (BrGlamorousLabelAptitude new
+					foreground: self theme label metadataTextForeground);
+			text: ''
 ]
 
 { #category : #initialization }

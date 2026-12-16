@@ -54,12 +54,18 @@ LeSymbolAnnotationStylerExamples >> registrationIsIdempotent [
 LeSymbolAnnotationStylerExamples >> styleExistingSymbolAnnotation [
 	<gtExample>
 	<return: #BlText>
-	| text attributes |
+	| text attributes aTheme |
 	text := self textOfSnippetWithSymbolAnnotation.
 	attributes := text attributesAt: 1.
-	self assertForegroundOfText: text hasColor: BrGlamorousColors textMarkupColor.
-	self assert: (attributes anySatisfy: [ :each | each class = GtButtonAttribute ]).
-	self assertForegroundOfButtonLabel: text hasColor: BrGlamorousColors linkColor.
+	aTheme := BrGlamorousLightTheme new.
+	self
+		assertForegroundOfText: text
+		hasColor: (aTheme markup foreground blocResolveColorForTheme: aTheme).
+	self
+		assert: (attributes anySatisfy: [ :each | each class = GtButtonAttribute ]).
+	self
+		assertForegroundOfButtonLabel: text
+		hasColor: (aTheme link color blocResolveColorForTheme: aTheme).
 	^ text
 ]
 
@@ -67,13 +73,21 @@ LeSymbolAnnotationStylerExamples >> styleExistingSymbolAnnotation [
 LeSymbolAnnotationStylerExamples >> styleMissingSymbolAnnotation [
 	<gtExample>
 	<return: #BlText>
-	| text attributes |
+	| text attributes aTheme |
 	text := self textOfSnippetWithMissingSymbolAnnotation.
 	attributes := text attributesAt: 1.
-	self assertForegroundOfText: text hasColor: BrGlamorousColors textMarkupColor.
-	self assert: (attributes anySatisfy: [ :each | each class = GtButtonAttribute ]).
-	self assert: (attributes anySatisfy: [ :each | each class = GtCachedTextExpandButtonAttribute ]).
-	self assertForegroundOfButtonLabel: text hasColor: BrGlamorousColors linkColor.
+	aTheme := BrGlamorousLightTheme new.
+	self
+		assertForegroundOfText: text
+		hasColor: (aTheme markup foreground blocResolveColorForTheme: aTheme).
+	self
+		assert: (attributes anySatisfy: [ :each | each class = GtButtonAttribute ]).
+	self
+		assert: (attributes
+				anySatisfy: [ :each | each class = GtCachedTextExpandButtonAttribute ]).
+	self
+		assertForegroundOfButtonLabel: text
+		hasColor: (aTheme link color blocResolveColorForTheme: aTheme).
 	^ text
 ]
 

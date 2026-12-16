@@ -23,7 +23,7 @@ LeLinkReferenceStatus class >> notFound [
 
 { #category : #accessing }
 LeLinkReferenceStatus >> color [
-	^ BrGlamorousColors disabledButtonTextColor
+	^ BlTheme default label metadataTextForeground
 ]
 
 { #category : #accessing }

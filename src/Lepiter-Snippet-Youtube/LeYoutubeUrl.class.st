@@ -27,14 +27,13 @@ LeYoutubeUrl >> gtOverview [
 			name: 'Is valid YouTube video url';
 			if: self isValidYoutubeUrl description: 'Yes';
 			if: self isValidYoutubeUrl not
-				description: ('No' asRopedText
-						foreground: BrGlamorousColors errorBackgroundColor);
+				description: ('No' asRopedText foreground: BlTheme default status errorTextForeground);
 			value: self isValidYoutubeUrl.
 		GtPhlowOverviewItem new
 			name: 'Video ID';
 			if: self videoId isNil
 				description: (('Invalid video ID: {1}' format: {self videoId}) asRopedText
-						foreground: BrGlamorousColors errorBackgroundColor);
+						foreground: BlTheme default status errorTextForeground);
 			value: self videoId.
 		GtPhlowOverviewItem new
 			name: 'Start at time [seconds]';

@@ -99,44 +99,57 @@ LeChangesSnippetElement >> importFromFile: aFile type: importType [
 { #category : #initialization }
 LeChangesSnippetElement >> initialize [
 	super initialize.
-	
+
 	changesContainer := BlElement new
-		constraintsDo: [ :c | 
-			c horizontal matchParent.
-			c vertical fitContent ];
-		layout: BlLinearLayout vertical;
-		padding: (BlInsets top: 5 left: 7 bottom: 5 right: 5);
-		yourself.	
-	
+			constraintsDo: [ :c | 
+				c horizontal matchParent.
+				c vertical fitContent ];
+			layout: BlLinearLayout vertical;
+			padding: (BlInsets
+					top: 5
+					left: 7
+					bottom: 5
+					right: 5);
+			yourself.
+
 	fileNameEditor := GtTextualCoderElement new
-		hMatchParent;
-		vFitContent;
-		constraintsDo: [ :c | c minWidth: 50 ];
-		aptitude: BrGlamorousRegularEditorAptitude + BrGlamorousEditorSpacingAptitude;
-		padding: (BlInsets top: 3 left: 3 bottom: 4 right: 3).
-	fileNameEditor editor addEventHandler: (LeEditorReachedBorderEventHandler new snippetElement: self).
+			hMatchParent;
+			vFitContent;
+			constraintsDo: [ :c | c minWidth: 50 ];
+			aptitude: BrGlamorousRegularEditorAptitude + BrGlamorousEditorSpacingAptitude;
+			padding: (BlInsets
+					top: 3
+					left: 3
+					bottom: 4
+					right: 3).
+	fileNameEditor editor
+		addEventHandler: (LeEditorReachedBorderEventHandler new snippetElement: self).
 
 	inspectChangesButton := self createInspectChangesButton.
 	createChangesFileButton := self createChangesFileButton.
 
 	toolbarContainer := BrHorizontalPane new
-		hMatchParent;
-		vFitContent;
-		cellSpacing: 4;
-		padding: (BlInsets top: 0 left: 3 bottom: 2 right: 3);
-		addChildren: { 
-			BrLabel new
-				margin: (BlInsets top: 1);
-				aptitude: (BrGlamorousLabelAptitude new foreground: Color darkGray);
-				text: '.ombu file:'.
-			fileNameEditor.
-			self createChangesFilePicker.
-			createChangesFileButton.
-			inspectChangesButton }.
+			hMatchParent;
+			vFitContent;
+			cellSpacing: 4;
+			padding: (BlInsets
+					top: 0
+					left: 3
+					bottom: 2
+					right: 3);
+			addChildren: {BrLabel new
+						margin: (BlInsets top: 1);
+						aptitude: (BrGlamorousLabelAptitude new
+								foreground: self theme label metadataTextForeground);
+						text: '.ombu file:'.
+					fileNameEditor.
+					self createChangesFilePicker.
+					createChangesFileButton.
+					inspectChangesButton}.
 
-	updater := BrElementUpdater new 
-		postponedDuration: 100 milliSeconds;
-		element: self selector: #updateChangesPreview.
+	updater := BrElementUpdater new
+			postponedDuration: 100 milliSeconds;
+			element: self selector: #updateChangesPreview
 ]
 
 { #category : #accessing }
@@ -175,28 +188,29 @@ LeChangesSnippetElement >> onSnippetViewModelFocused: aBoolean [
 { #category : #'private - updating' }
 LeChangesSnippetElement >> showChangesNotFoundMessage [
 	| aNotFoundMessage aContainer |
-
 	aNotFoundMessage := self snippetViewModel hasChanges
-		ifTrue: [ 'Changes file {1} does not yet exist' format: { self snippetViewModel changes ombuFile fullName } ]
-		ifFalse: [ 'Changes file is not specified' ].
-	
+			ifTrue: [ 'Changes file {1} does not yet exist'
+					format: {self snippetViewModel changes ombuFile fullName} ]
+			ifFalse: [ 'Changes file is not specified' ].
+
 	aContainer := BrVerticalPane new
-		hMatchParent;
-		vExact: self snippetViewModel previewHeight;
-		geometry: (BlRoundedRectangleGeometry cornerRadius: 4);
-		alignCenter;
-		background: self theme default backdropBackground;
-		addChild: (BrLabel new
-			aptitude: (BrGlamorousLabelAptitude new light foreground: Color veryDarkGray);
-			text: aNotFoundMessage).
-			
+			hMatchParent;
+			vExact: self snippetViewModel previewHeight;
+			geometry: (BlRoundedRectangleGeometry cornerRadius: 4);
+			alignCenter;
+			background: self theme default backdropBackground;
+			addChild: (BrLabel new
+					aptitude: (BrGlamorousLabelAptitude new light
+							foreground: self theme label defaultTextForeground);
+					text: aNotFoundMessage).
+
 	self snippetViewModel shouldCreateChangesFile
-		ifTrue: [ aContainer addChild: (
-			self createChangesFileButton
-				margin: (BlInsets top: 5);
-				aptitude: BrGlamorousButtonWithIconAndLabelAptitude;
-				icon: BrGlamorousVectorIcons add) ].
-	
+		ifTrue: [ aContainer
+				addChild: (self createChangesFileButton
+						margin: (BlInsets top: 5);
+						aptitude: BrGlamorousButtonWithIconAndLabelAptitude;
+						icon: BrGlamorousVectorIcons add) ].
+
 	changesContainer addChild: aContainer as: #changes
 ]
 

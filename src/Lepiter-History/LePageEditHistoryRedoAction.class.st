@@ -17,7 +17,8 @@ LePageEditHistoryRedoAction >> applyOn: aPage [
 
 { #category : #accessing }
 LePageEditHistoryRedoAction >> eventDescriptionText [
-	^ super eventDescriptionText foreground: Color gray
+	^ super eventDescriptionText
+		foreground: BlTheme default label metadataTextForeground
 ]
 
 { #category : #accessing }
@@ -27,5 +28,5 @@ LePageEditHistoryRedoAction >> label [
 
 { #category : #accessing }
 LePageEditHistoryRedoAction >> labelText [
-	^ super labelText foreground: Color gray
+	^ super labelText foreground: BlTheme default label metadataTextForeground
 ]

@@ -117,14 +117,14 @@ LeStringSnippetElement >> initializeIndicatorElement [
 			aptitude: [ BrGlamorousButtonWithLabelAptitude - BrGlamorousButtonExteriorAptitude ];
 			beSmallSize;
 			hidePreview;
-			extent: 300@400;
+			extent: 300 @ 400;
 			receiver: LeStringSpotterStart selector: #new;
 			objectActOn: [ :anActOnEvent :aParserClass :aButton | self onParserSelected: aParserClass actOnEvent: anActOnEvent ].
 
 	indicatorElement := indicatorStencil asElement.
 
 	indicatorElement
-		background: Color white;
+		background: indicatorElement theme default contentBackground;
 		margin: (BlInsets top: 5 right: 5);
 		constraintsDo: [ :c | 
 			c frame horizontal alignRight.

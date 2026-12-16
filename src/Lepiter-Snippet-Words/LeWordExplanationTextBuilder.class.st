@@ -35,31 +35,36 @@ LeWordExplanationTextBuilder >> build [
 
 { #category : #'private - building' }
 LeWordExplanationTextBuilder >> buildMeanings [
-	self explanation meanings do: [ :aMeaning |
-		| aText |
-		aText := aMeaning partOfSpeech asRopedText italic.
-		aText paragraphMargin: (BlInsets top: 5).
-		self text append: String cr asRopedText.
-		self text append: aText.
-		
-		aMeaning definitions do: [ :aDefinition |
-			| aDefinitionText |
-			aDefinitionText := aDefinition definition asRopedText italic.
-			aDefinitionText wordPadding: (BlInsets top: 5).
-			
-			aDefinition exampleSentence ifNotNil: [ :anExample | 
-				| anExampleText |
-				anExampleText := ('"', anExample asString ,'"') asRopedText.
-				anExampleText foreground: Color lightGray.
-				aDefinitionText append: String cr asRopedText.
-				aDefinitionText append: anExampleText.
-			].
-		
-			aDefinitionText paragraphMargin: (BlInsets top: 0 right: 0 bottom: 0 left: 20).
+	self explanation meanings
+		do: [ :aMeaning | 
+			| aText |
+			aText := aMeaning partOfSpeech asRopedText italic.
+			aText paragraphMargin: (BlInsets top: 5).
 			self text append: String cr asRopedText.
-			self text append: aDefinitionText.
-		]
-	]
+			self text append: aText.
+
+			aMeaning definitions
+				do: [ :aDefinition | 
+					| aDefinitionText |
+					aDefinitionText := aDefinition definition asRopedText italic.
+					aDefinitionText wordPadding: (BlInsets top: 5).
+
+					aDefinition exampleSentence
+						ifNotNil: [ :anExample | 
+							| anExampleText |
+							anExampleText := ('"' , anExample asString , '"') asRopedText.
+							anExampleText foreground: BlTheme default label metadataTextForeground.
+							aDefinitionText append: String cr asRopedText.
+							aDefinitionText append: anExampleText ].
+
+					aDefinitionText
+						paragraphMargin: (BlInsets
+								top: 0
+								right: 0
+								bottom: 0
+								left: 20).
+					self text append: String cr asRopedText.
+					self text append: aDefinitionText ] ]
 ]
 
 { #category : #'private - building' }

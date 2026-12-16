@@ -10,7 +10,7 @@ GtPreviewAptitude >> initialize [
 	self add: BrShadowAptitude new.
 	self
 		addChangeProperty: #(widget background)
-		with: [ Color white asBlBackground ].
+		with: [ self theme default contentBackground asBlBackground ].
 	self
 		addChangeProperty: #(widget margin)
 		with: [ BlInsets
@@ -19,8 +19,7 @@ GtPreviewAptitude >> initialize [
 				bottom: 5
 				right: 5 ].
 	self
-		addChange:
-			(BrLookChange new
+		addChange: (BrLookChange new
 				up: [ :e | self widget constraintsDo: [ :c | c textFlow pushLine ] ];
 				down: [ :e |  ];
 				yourself)

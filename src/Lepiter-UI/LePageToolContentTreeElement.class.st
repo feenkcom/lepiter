@@ -79,7 +79,7 @@ LePageToolContentTreeElement >> bindTreeRowData: aTreeNode to: aTreeRowElement a
 								relocate: (eachDepthLevel * 15 - 10.5) @ 0;
 								padding: (BlInsets top: (aTreeNode depth < eachDepthLevel ifTrue: [ 15 ] ifFalse: [ 0 ]));
 								addChild: (BlElement new
-										background: BrGlamorousColors lightBorderColor;
+										background: aTreeRowElement theme default subtleBorderColor;
 										constraintsDo: [ :c | 
 											c horizontal exact: 1.
 											c vertical matchParent.

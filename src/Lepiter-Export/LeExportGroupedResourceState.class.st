@@ -13,15 +13,15 @@ Class {
 
 { #category : #accessing }
 LeExportGroupedResourceState >> color [
-	states ifEmpty: [ ^ Color black ].
-	
-	(states allSatisfy: #isReady) ifTrue: [
-		^ BrGlamorousColors successBackgroundColor ].
-	
-	(states anySatisfy: #isFailure) ifTrue: [
-		^ BrGlamorousColors errorBackgroundColor ].
-		
-	^ Color black
+	states ifEmpty: [ ^ BlTheme default label defaultTextForeground ].
+
+	(states allSatisfy: #isReady)
+		ifTrue: [ ^ BlTheme default status successTextForeground ].
+
+	(states anySatisfy: #isFailure)
+		ifTrue: [ ^ BlTheme default status errorTextForeground ].
+
+	^ BlTheme default label defaultTextForeground
 ]
 
 { #category : #testing }

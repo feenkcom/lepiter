@@ -143,7 +143,7 @@ LepiterConstants class >> editingModeIcon [
 
 { #category : #colors }
 LepiterConstants class >> errorColor [
-	^ BrGlamorousColors errorBorderColor
+	^ BlTheme default status errorBorderColor
 ]
 
 { #category : #'pillar annotation names' }
@@ -287,12 +287,12 @@ LepiterConstants class >> labelParameterName [
 
 { #category : #colors }
 LepiterConstants class >> linkColor [
-	^ BrGlamorousColors linkColor
+	^ BlTheme default link color
 ]
 
 { #category : #colors }
 LepiterConstants class >> linkWithErrorColor [
-	^ BrGlamorousColors linkWithErrorColor
+	^ BlTheme default link errorColor
 ]
 
 { #category : #files }
@@ -303,7 +303,7 @@ LepiterConstants class >> localGtDirectory [
 
 { #category : #'changes diff' }
 LepiterConstants class >> matchLineColor [
-	^ Color black
+	^ BlTheme default editor defaultTextForeground
 ]
 
 { #category : #'changes diff' }
@@ -333,7 +333,7 @@ LepiterConstants class >> noCodeParameterName [
 
 { #category : #colors }
 LepiterConstants class >> notAvailableColor [
-	^ BrGlamorousColors lightBorderColor
+	^ BlTheme default default subtleBorderColor
 ]
 
 { #category : #'pillar parameter names' }
@@ -438,7 +438,7 @@ LepiterConstants class >> slidesParameterName [
 
 { #category : #colors }
 LepiterConstants class >> subtleColor [
-	^ Color gray
+	^ BlTheme default label metadataTextForeground
 ]
 
 { #category : #ui }
@@ -448,7 +448,7 @@ LepiterConstants class >> successButtonLabel [
 
 { #category : #colors }
 LepiterConstants class >> successColor [
-	^ BrGlamorousColors successBorderColor
+	^ BlTheme default status successBorderColor
 ]
 
 { #category : #text }

@@ -22,7 +22,8 @@ LeDatabaseFileChangedReloadReason >> gtOverview [
 					name: 'Storage hash';
 					value: self storageHash;
 					if: self storageHash isNil
-						description: ('Undefined' asRopedText foreground: BrGlamorousColors disabledButtonTextColor)}
+						description: ('Undefined' asRopedText
+								foreground: BlTheme default label metadataTextForeground)}
 ]
 
 { #category : #accessing }

@@ -13,11 +13,12 @@ Class {
 { #category : #initialization }
 LePagesHistogram >> initialize [
 	super initialize.
-	
-	self background: (Color gray alpha: 0.2).
-	self constraintsDo: [ :c |
-		c horizontal matchParent.
-		c vertical matchParent ]
+
+	self background: (self theme default backdropEmphasisBackground alpha: 0.2).
+	self
+		constraintsDo: [ :c | 
+			c horizontal matchParent.
+			c vertical matchParent ]
 ]
 
 { #category : #accessing }

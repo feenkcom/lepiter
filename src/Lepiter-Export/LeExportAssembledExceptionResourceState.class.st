@@ -12,7 +12,7 @@ Class {
 
 { #category : #accessing }
 LeExportAssembledExceptionResourceState >> color [
-	^ BrGlamorousColors errorBackgroundColor
+	^ BlTheme default status errorTextForeground
 ]
 
 { #category : #accessing }

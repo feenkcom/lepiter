@@ -22,14 +22,14 @@ LePageTitleStyler >> privateStyle: aText [
 	| buttonsAttribute |
 	buttonsAttribute := {LePageTitleButtonsAttribute new
 				pageViewModel: self pageViewModel}.
-	
+
 	aText
 		attributes: buttonsAttribute
-		from: ((aText size - 1) max: 0)
+		from: (aText size - 1 max: 0)
 		to: aText size.
 	((pageViewModel database hasPageNamed: aText asString)
 		and: [ (pageViewModel pageTitle = aText asString) not ])
-		ifTrue: [ aText highlight: (BrGlamorousColors errorBackgroundColor alpha: 0.5) ]
+		ifTrue: [ aText highlight: (self theme status errorBackgroundColor alpha: 0.5) ]
 		ifFalse: [ aText ].
 	^ aText
 ]

@@ -5,7 +5,7 @@ Trait {
 
 { #category : #accessing }
 TLeExportLogItem >> color [
-	^ Color black
+	^ BlTheme default label defaultTextForeground
 ]
 
 { #category : #accessing }

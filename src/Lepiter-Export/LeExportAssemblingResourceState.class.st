@@ -11,7 +11,7 @@ Class {
 
 { #category : #accessing }
 LeExportAssemblingResourceState >> color [
-	^ BrGlamorousColors failureBackgroundColor
+	^ BlTheme default status failureTextForeground
 ]
 
 { #category : #'api - duration' }

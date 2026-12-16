@@ -12,8 +12,11 @@ LeSmaCCRewriteSnippetElement >> createDropDownButton: aString [
 	| button |
 	button := BrButton new.
 	button
-		aptitude: BrTextLabelAptitude new glamorousRegularFont glamorousCodeSmallSize
-				+ BrGlamorousButtonIconAptitude + BrGlamorousButtonLayoutAptitude
+		aptitude: (BrTextLabelAptitude new
+				glamorousRegularFont;
+				glamorousCodeSmallSize;
+				labelDo: [ :aLabel | aLabel defaultTextForeground: button theme label defaultTextForeground ];
+				yourself) + BrGlamorousButtonIconAptitude + BrGlamorousButtonLayoutAptitude
 				+ BrGlamorousButtonRectangularAptitude.
 	button vExact: 20.
 	button padding: (BlInsets left: 4 right: 2).
@@ -28,7 +31,7 @@ LeSmaCCRewriteSnippetElement >> createLabel: aString [
 	^ BrLabel new
 		text: aString asRopedText;
 		aptitude: (BrGlamorousLabelAptitude new glamorousRegularFontAndSize
-				foreground: Color gray;
+				foreground: self theme label metadataTextForeground;
 				fontSize: 12);
 		yourself
 ]
@@ -37,7 +40,7 @@ LeSmaCCRewriteSnippetElement >> createLabel: aString [
 LeSmaCCRewriteSnippetElement >> createParserDropDown [
 	| button dropDownLook |
 	button := self createDropDownButton: self parserLabel.
-	button background: BrGlamorousColors neutralBackgroundColor.
+	button background: button theme status neutralBackgroundColor.
 	dropDownLook := BrGlamorousWithExplicitDropdownAptitude
 			handle: [ self createDropDownButton: self parserLabel ]
 			content: [ BrSimpleList new
@@ -323,7 +326,7 @@ LeSmaCCRewriteSnippetElement >> updateStartingState [
 				ifNotNil: [ :cls | 
 					pane addChild: ((self createLabel: 'as:') margin: (BlInsets top: 5)).
 					button := self createDropDownButton: self startingStateLabel.
-					button background: BrGlamorousColors neutralBackgroundColor.
+					button background: button theme status neutralBackgroundColor.
 					dropDownLook := BrGlamorousWithExplicitDropdownAptitude
 							handle: [ self createDropDownButton: self startingStateLabel ]
 							content: [ BrSimpleList new

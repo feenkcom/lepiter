@@ -16,7 +16,7 @@ LeLocalSyncMissingMonitorStatus >> shortName [
 
 { #category : #accessing }
 LeLocalSyncMissingMonitorStatus >> statusColor [
-	^ Color red
+	^ BlTheme default status errorTextForeground
 ]
 
 { #category : #accessing }

@@ -102,36 +102,36 @@ LeWordSnippetElement >> initializeContentElement [
 { #category : #initialization }
 LeWordSnippetElement >> initializeToolbarElement [
 	toolbarElement := BrToolbar new
-		aptitude: BrGlamorousToolbarAptitude;
-		hMatchParent;
-		vFitContent.
-		
+			aptitude: BrGlamorousToolbarAptitude;
+			hMatchParent;
+			vFitContent.
+
 	acceptButton := BrButton new
-		beTinySize;
-		aptitude: BrGlamorousButtonWithIconAptitude;
-		icon: BrGlamorousVectorIcons accept;
-		label: 'Search definition';
-		action: [ :aButton | self onAcceptAction: aButton ].
-		
+			beTinySize;
+			aptitude: BrGlamorousButtonWithIconAptitude;
+			icon: BrGlamorousVectorIcons accept;
+			label: 'Search definition';
+			action: [ :aButton | self onAcceptAction: aButton ].
+
 	toolbarElement addItem: acceptButton.
-	
+
 	editButton := BrButton new
-		beTinySize;
-		aptitude: BrGlamorousButtonWithIconAptitude;
-		icon: BrGlamorousVectorIcons edit;
-		label: 'Change definition';
-		visibility: BlVisibility gone;
-		action: [ :aButton | self onEditAction: aButton ].
-		
+			beTinySize;
+			aptitude: BrGlamorousButtonWithIconAptitude;
+			icon: BrGlamorousVectorIcons edit;
+			label: 'Change definition';
+			visibility: BlVisibility gone;
+			action: [ :aButton | self onEditAction: aButton ].
+
 	toolbarElement addItem: editButton.
-	
+
 	errorLabelElement := BrLabel new
-		id: LeWordErrorMessageElementId;
-		aptitude: (BrGlamorousLabelAptitude new foreground: BrGlamorousColors errorBackgroundColor);
-		text: '';
-		vFitContentLimited;
-		vFitContent.
-		
+			id: LeWordErrorMessageElementId;
+			aptitude: (BrGlamorousLabelAptitude new foreground: self theme status errorTextForeground);
+			text: '';
+			vFitContentLimited;
+			vFitContent.
+
 	toolbarElement addItem: errorLabelElement
 ]
 

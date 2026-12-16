@@ -11,7 +11,7 @@ Class {
 
 { #category : #accessing }
 LeExportReadyResourceState >> color [
-	^ BrGlamorousColors successBackgroundColor
+	^ BlTheme default status successTextForeground
 ]
 
 { #category : #testing }

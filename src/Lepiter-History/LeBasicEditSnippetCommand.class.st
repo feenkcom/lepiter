@@ -16,9 +16,9 @@ LeBasicEditSnippetCommand >> basicExecute [
 
 { #category : #'gt - extensions' }
 LeBasicEditSnippetCommand >> colorForAttributeChange: anArray [
-	^ anArray second = anArray third 
-		ifTrue: [ Color green muchDarker ]
-		ifFalse: [ Color red muchDarker ]
+	^ anArray second = anArray third
+		ifTrue: [ BlTheme default status successTextForeground ]
+		ifFalse: [ BlTheme default status errorTextForeground ]
 ]
 
 { #category : #converting }

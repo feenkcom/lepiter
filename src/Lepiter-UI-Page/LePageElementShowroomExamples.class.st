@@ -31,17 +31,16 @@ LePageElementShowroomExamples >> createExampleCard: anExampleElement named: anEx
 		fitContent;
 		cellSpacing: 7;
 		padding: (BlInsets left: 10 right: 10);
-		addChildren: {
-			BrButton new
-				aptitude: BrGlamorousLinkButtonWithLabelAptitude ;
-				label: anExampleName;
-				action: [ :aButton | aButton phlow spawnTool: (GtClassCoderTool forClass: anElementClass) ].
-			BrVerticalPane new
-				fitContent;
-				addAptitude: BrShadowAptitude;
-				background: Color white;
-				padding: (BlInsets all: 5);
-				addChild: anExampleElement }
+		addChildren: {BrButton new
+					aptitude: BrGlamorousLinkButtonWithLabelAptitude;
+					label: anExampleName;
+					action: [ :aButton | aButton phlow spawnTool: (GtClassCoderTool forClass: anElementClass) ].
+				BrVerticalPane new
+					fitContent;
+					addAptitude: BrShadowAptitude;
+					background: BlTheme default default contentBackground;
+					padding: (BlInsets all: 5);
+					addChild: anExampleElement}
 ]
 
 { #category : #'instance creation' }

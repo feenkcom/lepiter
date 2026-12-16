@@ -13,60 +13,58 @@ Class {
 { #category : #'gt - extensions' }
 LeDuplicatePageIdError >> createAnnotatedPagesElement [
 	| pagesContainer headerElement rightContainer |
-	pagesContainer :=  BrHorizontalPane new
-		matchParent.
-		
-	headerElement := BrHorizontalPane new
-		"padding: (BlInsets all: 0);"
-		hMatchParent;
-		vFitContent.
+	pagesContainer := BrHorizontalPane new matchParent.
 
-	headerElement 
+	headerElement := BrHorizontalPane new
+			hMatchParent;
+			vFitContent.	"padding: (BlInsets all: 0);"
+
+	headerElement
 		addChild: self createExistingPageLabel;
 		addChild: self createNewPageLabel.
-		
-	pagesContainer addChild: (LePageToolContentTreeElement new 
-		withTitleOnly;
-		pageViewModel: existingPage asContentUIModel;
-		geometry: (BlRoundedRectangleGeometry cornerRadius: 4);
-		border: (BlBorder paint: (Color gray alpha: 0.2) width: 1);
-		margin: (BlInsets all: 5);
-		matchParent).
-		
+
+	pagesContainer
+		addChild: (LePageToolContentTreeElement new
+				withTitleOnly;
+				pageViewModel: existingPage asContentUIModel;
+				geometry: (BlRoundedRectangleGeometry cornerRadius: 4);
+				border: (BlBorder paint: pagesContainer theme default subtleBorderColor width: 1);
+				margin: (BlInsets all: 5);
+				matchParent).
+
 	rightContainer := BrHorizontalPane new
-		margin: (BlInsets all: 5);
-		"addAptitude: (BrGlamorousWithHorizontalResizerAptitude new beLeft);"
-		matchParent.
-		
-	"rightContainer addChild: (BrFrame new
+			margin: (BlInsets all: 5);
+			matchParent.	"addAptitude: (BrGlamorousWithHorizontalResizerAptitude new beLeft);"	"rightContainer addChild: (BrFrame new
 		constraintsDo: [ :c |
 			c vertical matchParent.
 			c horizontal exact: 10 ]
 		yourself)."
-		
-	rightContainer addChild: (LePageToolContentTreeElement new 
-		withTitleOnly;
-		pageViewModel: newPage asContentUIModel;
-		geometry: (BlRoundedRectangleGeometry cornerRadius: 4);
-		border: (BlBorder paint: (Color gray alpha: 0.2) width: 1);
-		matchParent).
-		
-	pagesContainer 
-		addChild: rightContainer.
-	
+
+	rightContainer
+		addChild: (LePageToolContentTreeElement new
+				withTitleOnly;
+				pageViewModel: newPage asContentUIModel;
+				geometry: (BlRoundedRectangleGeometry cornerRadius: 4);
+				border: (BlBorder paint: pagesContainer theme default subtleBorderColor width: 1);
+				matchParent).
+
+	pagesContainer addChild: rightContainer.
+
 	^ BrVerticalPane new
-	 	matchParent;
-	 	addChild: headerElement;
-	 	addChild: pagesContainer
+		matchParent;
+		addChild: headerElement;
+		addChild: pagesContainer
 ]
 
 { #category : #'gt - extensions' }
 LeDuplicatePageIdError >> createExistingPageLabel [
-	^ BrLabel new 
+	| aLabel |
+	aLabel := BrLabel new.
+	^ aLabel
 		aptitude: BrGlamorousLabelAptitude;
 		text: ('Existing page' asRopedText glamorousCodeSmallSize
-			foreground: BrGlamorousColors defaultButtonTextColor);
-	 	hMatchParent
+				foreground: aLabel theme label defaultTextForeground);
+		hMatchParent
 ]
 
 { #category : #'gt - extensions' }
@@ -103,11 +101,13 @@ LeDuplicatePageIdError >> createExplanationWithPagesElement [
 
 { #category : #'gt - extensions' }
 LeDuplicatePageIdError >> createNewPageLabel [
-	^ BrLabel new 
+	| aLabel |
+	aLabel := BrLabel new.
+	^ aLabel
 		aptitude: BrGlamorousLabelAptitude;
 		text: ('New page' asRopedText glamorousCodeSmallSize
-			foreground: BrGlamorousColors defaultButtonTextColor);
-	 	hMatchParent
+				foreground: aLabel theme label defaultTextForeground);
+		hMatchParent
 ]
 
 { #category : #'private - adding / removing' }

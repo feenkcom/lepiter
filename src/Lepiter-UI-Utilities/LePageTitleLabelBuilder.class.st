@@ -60,10 +60,10 @@ LePageTitleLabelBuilder class >> forTitle: aPageTitle andDatabase: aLeDatabase [
 { #category : #building }
 LePageTitleLabelBuilder >> build [
 	^ BrLabel new
-		text: self category, self title;
+		text: self category , self title;
 		aptitude: BrGlamorousLabelAptitude new bold
-				+ (BrStyleCommonAptitude new
-						hovered: [ :aStyle | aStyle background: self hoverColor ]);
+				+ (BrLazyStyleCommonAptitude new
+						hovered: [ :aStyle :aTheme | aStyle background: (self hoverColorForTheme: aTheme) ]);
 		when: BlClickEvent
 			do: [ :e | 
 				self page
@@ -105,10 +105,15 @@ LePageTitleLabelBuilder >> gtLabelFor: aView [
 
 { #category : #accessing }
 LePageTitleLabelBuilder >> hoverColor [
+	^ self hoverColorForTheme: BlTheme default
+]
+
+{ #category : #accessing }
+LePageTitleLabelBuilder >> hoverColorForTheme: aTheme [
 	^ self database
 		pageNamed: self title
-		ifPresent: [ Color paleBlue ]
-		ifAbsent: [ Color pink ]
+		ifPresent: [ aTheme item hoveredColor ]
+		ifAbsent: [ aTheme status paleErrorBackgroundColor ]
 ]
 
 { #category : #initialization }

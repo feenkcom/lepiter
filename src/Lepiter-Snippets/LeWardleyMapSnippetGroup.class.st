@@ -34,7 +34,7 @@ LeWardleyMapSnippetGroup >> gtNodeProfilesFor: aView [
 							bottom: 1
 							right: 8);
 					geometry: (BlRoundedRectangleGeometry cornerRadius: 10);
-					border: Color veryVeryLightGray;
+					border: BlTheme default default subtleBorderColor;
 					addChild: (GtPlotterMarkersElement new
 							scaleX: (GtPlotterLinearScale new domainFrom: 0 to: 1);
 							y: [ :each | 0.5 ];
@@ -44,17 +44,17 @@ LeWardleyMapSnippetGroup >> gtNodeProfilesFor: aView [
 							markerStyle: [ :anElement :aScaleContext | 
 								anElement
 									size: 16 @ 16;
-									border: (Color white alpha: 0.5);
-									background: (Color black alpha: 0.2);
+									border: (anElement theme default contentBackground alpha: 0.5);
+									background: (anElement theme button defaultTextForeground alpha: 0.2);
 									aptitude: (BrStyleCommonAptitude new
-											default: [ :s | s background: (Color black alpha: 0.5) ];
-											hovered: [ :s | s background: BrGlamorousColors primaryBorderColor ];
-											pressed: [ :s | s background: BrGlamorousColors pressedButtonBorderColor ]);
+											default: [ :s | s background: (anElement theme button defaultTextForeground alpha: 0.5) ];
+											hovered: [ :s | s background: anElement theme default primaryBorderColor ];
+											pressed: [ :s | s background: anElement theme button pressedBorderColor ]);
 									when: BlClickEvent
 										do: [ :e | 
 											e target phlow spawnObject: aScaleContext originalValue.
 											e consumed: true ] ];
-							values: (association value)) ];
+							values: association value) ];
 		send: #value
 ]
 
@@ -63,14 +63,15 @@ LeWardleyMapSnippetGroup >> gtNodeProfilesWithMultipleOccurrencesFor: aView [
 	<gtView>
 	^ aView columnedList
 		title: 'Node profiles';
-		items: [ ((((self items
+		items: [ (((self items
 				flatCollect: [ :aSnippet | 
 					aSnippet wardleyMap nodes
 						collect: [ :aNode | 
 							LeWardleyMapNodeInSnippet new
 								node: aNode;
 								wardleyMapSnippet: aSnippet ] ]) groupedBy: [ :each | each node label ])
-				associations) select: [:each | each value size > 1]) sorted: [ :a :b | a key asLowercase < b key asLowercase ] ];
+				associations select: [ :each | each value size > 1 ])
+				sorted: [ :a :b | a key asLowercase < b key asLowercase ] ];
 		column: 'Label' text: [ :each | each key ];
 		column: 'Positions'
 			text: [ :association | 
@@ -88,7 +89,7 @@ LeWardleyMapSnippetGroup >> gtNodeProfilesWithMultipleOccurrencesFor: aView [
 							bottom: 1
 							right: 8);
 					geometry: (BlRoundedRectangleGeometry cornerRadius: 10);
-					border: Color veryVeryLightGray;
+					border: BlTheme default default subtleBorderColor;
 					addChild: (GtPlotterMarkersElement new
 							scaleX: (GtPlotterLinearScale new domainFrom: 0 to: 1);
 							y: [ :each | 0.5 ];
@@ -98,15 +99,15 @@ LeWardleyMapSnippetGroup >> gtNodeProfilesWithMultipleOccurrencesFor: aView [
 							markerStyle: [ :anElement :aScaleContext | 
 								anElement
 									size: 16 @ 16;
-									border: (Color white alpha: 0.5);
-									background: (Color black alpha: 0.2);
+									border: (anElement theme default contentBackground alpha: 0.5);
+									background: (anElement theme button defaultTextForeground alpha: 0.2);
 									aptitude: (BrStyleCommonAptitude new
-											default: [ :s | s background: (Color black alpha: 0.5) ];
-											hovered: [ :s | s background: BrGlamorousColors primaryBorderColor ];
-											pressed: [ :s | s background: BrGlamorousColors pressedButtonBorderColor ]);
+											default: [ :s | s background: (anElement theme button defaultTextForeground alpha: 0.5) ];
+											hovered: [ :s | s background: anElement theme default primaryBorderColor ];
+											pressed: [ :s | s background: anElement theme button pressedBorderColor ]);
 									when: BlClickEvent
 										do: [ :e | 
 											e target phlow spawnObject: aScaleContext originalValue.
 											e consumed: true ] ];
-							values: (association value)) ]
+							values: association value) ]
 ]

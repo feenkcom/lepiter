@@ -54,7 +54,7 @@ LeExternalEvaluatedSnippetElement >> initializeLanguageElement [
 
 	^ BrLabel new
 		aptitude: (BrGlamorousLabelAptitude new glamorousRegularSmallSize
-		foreground: BrGlamorousColors textMarkupColor);
+				foreground: self theme label metadataTextForeground);
 		margin: (BlInsets top: 5 right: 5);
 		text: '<unknown>'
 ]

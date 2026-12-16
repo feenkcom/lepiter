@@ -149,7 +149,7 @@ LePageStructureAsseambler >> operationsCount [
 { #category : #'gt - extensions' }
 LePageStructureAsseambler >> paintStructureOn: aMondrian [
 	snippetStructure paintStructureOn: aMondrian.
-	
+
 	aMondrian edges
 		passive;
 		fromNearestBounds;
@@ -157,15 +157,16 @@ LePageStructureAsseambler >> paintStructureOn: aMondrian [
 		stencil: [ :x | 
 			BlSigmoidElement new
 				beAutomatic;
-				border: ((BlBorder paint: (Color gray alpha: 0.5) width: 1) copyWithStyle: BlStrokeStyle dashed);
-				toHead:
-					(BlArrowheadSimpleArrow new
-						border: (BlBorder paint: (Color gray alpha: 0.5) width: 1)) ];
-		connect: (snippetStructure movedNodes 
-				collect: [ :aStructureNode | 
-					aStructureNode -> (self locatePreviousParentForSnippetWithUid: aStructureNode uid) ])
+				border: ((BlBorder paint: aMondrian root theme default subtleBorderColor width: 1)
+						copyWithStyle: BlStrokeStyle dashed);
+				toHead: (BlArrowheadSimpleArrow new
+						border: (BlBorder paint: aMondrian root theme default subtleBorderColor width: 1)) ];
+		connect: (snippetStructure movedNodes
+					collect: [ :aStructureNode | 
+						aStructureNode
+							-> (self locatePreviousParentForSnippetWithUid: aStructureNode uid) ])
 			from: [ :assoc | assoc key ]
-			to: [ :assoc | assoc value ].
+			to: [ :assoc | assoc value ]
 ]
 
 { #category : #query }

@@ -273,6 +273,6 @@ LePageEditableTitleElement >> updatePageTitle [
 				text: ('' asRopedText
 						attribute: (BrGhostTextAttribute
 								for: (page type defaultTitle asRopedText glamorousRegularFontAndSize
-										foreground: Color lightGray))) ]
+										foreground: self titleElement theme label metadataTextForeground))) ]
 		ifFalse: [ self titleElement text: self pageViewModel pageTitle ]
 ]

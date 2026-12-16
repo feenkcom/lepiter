@@ -78,9 +78,10 @@ LeObjectReferenceExampleStyler >> privateStyle: aText [
 LeObjectReferenceExampleStyler >> styleAnnotation: anObjectAnnotation [
 	| aLinkColor |
 	aLinkColor := (self objectExists: anObjectAnnotation)
-				ifTrue: [BrGlamorousColors textMarkupColor]
-				ifFalse: [BrGlamorousColors linkWithErrorColor].
-	(self text from: anObjectAnnotation parent startPosition
+			ifTrue: [ self theme markup foreground ]
+			ifFalse: [ self theme link errorColor ].
+	(self text
+		from: anObjectAnnotation parent startPosition
 		to: anObjectAnnotation parent stopPosition) foreground: aLinkColor
 ]
 

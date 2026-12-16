@@ -176,9 +176,10 @@ LeContentAttributesReloader >> updateSpecificMappingsIn: attributeMapping  fromC
 
 { #category : #accessing }
 LeContentAttributesReloader >> updateStatusForAttributeNamed: anAttributeName [
-	(self ignoredAttributes includes:  anAttributeName) 
-		ifTrue: [ ^ 'Ignored' asRopedText foreground: Color gray ].
-	(self changedAttributes includes:  anAttributeName) 
-		ifTrue: [ ^ 'Changed' asRopedText foreground: Color red muchDarker ].
-	^ 'Equal' asRopedText foreground: Color green muchDarker
+	(self ignoredAttributes includes: anAttributeName)
+		ifTrue: [ ^ 'Ignored' asRopedText
+				foreground: BlTheme default label metadataTextForeground ].
+	(self changedAttributes includes: anAttributeName)
+		ifTrue: [ ^ 'Changed' asRopedText foreground: BlTheme default status errorTextForeground ].
+	^ 'Equal' asRopedText foreground: BlTheme default status successTextForeground
 ]

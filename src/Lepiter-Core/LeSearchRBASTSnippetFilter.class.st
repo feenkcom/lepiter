@@ -51,7 +51,7 @@ LeSearchRBASTSnippetFilter >> leHighlighters [
 										nodesDo: [ :each | 
 											(ast match: each inContext: Dictionary new)
 												ifTrue: [ (text from: each start to: each stop)
-														underlineColor: BrGlamorousColors textHighlightColor
+														underlineColor: BlTheme default editor sourceReferenceHighlight
 														thickness: 3 ] ] ])
 								continueOnMatch: false;
 								yourself});

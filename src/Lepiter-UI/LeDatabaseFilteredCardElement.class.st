@@ -88,10 +88,11 @@ LeDatabaseFilteredCardElement >> initializeFiltersElement [
 { #category : #initialization }
 LeDatabaseFilteredCardElement >> initializeLabelElement [
 	labelElement := BrLabel new
-		aptitude: (BrGlamorousLabelAptitude new glamorousRegularFontAndSize foreground: Color gray);
-		hMatchParent;
-		margin: (BlInsets left: 2);
-		vFitContent
+			aptitude: (BrGlamorousLabelAptitude new glamorousRegularFontAndSize
+					foreground: self theme label metadataTextForeground);
+			hMatchParent;
+			margin: (BlInsets left: 2);
+			vFitContent
 ]
 
 { #category : #'private - accessing' }

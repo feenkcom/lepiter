@@ -67,7 +67,7 @@ LeDatabaseRegistrations class >> gtAllDocumentationPathsFor: aView [
 		column: 'Exists'
 			text: [ :anItem | 
 				anItem directory exists
-					ifTrue: [ 'yes' asRopedText foreground: BrGlamorousColors disabledButtonTextColor ]
+					ifTrue: [ 'yes' asRopedText foreground: BlTheme default label metadataTextForeground ]
 					ifFalse: [ 'no' ] ]
 			width: 40;
 		actionUpdateButton

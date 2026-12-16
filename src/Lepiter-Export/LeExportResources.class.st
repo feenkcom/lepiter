@@ -77,7 +77,8 @@ LeExportResources >> durationHistogram [
 	data := GtPlotterDataGroup new values: bins.
 	data := data
 			labelled: [ :bin | bin key asString , '–' , (bin key + 5) asString ].
-	data := data background: [ :bin | Color blue alpha: 0.5 ].
+	data := data
+			background: [ :bin | BlTheme default status activityBackgroundColor ].
 	chart := GtPlotterVerticalBarChart new.
 	chart barHeightScale: (GtPlotterLinearScale new domainFrom: 0 to: maximum).
 	chart barHeightData: [ :bin | bin value size ].

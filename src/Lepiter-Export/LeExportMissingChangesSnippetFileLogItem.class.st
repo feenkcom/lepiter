@@ -12,7 +12,7 @@ Class {
 
 { #category : #accessing }
 LeExportMissingChangesSnippetFileLogItem >> color [
-	^ BrGlamorousColors errorBackgroundColor
+	^ BlTheme default status errorTextForeground
 ]
 
 { #category : #accessing }

@@ -119,17 +119,23 @@ GtExamplePreviewStencil >> isPreviewExpected [
 GtExamplePreviewStencil >> newArrowElement [
 	"Instantiate and return a new element playing a role of an arrow
 	used to show / hide a preview"
-	<return: #BlElement>
 
+	<return: #BlElement>
 	^ BlElement new
-		size: 24@16;
-		geometry: (BlPolygonGeometry vertices: { 0@0 . 24@0 . 12@16 } );
-		margin: (BlInsets top: 0 right: 0 bottom: 0 left: 0);
-		background: Color veryVeryLightGray;
-		constraintsDo: [ :c |
-			"Let's put arrow in the middle of its cell"
+		size: 24 @ 16;
+		geometry: (BlPolygonGeometry
+				vertices: {0 @ 0.
+						24 @ 0.
+						12 @ 16});
+		margin: (BlInsets
+				top: 0
+				right: 0
+				bottom: 0
+				left: 0);
+		background: BlTheme default default expandCollapseTriangleBackgroundColor;
+		constraintsDo: [  "Let's put arrow in the middle of its cell":c | 
 			c linear horizontal alignCenter.
-			c linear vertical alignCenter ].
+			c linear vertical alignCenter ]
 ]
 
 { #category : #'instance creation' }

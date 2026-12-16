@@ -9,7 +9,7 @@ Class {
 
 { #category : #accessing }
 LeExportOptionalResourceState >> color [
-	^ Color gray
+	^ BlTheme default label metadataTextForeground
 ]
 
 { #category : #accessing }

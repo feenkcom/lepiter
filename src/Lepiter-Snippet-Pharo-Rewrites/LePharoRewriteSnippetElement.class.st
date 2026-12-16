@@ -293,7 +293,7 @@ LePharoRewriteSnippetElement >> createContextMenuContentFor: anElement isSearch:
 	menu
 		headerElementStencil: [ BrLabel new
 				margin: (BlInsets top: 10);
-				aptitude: (BrGlamorousLabelAptitude new foreground: Color gray) ].
+				aptitude: BrGlamorousMetadataLabelAptitude new ].
 	menu
 		headerDataBinder: [ :label :each | label text: (self descriptionFor: each domainObject) asRopedText ].
 	source := anElement text asString.
@@ -319,9 +319,7 @@ LePharoRewriteSnippetElement >> createContextMenuContentFor: anElement isSearch:
 LePharoRewriteSnippetElement >> createLabel: aString [
 	^ BrLabel new
 		text: aString asRopedText;
-		aptitude: (BrGlamorousLabelAptitude new glamorousRegularFontAndSize
-				foreground: Color gray;
-				fontSize: 12);
+		aptitude: (BrGlamorousMetadataLabelAptitude new fontSize: 12);
 		yourself
 ]
 
@@ -389,8 +387,7 @@ LePharoRewriteSnippetElement >> initialize [
 	scopeElement addChild: ((self createLabel: 'for:') margin: (BlInsets top: 5)).
 	isMethodToggle := BrToggle new
 			aptitude: BrGlamorousButtonExteriorAptitude + BrGlamorousButtonRectangularAptitude
-					+ (BrGlamorousButtonLabelAptitude new defaultColor: Color black)
-					+ BrGlamorousToggleBackgroundAptitude;
+					+ BrGlamorousButtonLabelAptitude + BrGlamorousToggleBackgroundAptitude;
 			fitContent;
 			beSmallSize;
 			label: 'Full methods';

@@ -45,22 +45,22 @@ LePageToolContentCanvasElement >> onPageViewModelChanged [
 	self canvasElement layout isStopped: false.
 
 	pageSnippetsTreeViewModel := LeSnippetsTreeViewModel new
-		sharedSnippetContext: self pageViewModel sharedSnippetContext;
-		content: self pageViewModel pageModel.
+			sharedSnippetContext: self pageViewModel sharedSnippetContext;
+			content: self pageViewModel pageModel.
 
-	self canvasElement addChildren: (Array streamContents: [ :aStream |
-		pageSnippetsTreeViewModel allChildrenBreadthFirstDo: [ :eachSnippetViewModel |
-			|  eachSnippetElement |
+	self canvasElement
+		addChildren: (Array
+				streamContents: [ :aStream | 
+					pageSnippetsTreeViewModel
+						allChildrenBreadthFirstDo: [ :eachSnippetViewModel | 
+							| eachSnippetElement |
+							eachSnippetElement := eachSnippetViewModel snippetView asElement
+									snippetViewModel: eachSnippetViewModel;
+									hExact: 300;
+									border: (BlBorder paint: self theme default strongBorderColor width: 1);
+									margin: (BlInsets all: 20);
+									addEventHandler: BlPullHandler new;
+									vFitContent.
 
-			eachSnippetElement := eachSnippetViewModel snippetView asElement
-				snippetViewModel: eachSnippetViewModel;
-				hExact: 300;
-				border: (BlBorder paint: Color gray width: 1);
-				margin: (BlInsets all: 20);
-				addEventHandler: BlPullHandler new;
-				vFitContent.
-
-			aStream nextPut: eachSnippetElement
-		]
-	]).
+							aStream nextPut: eachSnippetElement ] ])
 ]

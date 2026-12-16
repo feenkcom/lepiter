@@ -19,26 +19,33 @@ Class {
 
 { #category : #accessing }
 LeYoutubeReferenceElement >> defaultErrorStencil [
-
-	^ BrValuableStencil new valuable: [ :anException | | container message |
-		container := BlElement new.
-		container layout: BlLinearLayout horizontal.
-		message := errorText ifNil: [ anException messageText ].
-		container addChild: (BlTextElement new
-			text: 'Debug' translated asRopedText;
-			border: (BlBorder paint: Color gray width: 1);
-			labelMeasurement;
-			background: Color white;
-			padding: (BlInsets top: 5 left: 8 bottom: 5 right: 8);
-			geometry: (BlRoundedRectangleGeometry cornerRadius: 3);
-			when: BlClickEvent do: [ [ anException defaultAction ] fork ]).
-		container addChild: (BlTextElement new 
-			margin: (BlInsets left: 10 right: 10);
-			constraintsDo: [ :c |
-				c horizontal exact: 1200.
-				c vertical exact: 14 ];
-			text: message asRopedText).
-		container ].
+	^ BrValuableStencil new
+		valuable: [ :anException | 
+			| container message |
+			container := BlElement new.
+			container layout: BlLinearLayout horizontal.
+			message := errorText ifNil: [ anException messageText ].
+			container
+				addChild: (BlTextElement new
+						text: 'Debug' translated asRopedText;
+						border: (BlBorder paint: self theme button defaultBorderColor width: 1);
+						labelMeasurement;
+						background: self theme button defaultBackground;
+						padding: (BlInsets
+								top: 5
+								left: 8
+								bottom: 5
+								right: 8);
+						geometry: (BlRoundedRectangleGeometry cornerRadius: 3);
+						when: BlClickEvent do: [ [ anException defaultAction ] fork ]).
+			container
+				addChild: (BlTextElement new
+						margin: (BlInsets left: 10 right: 10);
+						constraintsDo: [ :c | 
+							c horizontal exact: 1200.
+							c vertical exact: 14 ];
+						text: message asRopedText).
+			container ]
 ]
 
 { #category : #accessing }
@@ -190,15 +197,13 @@ LeYoutubeReferenceElement >> onSnippetViewModelFocused: aBoolean [
 { #category : #accessing }
 LeYoutubeReferenceElement >> onURLModifiedEvent: anEvent [
 	| urlString colour |
-
 	urlString := editorElement text asString.
 	gtUrlUtility urlString: urlString.
-	colour := gtUrlUtility isValid 
-		ifTrue: [ Color black ]
-		ifFalse: [ Color red ].
+	colour := gtUrlUtility isValid
+			ifTrue: [ editorElement theme editor defaultTextForeground ]
+			ifFalse: [ editorElement theme status errorTextForeground ].
 	editorElement text foreground: colour.
-	gtUrlUtility isValid 
-		ifTrue: [self snippet urlString: urlString source: self].
+	gtUrlUtility isValid ifTrue: [ self snippet urlString: urlString source: self ]
 ]
 
 { #category : #accessing }

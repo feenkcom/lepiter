@@ -78,11 +78,12 @@ LeDatabaseSidebarGroupedListElement >> initializeListElement [
 			margin: (BlInsets top: 5);
 			when: BrSelectionChanged
 				do: [ :anEvent | self onTreeSelectionChanged: anEvent ];
-			when: BrItemsProviderItemsChangedEvent 
+			when: BrItemsProviderItemsChangedEvent
 				do: [ :anEvent | self onItemsProviderItemsChanged: anEvent ];
 			headerElementStencil: [ BrLabel new
 					beSmallSize;
-					aptitude: (BrGlamorousLabelAptitude new foreground: Color gray);
+					aptitude: (BrGlamorousLabelAptitude new
+							foreground: self theme label metadataTextForeground);
 					hMatchParent;
 					vFitContent;
 					margin: (BlInsets top: 10 left: 5) ];
