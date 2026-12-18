@@ -37,7 +37,9 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 				baseline: 'JSONWebToken'
 					with: [ spec repository: 'github://feenkcom/JSONWebToken/source' ];
 				baseline: 'ZincHTTPComponentsRest'
-					with: [ spec repository: 'github://feenkcom/zinc/repository' ].
+					with: [ spec repository: 'github://feenkcom/zinc/repository' ];
+				baseline: 'GToolkitExamplesSTON'
+					with: [ spec repository: 'github://feenkcom/gtoolkit-examples:main/src' ].
 
 			spec
 				package: 'Lepiter-Parser' with: [ spec requires: #('SmaCCRuntime') ];
@@ -48,7 +50,8 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 							requires: #('Lepiter-Parser' 'JSONParser' 'Lepiter-History' 'Brick' 'GToolkitCoder' 'GToolkit4Pharo') ];
 				package: 'Lepiter-Utilities' with: [ spec requires: #('Lepiter-Core') ];
 				package: 'Lepiter-Store'
-					with: [ spec requires: #('Lepiter-Core' 'Lepiter-Utilities' 'GToolkit4Json') ];
+					with: [ spec
+							requires: #('Lepiter-Core' 'Lepiter-Utilities' 'GToolkit4Json' 'GToolkitExamplesSTON') ];
 				package: 'Lepiter-Store-Class' with: [ spec requires: #('Lepiter-Store') ];
 				package: 'Lepiter-Translator-Roam'
 					with: [ spec requires: #('Lepiter-Store') ];
