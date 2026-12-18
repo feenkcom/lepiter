@@ -24,6 +24,51 @@ LeParserExamples >> adjacentCodeBlocks [
 	^ node
 ]
 
+{ #category : #examples }
+LeParserExamples >> annotationCommitArgument [
+	<gtExample>
+	<return: #LeStringNode>
+	| aNode found |
+	aNode := self parse: '{{gtGitRepository:gt4git|commit=920da2b}}'.
+	found := false.
+	aNode
+		allNodesDo: [ :each | 
+			(each isKindOf: LeCommitArgumentNode)
+				ifTrue: [ found := true.
+					self assert: each value value equals: '920da2b' ] ].
+	self assert: found.
+	^ aNode
+]
+
+{ #category : #examples }
+LeParserExamples >> annotationFullCommitArgumentWithLabel [
+	<gtExample>
+	<return: #LeStringNode>
+	| aNode commit label |
+	aNode := self
+			parse: '{{gtGitRepository:gt4git|label=Fix|commit=920da2b49d77e80eeafc1860d4ce2b6abcb185e1}}'.
+	aNode
+		allNodesDo: [ :each | 
+			(each isKindOf: LeCommitArgumentNode) ifTrue: [ commit := each ].
+			(each isKindOf: LeLabelArgumentNode) ifTrue: [ label := each ] ].
+	self
+		assert: commit value value
+		equals: '920da2b49d77e80eeafc1860d4ce2b6abcb185e1'.
+	self assert: label notNil.
+	^ aNode
+]
+
+{ #category : #examples }
+LeParserExamples >> annotationInvalidCommitArgumentIsNotParsed [
+	<gtExample>
+	<return: #LeStringNode>
+	| aNode |
+	aNode := self parse: '{{gtGitRepository:gt4git|commit=xyz}}'.
+	aNode
+		allNodesDo: [ :each | self assert: (each isKindOf: LeCommitArgumentNode) not ].
+	^ aNode
+]
+
 { #category : #'examples - annotations' }
 LeParserExamples >> annotationNameLink [
 	<gtExample>
