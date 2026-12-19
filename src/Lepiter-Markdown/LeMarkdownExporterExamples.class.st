@@ -259,6 +259,25 @@ LeMarkdownExporterExamples >> previewElement [
 ]
 
 { #category : #examples }
+LeMarkdownExporterExamples >> registeredAnnotationVisitor [
+	<gtExample>
+	<return: #LeMarkdownPageExporter>
+	| page exporter |
+	page := LePage named: 'Component visitor'.
+	page addSnippet: (LeTextSnippet string: 'See {{gtPage:Other}}.').
+	LeMarkdownTextSnippetVisitor
+		addComponentVisitorClass: LeMarkdownPageAnnotationExampleVisitor.
+	[ exporter := LeMarkdownPageExporter new
+			page: page;
+			export ]
+		ensure: [ LeMarkdownTextSnippetVisitor
+				removeComponentVisitorClass: LeMarkdownPageAnnotationExampleVisitor ].
+	self assert: (exporter contents includesSubstring: 'See **Other**.').
+	self assert: exporter diagnostics isEmpty.
+	^ exporter
+]
+
+{ #category : #examples }
 LeMarkdownExporterExamples >> separateBookExportPhases [
 	<gtExample>
 	| database page book |
@@ -310,6 +329,21 @@ LeMarkdownExporterExamples >> textAndCode [
 	self assert: (exporter contents includesSubstring: '**bold** and _italic_').
 	self assert: (exporter contents includesSubstring: '````smalltalk').
 	self assert: exporter diagnostics isEmpty.
+	^ exporter
+]
+
+{ #category : #examples }
+LeMarkdownExporterExamples >> unregisteredAnnotationVisitorKeepsTheFallback [
+	<gtExample>
+	<return: #LeMarkdownPageExporter>
+	| page exporter |
+	page := LePage named: 'No component visitor'.
+	page addSnippet: (LeTextSnippet string: 'See {{gtPage:Other}}.').
+	exporter := LeMarkdownPageExporter new
+			page: page;
+			export.
+	self assert: (exporter contents includesSubstring: 'See `{{gtPage:Other}}`.').
+	self assert: exporter diagnostics size equals: 1.
 	^ exporter
 ]
 

@@ -46,11 +46,6 @@ TLeAnnotationParseNodeVisitor >> visitCodeExpandedArgument: aCodeExpandedArgumen
 ]
 
 { #category : #generated }
-TLeAnnotationParseNodeVisitor >> visitCommitArgument: aCommitArgument [
-	^ self visitArgument: aCommitArgument
-]
-
-{ #category : #generated }
 TLeAnnotationParseNodeVisitor >> visitDateArgument: aDateArgument [
 	^ self visitArgument: aDateArgument
 ]
