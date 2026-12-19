@@ -998,9 +998,9 @@ LeAnnotationScanner >> scan9 [
 
 { #category : #generated }
 LeAnnotationScanner >> scanForToken [
-	scope == #default ifTrue: [ ^ self scan1 ].
-	scope == #label ifTrue: [ ^ self scan13 ].
 	scope == #path ifTrue: [ ^ self scan14 ].
+	scope == #label ifTrue: [ ^ self scan13 ].
+	scope == #default ifTrue: [ ^ self scan1 ].
 	scope == #uuid
 		ifTrue: [ self step.
 			(currentCharacter isDigit or: [ currentCharacter between: $a and: $z ])
