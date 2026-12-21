@@ -4,11 +4,16 @@ Extension { #name : #CompiledMethod }
 CompiledMethod >> gtInspectLepiterPageFor: anAction [
 	<gtAction>
 
-	(self hasPragmaNamed: #lepiterPageStore) ifFalse: [ ^ anAction noAction ].
+	self isLepiterPageStore ifFalse: [ ^ anAction noAction ].
 	^ anAction button
 		label: 'Page';
 		icon: BrGlamorousVectorIcons inspect;
 		tooltip: 'Inspect Page';
 		action: [ :button | button phlow spawnObject: 
 			(LeDatabaseClassJsonV4Storage new loadFromMethod: self) ]
+]
+
+{ #category : #'*Lepiter-Store-Class' }
+CompiledMethod >> isLepiterPageStore [
+	^ self hasPragmaNamed: #lepiterPageStore
 ]
