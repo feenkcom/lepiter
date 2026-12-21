@@ -53,6 +53,11 @@ LeMarkdownTextSnippetVisitor >> replace: aNode with: aString [
 LeMarkdownTextSnippetVisitor >> visitDocumenterAnnotation: aNode [
 	| annotation resource |
 	annotation := aNode annotation.
+	(annotation notNil and: [ annotation isErrorNode not ])
+		ifTrue: [ (self componentAnnotationVisitorFor: annotation)
+				ifNotNil: [ :aVisitor | 
+					annotation acceptVisitor: aVisitor.
+					^ aNode ] ].
 	resource := nil.
 	context resources
 		do: [ :each | 
