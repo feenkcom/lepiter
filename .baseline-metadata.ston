@@ -5,7 +5,7 @@
 		"github://feenkcom/gtoolkit-remote/src" : "v0.9.288",
 		"github://feenkcom/gtoolkit-releaser/src" : "v0.8.418",
 		"github://feenkcom/gtoolkit-utility/src" : "v0.9.86",
-		"github://feenkcom/gtoolkit-visualizer/src" : "v0.9.472",
+		"github://feenkcom/gtoolkit-visualizer/src" : "v0.9.473",
 		"github://feenkcom/petitparser2" : "6db23d03ea9e61e2c4f276df73d4859d0ab199b9",
 		"github://feenkcom/JSONWebToken/source" : "v0.5.155",
 		"github://feenkcom/gtoolkit-remote-javascript/src" : "v0.6.82",
