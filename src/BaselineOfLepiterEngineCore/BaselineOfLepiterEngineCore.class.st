@@ -10,37 +10,37 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'Brick' with: [
-				spec repository: 'github://feenkcom/Brick:v0.9.229/src' ].
+				spec repository: 'github://feenkcom/Brick:v0.9.230/src' ].
 		spec
 			baseline: 'GToolkitFileUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.85/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.86/src' ].
 		spec
 			baseline: 'GToolkitInspector' with: [
-				spec repository: 'github://feenkcom/gtoolkit-inspector:v0.9.426/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-inspector:v0.9.427/src' ].
 		spec
 			baseline: 'GToolkitCoder' with: [
-				spec repository: 'github://feenkcom/gtoolkit-coder:v0.9.335/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-coder:v0.9.336/src' ].
 		spec
 			baseline: 'GToolkit4Pharo' with: [
-				spec repository: 'github://feenkcom/gt4pharo:v0.7.420/src' ].
+				spec repository: 'github://feenkcom/gt4pharo:v0.7.421/src' ].
 		spec
 			baseline: 'GToolkit4Json' with: [
-				spec repository: 'github://feenkcom/gt4json:v0.7.428/src' ].
+				spec repository: 'github://feenkcom/gt4json:v0.7.429/src' ].
 		spec
 			baseline: 'GToolkitReleaser' with: [
-				spec repository: 'github://feenkcom/gtoolkit-releaser:v0.8.417/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-releaser:v0.8.418/src' ].
 		spec
 			baseline: 'LepiterXDoc' with: [
-				spec repository: 'github://feenkcom/lepiter:v0.7.523/src' ].
+				spec repository: 'github://feenkcom/lepiter:v0.7.524/src' ].
 		spec
 			baseline: 'PetitParser2Core' with: [
 				spec repository: 'github://feenkcom/petitparser2:6db23d03ea9e61e2c4f276df73d4859d0ab199b9' ].
 		spec
 			baseline: 'SmaCCRuntime' with: [
-				spec repository: 'github://j-brant/SmaCC:d061540d5c870a39e74f37aab43547423277690b/src' ].
+				spec repository: 'github://j-brant/SmaCC:746c99740e92f669126c0f048f672e106ff32454/src' ].
 		spec
 			baseline: 'JSONParser' with: [
-				spec repository: 'github://j-brant/SmaCC:d061540d5c870a39e74f37aab43547423277690b/src' ].
+				spec repository: 'github://j-brant/SmaCC:746c99740e92f669126c0f048f672e106ff32454/src' ].
 		spec
 			baseline: 'Beacon' with: [
 				spec repository: 'github://feenkcom/beacon-st:v0.5.130/src' ].
@@ -50,6 +50,9 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 		spec
 			baseline: 'ZincHTTPComponentsRest' with: [
 				spec repository: 'github://feenkcom/zinc:v3.1.4/repository' ].
+		spec
+			baseline: 'GToolkitExamplesSTON' with: [
+				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.164/src' ].
 
 		spec package: 'Lepiter-Parser' with: [
 			spec requires: #(#SmaCCRuntime) ].
@@ -60,7 +63,7 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 		spec package: 'Lepiter-Utilities' with: [
 			spec requires: #(#'Lepiter-Core') ].
 		spec package: 'Lepiter-Store' with: [
-			spec requires: #(#'Lepiter-Core' #'Lepiter-Utilities' #GToolkit4Json) ].
+			spec requires: #(#'Lepiter-Core' #'Lepiter-Utilities' #GToolkit4Json #GToolkitExamplesSTON) ].
 		spec package: 'Lepiter-Store-Class' with: [
 			spec requires: #(#'Lepiter-Store') ].
 		spec package: 'Lepiter-Translator-Roam' with: [
