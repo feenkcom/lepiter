@@ -838,12 +838,9 @@ LeSnippetStylerVisitor >> styleResult: result for: aCodeNode [
 LeSnippetStylerVisitor >> styleSmalltalkCodeBlock: aCodeNode [
 	| aStyler |
 	aStyler := BrRBTextStyler new.
-	aStyler workspace: self variableBindings.
+	aStyler isForWorkspace: true.
 	aStyler
-		style:
-			(text
-				from: aCodeNode code startPosition
-				to: aCodeNode code stopPosition)
+		style: (text from: aCodeNode code startPosition to: aCodeNode code stopPosition)
 ]
 
 { #category : #accessing }
