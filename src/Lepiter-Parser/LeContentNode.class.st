@@ -5,6 +5,11 @@ Class {
 }
 
 { #category : #generated }
+LeContentNode class >> visitorTrait [
+	^ TLeContentNodeVisitor
+]
+
+{ #category : #generated }
 LeContentNode >> acceptVisitor: aContentVisitor [
 	^ aContentVisitor visitContent: self
 ]

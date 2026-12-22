@@ -5,6 +5,11 @@ Class {
 }
 
 { #category : #generated }
+LeAnnotationParseNode class >> visitorTrait [
+	^ TLeAnnotationParseNodeVisitor
+]
+
+{ #category : #generated }
 LeAnnotationParseNode >> acceptVisitor: anAnnotationParseVisitor [
 	^ anAnnotationParseVisitor visitAnnotationParse: self
 ]
