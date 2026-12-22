@@ -6,7 +6,7 @@ Class {
 
 { #category : #'generated-accessing' }
 LeAnnotationParser class >> cacheId [
-	^'2024-01-24T14:00:52.409165+01:00'
+	^'2026-12-22T08:22:14.612649-06:00'
 ]
 
 { #category : #'instance creation' }
