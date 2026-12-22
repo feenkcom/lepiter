@@ -241,3 +241,24 @@ LeSnippetStylerVisitorExamples >> showMarkupKeepsDelimitersVisible [
 		size: 2
 		showMarkup: true
 ]
+
+{ #category : #examples }
+LeSnippetStylerVisitorExamples >> smalltalkCodeBlockKeepsStylingAfterIt [
+	<gtExample>
+	<return: #BlText>
+	| aSource aText aStyler |
+	aSource := 'before' , String lf , '```smalltalk' , String lf , 'Object new'
+			, String lf , '```' , String lf , 'after **bold**'.
+	aText := aSource asRopedText.
+	aStyler := LeSnippetStyler new
+			snippetViewModel: LeTextSnippet new asSnippetViewModel;
+			yourself.
+	aStyler privateStyle: aText.
+	self
+		assert: ((aText attributesAt: (aSource findString: 'Object'))
+				anySatisfy: [ :anAttribute | anAttribute isKindOf: BlTextClassLink ]).
+	self
+		assert: ((aText attributesAt: (aSource findString: 'bold'))
+				anySatisfy: [ :anAttribute | anAttribute isKindOf: BlFontWeightAttribute ]).
+	^ aText
+]
