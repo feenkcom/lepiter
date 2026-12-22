@@ -22,25 +22,25 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 				spec repository: 'github://feenkcom/gtoolkit-coder:v0.9.338/src' ].
 		spec
 			baseline: 'GToolkit4Pharo' with: [
-				spec repository: 'github://feenkcom/gt4pharo:v0.7.423/src' ].
+				spec repository: 'github://feenkcom/gt4pharo:v0.7.424/src' ].
 		spec
 			baseline: 'GToolkit4Json' with: [
-				spec repository: 'github://feenkcom/gt4json:v0.7.431/src' ].
+				spec repository: 'github://feenkcom/gt4json:v0.7.432/src' ].
 		spec
 			baseline: 'GToolkitReleaser' with: [
 				spec repository: 'github://feenkcom/gtoolkit-releaser:v0.8.419/src' ].
 		spec
 			baseline: 'LepiterXDoc' with: [
-				spec repository: 'github://feenkcom/lepiter:v0.7.528/src' ].
+				spec repository: 'github://feenkcom/lepiter:v0.7.529/src' ].
 		spec
 			baseline: 'PetitParser2Core' with: [
 				spec repository: 'github://feenkcom/petitparser2:6db23d03ea9e61e2c4f276df73d4859d0ab199b9' ].
 		spec
 			baseline: 'SmaCCRuntime' with: [
-				spec repository: 'github://j-brant/SmaCC:746c99740e92f669126c0f048f672e106ff32454/src' ].
+				spec repository: 'github://j-brant/SmaCC:8df2dcf0643c9cc08c450a16c415e05ba79fb2a1/src' ].
 		spec
 			baseline: 'JSONParser' with: [
-				spec repository: 'github://j-brant/SmaCC:746c99740e92f669126c0f048f672e106ff32454/src' ].
+				spec repository: 'github://j-brant/SmaCC:8df2dcf0643c9cc08c450a16c415e05ba79fb2a1/src' ].
 		spec
 			baseline: 'Beacon' with: [
 				spec repository: 'github://feenkcom/beacon-st:v0.5.130/src' ].
