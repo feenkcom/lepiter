@@ -139,7 +139,7 @@ LeMarkdownTableExamples >> methodAnnotationWithPipe [
 	<gtExample>
 	| source root table cell annotation |
 	source := '| Method |' , String lf , '| --- |' , String lf
-			, '| {{gtMethod:GtPackageDependencyStatuses>>#gtLlmSummaryDataViewFor: | label=#selector}} |'.
+			, '| {{gtMethod:LeMarkdownTableExamples>>#methodAnnotationWithPipe | label=#selector}} |'.
 	root := LeParser parse: source.
 	table := root parts first.
 	self assert: table class equals: LeTableNode.
@@ -147,14 +147,14 @@ LeMarkdownTableExamples >> methodAnnotationWithPipe [
 	cell := table rows first cells first.
 	self
 		assert: cell contentSource trimBoth
-		equals: '{{gtMethod:GtPackageDependencyStatuses>>#gtLlmSummaryDataViewFor: | label=#selector}}'.
+		equals: '{{gtMethod:LeMarkdownTableExamples>>#methodAnnotationWithPipe | label=#selector}}'.
 	annotation := (cell parts
 			detect: [ :each | each isKindOf: LeDocumenterAnnotationNode ]) annotation.
 	self assert: annotation class equals: LeMethodAnnotationNode.
 	self assert: annotation label equals: '#selector'.
 	self
 		assert: annotation imageObject printString
-		equals: 'GtPackageDependencyStatuses>>#gtLlmSummaryDataViewFor:'.
+		equals: 'LeMarkdownTableExamples>>#methodAnnotationWithPipe'.
 	^ table
 ]
 
