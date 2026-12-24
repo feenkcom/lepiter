@@ -10,28 +10,28 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'Brick' with: [
-				spec repository: 'github://feenkcom/Brick:v0.9.233/src' ].
+				spec repository: 'github://feenkcom/Brick:v0.9.234/src' ].
 		spec
 			baseline: 'GToolkitFileUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.87/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.88/src' ].
 		spec
 			baseline: 'GToolkitInspector' with: [
-				spec repository: 'github://feenkcom/gtoolkit-inspector:v0.9.430/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-inspector:v0.9.431/src' ].
 		spec
 			baseline: 'GToolkitCoder' with: [
-				spec repository: 'github://feenkcom/gtoolkit-coder:v0.9.339/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-coder:v0.9.340/src' ].
 		spec
 			baseline: 'GToolkit4Pharo' with: [
-				spec repository: 'github://feenkcom/gt4pharo:v0.7.425/src' ].
+				spec repository: 'github://feenkcom/gt4pharo:v0.7.426/src' ].
 		spec
 			baseline: 'GToolkit4Json' with: [
-				spec repository: 'github://feenkcom/gt4json:v0.7.433/src' ].
+				spec repository: 'github://feenkcom/gt4json:v0.7.434/src' ].
 		spec
 			baseline: 'GToolkitReleaser' with: [
-				spec repository: 'github://feenkcom/gtoolkit-releaser:v0.8.420/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-releaser:v0.8.421/src' ].
 		spec
 			baseline: 'LepiterXDoc' with: [
-				spec repository: 'github://feenkcom/lepiter:v0.7.530/src' ].
+				spec repository: 'github://feenkcom/lepiter:v0.7.531/src' ].
 		spec
 			baseline: 'PetitParser2Core' with: [
 				spec repository: 'github://feenkcom/petitparser2:6db23d03ea9e61e2c4f276df73d4859d0ab199b9' ].
@@ -52,7 +52,7 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 				spec repository: 'github://feenkcom/zinc:v3.1.4/repository' ].
 		spec
 			baseline: 'GToolkitExamplesSTON' with: [
-				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.165/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.166/src' ].
 
 		spec package: 'Lepiter-Parser' with: [
 			spec requires: #(#SmaCCRuntime) ].
