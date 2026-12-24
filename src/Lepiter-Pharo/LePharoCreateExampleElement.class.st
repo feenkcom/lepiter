@@ -66,7 +66,7 @@ LePharoCreateExampleElement >> convertToExample [
 LePharoCreateExampleElement >> createClass [
 	| change |
 	self selectedClass notNil ifTrue: [ ^ self ].
-	change := GtRBAddClassWithSlotsChange
+	change := GtRBAddClassChange
 		definitionString:
 			'Object subclass: #' , className , '
 				slots: {}
