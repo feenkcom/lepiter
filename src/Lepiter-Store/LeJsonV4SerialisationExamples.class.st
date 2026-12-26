@@ -133,6 +133,64 @@ LeJsonV4SerialisationExamples >> fraction [
 ]
 
 { #category : #examples }
+LeJsonV4SerialisationExamples >> pageTypeLoadedAfterLepiterInitialization [
+    <gtExample>
+    <return: #String>
+    | database factory pageTypeClass lookup json readType pageType serialized restored |
+
+    database := LeDatabase new.
+    LeJsonV4 uniqueInstance
+        newReader;
+        newWriter.
+
+    factory := ClassFactoryForTestCase new.
+    [
+        pageTypeClass := factory make: [ :builder |
+            builder superclass: LeNamedPageType ].
+        pageTypeClass class
+            compile: 'leJsonV4Name ^ self name asString'
+            classified: #accessing.
+
+        lookup := [
+            database
+                at: 'Example'
+                ifAbsent: [ nil ]
+                forPageType: pageTypeClass ].
+
+        json := '{"pageType":{"__type":"', pageTypeClass name asString,
+            '","title":"Example"}}'.
+        readType := [
+            (LeJsonV4 uniqueInstance deserialize: json readStream)
+                at: 'pageType' ].
+
+        "Neither the database nor the cached reader knows the new type."
+        self should: lookup raise: KeyNotFound.
+        self assert: readType value class equals: LeUnknownPageType.
+
+        pageTypeClass updatePageTypes.
+
+        "A missing page now answers the absent block."
+        self assert: lookup value isNil.
+
+        "The same JSON now resolves to the new page type."
+        pageType := readType value.
+        self assert: pageType class equals: pageTypeClass.
+        self assert: pageType title equals: 'Example'.
+
+        "The writer knows the new type too."
+        serialized := LeJsonV4 uniqueInstance serialize: pageType.
+        restored := LeJsonV4 uniqueInstance deserialize: serialized readStream.
+        self assert: restored equals: pageType.
+        ^ serialized
+    ] ensure: [
+        pageTypeClass ifNotNil: [
+            LeDatabase allSubInstancesDo: [ :db |
+                db pagesByType removeKey: pageTypeClass ifAbsent: [ ] ] ].
+        factory cleanUp.
+        LeJsonV4 cleanUp ]
+]
+
+{ #category : #examples }
 LeJsonV4SerialisationExamples >> point [
 	<gtExample>
 	<return: #LeJsonV4SerialisationExamples>
