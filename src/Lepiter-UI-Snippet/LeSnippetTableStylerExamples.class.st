@@ -111,6 +111,22 @@ LeSnippetTableStylerExamples >> columnJustificationHeadersAlignWithBody [
 ]
 
 { #category : #examples }
+LeSnippetTableStylerExamples >> methodAnnotationWithPipeInCell [
+	<gtExample>
+	| table cell text attributes |
+	table := LeMarkdownTableExamples new methodAnnotationWithPipe.
+	cell := table rows first cells first.
+	text := self styler tableCellTextFor: cell.
+	self assert: text asString equals: cell contentSource trimBoth.
+	attributes := OrderedCollection new.
+	text
+		findAttributesSuchThat: [ :each | each isKindOf: GtButtonAttribute ]
+		indicesDo: [ :start :end :each | attributes add: each ].
+	self assert: attributes isEmpty not.
+	^ text
+]
+
+{ #category : #examples }
 LeSnippetTableStylerExamples >> nativeHeadersAlignWithBody [
 	<gtExample>
 	| text preview list scripter |
