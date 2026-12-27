@@ -6,7 +6,9 @@ Class {
 		'snippetsWithMissingReferences',
 		'classAnnotations',
 		'methodAnnotations',
-		'exampleAnnotations'
+		'exampleAnnotations',
+		'packageAnnotations',
+		'pragmaAnnotations'
 	],
 	#category : #'Lepiter-Validator-Model'
 }
@@ -24,6 +26,16 @@ LePageValidatorMissingReferencesResult >> addMissingExampleAnnotation: anExample
 { #category : #adding }
 LePageValidatorMissingReferencesResult >> addMissingMethodAnnotation: aClassAnnotation [
 	methodAnnotations add: aClassAnnotation
+]
+
+{ #category : #adding }
+LePageValidatorMissingReferencesResult >> addMissingPackageAnnotation: aPackageAnnotation [
+	packageAnnotations add: aPackageAnnotation
+]
+
+{ #category : #adding }
+LePageValidatorMissingReferencesResult >> addMissingPragmaAnnotation: aPragmaAnnotation [
+	pragmaAnnotations add: aPragmaAnnotation
 ]
 
 { #category : #adding }
@@ -102,6 +114,29 @@ LePageValidatorMissingReferencesResult >> gtViewMissingMethodsListFor: aView [
 ]
 
 { #category : #ui }
+LePageValidatorMissingReferencesResult >> gtViewMissingPackagesListFor: aView [
+	<gtView>
+	^ aView list
+		title: 'Package annotations';
+		priority: 17;
+		items: [ packageAnnotations ];
+		itemText: [ :aPackageAnnotation | 
+			aPackageAnnotation nameNode
+				ifNil: [ aPackageAnnotation source ]
+				ifNotNil: [ aPackageAnnotation packageAndTagName ] ]
+]
+
+{ #category : #ui }
+LePageValidatorMissingReferencesResult >> gtViewMissingPragmasListFor: aView [
+	<gtView>
+	^ aView list
+		title: 'Pragma annotations';
+		priority: 18;
+		items: [ pragmaAnnotations ];
+		itemText: [ :aPragmaAnnotation | aPragmaAnnotation pragmaName ]
+]
+
+{ #category : #ui }
 LePageValidatorMissingReferencesResult >> gtViewMissingReferencesInSnippetsFor: aView [
 
 	<gtView>
@@ -119,16 +154,18 @@ LePageValidatorMissingReferencesResult >> gtViewMissingReferencesInSnippetsFor: 
 LePageValidatorMissingReferencesResult >> gtViewOverviewFor: aView [
 	<gtView>
 	^ aView columnedList
-		  title: 'Overview';
-		  priority: 5;
-		  items: [ { 
-		  	 'Method Annotations' -> methodAnnotations.
-		  	 'Example Annotations' -> classAnnotations.
-		  	 'Class Annotations' -> classAnnotations.
-		  	 'Other Snippets' -> snippetsWithMissingReferences } ];
-		 column: 'Reference type' text: [ :assoc | assoc key ];
-		 column: 'Number of missing code references' text: [ :assoc | assoc value size ];
-		 send: [ :assoc | assoc value ]
+		title: 'Overview';
+		priority: 5;
+		items: [ {'Method Annotations' -> methodAnnotations.
+				'Example Annotations' -> exampleAnnotations.
+				'Class Annotations' -> classAnnotations.
+				'Package Annotations' -> packageAnnotations.
+				'Pragma Annotations' -> pragmaAnnotations.
+				'Other Snippets' -> snippetsWithMissingReferences} ];
+		column: 'Reference type' text: [ :assoc | assoc key ];
+		column: 'Number of missing code references'
+			text: [ :assoc | assoc value size ];
+		send: [ :assoc | assoc value ]
 ]
 
 { #category : #initialization }
@@ -137,20 +174,34 @@ LePageValidatorMissingReferencesResult >> initialize [
 	classAnnotations := OrderedCollection new.
 	methodAnnotations := OrderedCollection new.
 	exampleAnnotations := OrderedCollection new.
-	snippetsWithMissingReferences := OrderedCollection new.
+	packageAnnotations := OrderedCollection new.
+	pragmaAnnotations := OrderedCollection new.
+	snippetsWithMissingReferences := OrderedCollection new
 ]
 
 { #category : #testing }
-LePageValidatorMissingReferencesResult >> isNotEmpty [ 
-	^ classAnnotations notEmpty or: [ 
-		methodAnnotations notEmpty or: [ 
-			exampleAnnotations notEmpty or: [ 
-				snippetsWithMissingReferences notEmpty ] ] ]
+LePageValidatorMissingReferencesResult >> isNotEmpty [
+	^ {classAnnotations.
+		methodAnnotations.
+		exampleAnnotations.
+		packageAnnotations.
+		pragmaAnnotations.
+		snippetsWithMissingReferences} anySatisfy: [ :each | each notEmpty ]
 ]
 
 { #category : #accessing }
 LePageValidatorMissingReferencesResult >> methodAnnotations [
 	^ methodAnnotations 
+]
+
+{ #category : #accessing }
+LePageValidatorMissingReferencesResult >> packageAnnotations [
+	^ packageAnnotations
+]
+
+{ #category : #accessing }
+LePageValidatorMissingReferencesResult >> pragmaAnnotations [
+	^ pragmaAnnotations
 ]
 
 { #category : #accessing }

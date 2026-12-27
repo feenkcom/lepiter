@@ -3,21 +3,14 @@ Trait {
 	#category : #'Lepiter-Validator-Model'
 }
 
-{ #category : #examples }
-TLeInvalidCommentsConstraint >> issues [
-	| results packages |
-	results := LePageValidatorMissingReferencesGroup new.
-	packages := self packagesToAnalyse.
-	packages do: [ :aPackage |  
-		(aPackage definedClasses select: #hasComment) do: [ :aClass |
-			| classCommentPage visitor missingReferences |
-			classCommentPage := self pageForClassCommentOf: aClass.
-			visitor := LeMissingCodeReferencesModelVisitor new.
-			
-			missingReferences := visitor missingReferencesInPage: classCommentPage.
-			missingReferences isNotEmpty ifTrue: [ 
-				results addMissingReferences: missingReferences ] ] ].
-	^ results
+{ #category : #accessing }
+TLeInvalidCommentsConstraint >> classCommentPagesDo: aBlock [
+	"Evaluate aBlock with a page that holds the comment of each commented class of the packages to analyse"
+
+	self packagesToAnalyse
+		do: [ :aPackage | 
+			(aPackage definedClasses select: #hasComment)
+				do: [ :aClass | aBlock value: (self pageForClassCommentOf: aClass) ] ]
 ]
 
 { #category : #accessing }

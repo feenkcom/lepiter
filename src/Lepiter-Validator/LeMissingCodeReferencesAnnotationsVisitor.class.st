@@ -32,3 +32,13 @@ LeMissingCodeReferencesAnnotationsVisitor >> visitMethodAnnotation: aMethodAnnot
 		self composite missingReferences 
 			addMissingMethodAnnotation: aMethodAnnotation ]
 ]
+
+{ #category : #visiting }
+LeMissingCodeReferencesAnnotationsVisitor >> visitPackageAnnotation: aPackageAnnotation [
+	"A package annotation is missing when its package, or the tag it names in that package, is not in the image"
+
+	super visitPackageAnnotation: aPackageAnnotation.
+	aPackageAnnotation isDefined
+		ifFalse: [ self composite missingReferences
+				addMissingPackageAnnotation: aPackageAnnotation ]
+]
