@@ -17,6 +17,8 @@ LeMissingCodeReferencesExamples >> emptyMissingReferences [
 	self assert: missingReferences exampleAnnotations size equals: 0.
 	self assert: missingReferences methodAnnotations size equals: 0.
 	self assert: missingReferences classAnnotations size equals: 0.
+	self assert: missingReferences packageAnnotations size equals: 0.
+	self assert: missingReferences pragmaAnnotations size equals: 0.
 
 	^ missingReferences
 ]
@@ -51,6 +53,45 @@ LeMissingCodeReferencesExamples >> missingReferencesResultWithMissingMethod [
 	self assert: missingReferences exampleAnnotations size equals: 0.
 	self assert: missingReferences methodAnnotations size equals: 1.
 	self assert: missingReferences classAnnotations size equals: 0.
+
+	^ missingReferences
+]
+
+{ #category : #examples }
+LeMissingCodeReferencesExamples >> missingReferencesResultWithMissingPackages [
+	"A package annotation is missing when its package is not in the image, or its package has no such tag"
+
+	<gtExample>
+	<return: #LePageValidatorMissingReferencesResult>
+	| targetPage visitor missingReferences |
+	targetPage := self pageWithMissingPackageReferences.
+	visitor := LeMissingCodeReferencesModelVisitor new.
+	missingReferences := visitor missingReferencesInPage: targetPage.
+
+	self assert: missingReferences isNotEmpty.
+	self
+		assert: (missingReferences packageAnnotations collect: #packageAndTagName) asArray
+		equals: #('Lepiter-MissingPackageReference' 'Lepiter-Validator(MissingTagReference)').
+	self assert: missingReferences classAnnotations size equals: 0.
+	self assert: missingReferences pragmaAnnotations size equals: 0.
+
+	^ missingReferences
+]
+
+{ #category : #examples }
+LeMissingCodeReferencesExamples >> missingReferencesResultWithMissingPragma [
+	<gtExample>
+	<return: #LePageValidatorMissingReferencesResult>
+	| targetPage visitor missingReferences |
+	targetPage := self pageWithMissingPragmaReference.
+	visitor := LeMissingCodeReferencesModelVisitor new.
+	missingReferences := visitor missingReferencesInPage: targetPage.
+
+	self assert: missingReferences isNotEmpty.
+	self
+		assert: (missingReferences pragmaAnnotations collect: #pragmaName) asArray
+		equals: #('leMissingPragmaReference').
+	self assert: missingReferences packageAnnotations size equals: 0.
 
 	^ missingReferences
 ]
@@ -107,20 +148,51 @@ LeMissingCodeReferencesExamples >> pageWithMissingMethodReference [
 ]
 
 { #category : #accessing }
+LeMissingCodeReferencesExamples >> pageWithMissingPackageReferences [
+	| page |
+	page := LePage named: 'Test'.
+	page
+		addSnippet: (LeTextSnippet
+				string: '
+	Missing package:
+	{{gtPackage:Lepiter-MissingPackageReference}}
+
+	Missing tag in an existing package:
+	{{gtPackage:Lepiter-Validator|tag=MissingTagReference}}
+').
+	^ page
+]
+
+{ #category : #accessing }
+LeMissingCodeReferencesExamples >> pageWithMissingPragmaReference [
+	| page |
+	page := LePage named: 'Test'.
+	page
+		addSnippet: (LeTextSnippet
+				string: '
+	A pragma that no method uses:
+	{{gtPragma:leMissingPragmaReference}}
+').
+	^ page
+]
+
+{ #category : #accessing }
 LeMissingCodeReferencesExamples >> pageWithNoMissingReferences [
 	| page |
 	page := LePage named: 'Test'.
-	page addSnippet: (LeTextSnippet string: '
+	page
+		addSnippet: (LeTextSnippet
+				string: '
 	Present class annotation:
 	{{gtClass:Object}}
 	
-	Missing method in existing class:
+	Present method annotation:
 	{{gtMethod:Class>>#name}}
+
+	Present package, package tag and pragma annotations:
+	{{gtPackage:Lepiter-Validator}} {{gtPackage:Lepiter-Validator|tag=Visitors}} {{gtPragma:gtExample}}
 ').
 	^ page
-	
-	
-
 ]
 
 { #category : #accessing }

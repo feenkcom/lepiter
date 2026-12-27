@@ -11,7 +11,8 @@ Class {
 
 { #category : #accessing }
 LeMissingCodeReferencesTextVisitor class >> defaultComponentVisitorClasses [
-	^ {LeMissingCodeReferencesAnnotationsVisitor}
+	^ {LeMissingCodeReferencesAnnotationsVisitor.
+		LeMissingCodeReferencesPragmaVisitor}
 ]
 
 { #category : #accessing }
