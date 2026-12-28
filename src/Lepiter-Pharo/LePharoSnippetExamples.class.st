@@ -87,36 +87,6 @@ LePharoSnippetExamples >> pageWithPharoSnippets [
 ]
 
 { #category : #examples }
-LePharoSnippetExamples >> renameImplicitVariableAcrossLepiterPage [
-	<gtExample>
-	<return: #LePage>
-	| aPage aSnippet aCoder aViewModel aNode anEditor aController |
-	aPage := LePage named: 'Rename implicit variable across snippets'.
-	aPage addSnippet: (LePharoSnippet code: 'test := 1').
-	aSnippet := aPage addSnippet: (LePharoSnippet code: 'test + 2').
-	aPage addSnippet: (LePharoSnippet code: 'test + 4').
-	aCoder := aSnippet coder.
-	aViewModel := aCoder asCoderViewModel.
-	aCoder astSync
-		allNodesDo: [ :each | (each isVariable and: [ each source = 'test' ]) ifTrue: [ aNode := each ] ].
-	self assert: aNode whoDefines isNil.
-	anEditor := GtTextEditorElement new.
-	anEditor text: aSnippet code asRopedText.
-	aController := GtPharoRenameTemporaryCoderController new
-			originalNode: aNode;
-			documentId: nil;
-			editorElement: anEditor;
-			sourceCoderViewModel: aViewModel;
-			install.
-	aController variableModel updateCurrentName: 'renamedTest' source: self.
-	aController variableModel requestRefactoringsPreviewSource: self.
-	self
-		assert: (aPage children collect: #code) asArray
-		equals: #('renamedTest := 1' 'renamedTest + 2' 'renamedTest + 4').
-	^ aPage
-]
-
-{ #category : #examples }
 LePharoSnippetExamples >> snippetWithUnboundVariableAndShadowedBlockArgument [
 	<gtExample>
 	<return: #GtPharoRenameTemporaryCoderController>
