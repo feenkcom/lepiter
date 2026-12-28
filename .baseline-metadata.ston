@@ -5,7 +5,7 @@
 		"github://feenkcom/gtoolkit-remote/src" : "v0.9.297",
 		"github://feenkcom/gtoolkit-releaser/src" : "v0.8.423",
 		"github://feenkcom/gtoolkit-utility/src" : "v0.9.90",
-		"github://feenkcom/gtoolkit-visualizer/src" : "v0.9.485",
+		"github://feenkcom/gtoolkit-visualizer/src" : "v0.9.486",
 		"github://feenkcom/petitparser2" : "6db23d03ea9e61e2c4f276df73d4859d0ab199b9",
 		"github://feenkcom/JSONWebToken/source" : "v0.5.155",
 		"github://feenkcom/gtoolkit-remote-javascript/src" : "v0.6.86",
@@ -19,7 +19,7 @@
 		"github://feenkcom/gt4json/src" : "v0.7.439",
 		"github://j-brant/SmaCC/src" : "8df2dcf0643c9cc08c450a16c415e05ba79fb2a1",
 		"github://feenkcom/gtoolkit-debugadapterprotocol/src" : "v0.6.19",
-		"github://feenkcom/gt4pharo/src" : "v0.7.431",
+		"github://feenkcom/gt4pharo/src" : "v0.7.432",
 		"github://feenkcom/xdoc/src" : "v0.9.112",
 		"github://feenkcom/gtoolkit-examples/src" : "v0.8.168"
 	}

@@ -22,7 +22,7 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 				spec repository: 'github://feenkcom/gtoolkit-coder:v0.9.345/src' ].
 		spec
 			baseline: 'GToolkit4Pharo' with: [
-				spec repository: 'github://feenkcom/gt4pharo:v0.7.431/src' ].
+				spec repository: 'github://feenkcom/gt4pharo:v0.7.432/src' ].
 		spec
 			baseline: 'GToolkit4Json' with: [
 				spec repository: 'github://feenkcom/gt4json:v0.7.439/src' ].
@@ -31,7 +31,7 @@ BaselineOfLepiterEngineCore >> baseline: spec [
 				spec repository: 'github://feenkcom/gtoolkit-releaser:v0.8.423/src' ].
 		spec
 			baseline: 'LepiterXDoc' with: [
-				spec repository: 'github://feenkcom/lepiter:v0.7.538/src' ].
+				spec repository: 'github://feenkcom/lepiter:v0.7.539/src' ].
 		spec
 			baseline: 'PetitParser2Core' with: [
 				spec repository: 'github://feenkcom/petitparser2:6db23d03ea9e61e2c4f276df73d4859d0ab199b9' ].
