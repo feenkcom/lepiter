@@ -333,7 +333,7 @@ LePharoSnippetByScripterExamples >> pageContentElementWithPharoSnippetsSharingSa
 LePharoSnippetByScripterExamples >> renameImplicitVariableAcrossLepiterPage [
 	<gtExample>
 	<return: #BlScripter>
-	| aPage aScripter |
+	| aPage aScripter someOccurrences |
 	aPage := LePage named: 'Rename implicit variable across snippets'.
 	aPage addSnippet: (LePharoSnippet code: 'test := 1').
 	aPage addSnippet: (LePharoSnippet code: 'test + 2').
@@ -382,6 +382,12 @@ LePharoSnippetByScripterExamples >> renameImplicitVariableAcrossLepiterPage [
 		typeText: 'renamedTest';
 		// #'variable-editor';
 		play.
+	someOccurrences := (aScripter element query
+			// GtPharoRenameVariableOccurrenceElement) result.
+	self assert: someOccurrences size equals: 2.
+	self
+		assert: (someOccurrences
+				allSatisfy: [ :each | each labelElement text asString = 'renamedTest' ]).
 	aScripter keyPress
 		label: 'Apply rename';
 		key: BlKeyboardKey return;
