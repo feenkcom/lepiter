@@ -239,15 +239,30 @@ LeWorldStatusDropdown >> reusedDropdownContent [
 ]
 
 { #category : #private }
+LeWorldStatusDropdown >> statusBackgroundColorFor: aMonitorStatus [
+	| colors |
+	colors := self theme status.
+	(aMonitorStatus isNil or: [ aMonitorStatus isErrorStatus ])
+		ifTrue: [ ^ colors errorBackgroundColor ].
+	aMonitorStatus hasPendingChanges ifTrue: [ ^ colors failureBackgroundColor ].
+	^ colors successBackgroundColor
+]
+
+{ #category : #private }
 LeWorldStatusDropdown >> statusIcon [
-	"Answer the icon to display in the receiver's button"
-	
-	"Report an error in case we do not have a database."
-	(leWorldElement isNil or: [ 
-		leWorldElement database isNil ]) 
-			ifTrue: [ ^ BrGlamorousVectorIcons redcircle ].
-	
-	^ leWorldElement database localSyncMonitorStatus statusIcon
+	| aDatabase |
+	aDatabase := leWorldElement ifNotNil: [ :aWorld | aWorld database ].
+	^ self
+		statusIconFor: (aDatabase ifNotNil: [ aDatabase localSyncMonitorStatus ])
+]
+
+{ #category : #private }
+LeWorldStatusDropdown >> statusIconFor: aMonitorStatus [
+	| aColor |
+	aColor := self statusBackgroundColorFor: aMonitorStatus.
+	^ [ BrGlamorousVectorIcons database create
+		background: aColor;
+		yourself ] asStencil
 ]
 
 { #category : #private }

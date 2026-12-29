@@ -7,19 +7,10 @@ Class {
 { #category : #accessing }
 LeIcons class >> lepiterDatabase [
 	<script: 'self lepiterDatabase inspect'>
-	^ [ | anOutline |
-	anOutline := BlElement new.
-	anOutline
+	^ [ BlElement new
 		size: 16 @ 16;
-		outskirts: BlOutskirts centered;
-		geometry: (BlSvgPath new
-				svg: 'M 1 13.6 L 1 2.4 C 1 1.6272 4.136 1 8 1 C 11.864 1 15 1.6272 15 2.4 L 15 13.6 C 15 14.3728 11.864 15 8 15 C 4.136 15 1 14.3728 1 13.6 M 1 2.4 C 1 3.1728 4.136 3.8 8 3.8 C 11.864 3.8 15 3.1728 15 2.4'
-				viewbox: (0 @ 0 extent: 16 @ 16));
-		border: (BlBorder paint: anOutline theme label defaultTextForeground width: 1).
-	BlElement new
-		size: 16 @ 16;
-		addChildren: {anOutline.
-				self newLepiterGlyphWithPadding: (BlInsets top: 5.5 bottom: 2.5)};
+		addChildren: {BrGlamorousVectorIcons database create.
+				self newLepiterGlyphWithPadding: (BlInsets top: 9 bottom: 6)};
 		yourself ] asStencil
 ]
 
