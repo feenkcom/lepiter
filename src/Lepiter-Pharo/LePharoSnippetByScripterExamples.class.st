@@ -329,6 +329,89 @@ LePharoSnippetByScripterExamples >> pageContentElementWithPharoSnippetsSharingSa
 	^ aScripter
 ]
 
+{ #category : #examples }
+LePharoSnippetByScripterExamples >> renameImplicitVariableAcrossLepiterPage [
+	<gtExample>
+	<return: #BlScripter>
+	| aPage aScripter someOccurrences aRenameEditorId |
+	aPage := LePage named: 'Rename implicit variable across snippets'.
+	aPage addSnippet: (LePharoSnippet code: 'test := 1').
+	aPage addSnippet: (LePharoSnippet code: 'test + 2').
+	aPage addSnippet: (LePharoSnippet code: 'test + 4').
+	aScripter := self
+			scripterWithModel: [ aPage ]
+			element: [ :aModel | LePageToolContentTreeElement new pageViewModel: aModel asContentUIModel ].
+	aScripter
+		substeps: 'Rename variable in second snippet'
+		do: [ :aStep | 
+			aStep
+				clickStep: [ :s | 
+					s
+						label: 'Focus second snippet';
+						onBreadthFirstChildOfClass: BrSimpleTree;
+						onBreadthFirstChildOfClass: BrInfiniteTreeElement;
+						onChildAt: 2;
+						onBreadthFirstChildOfClass: LePharoSnippetElement;
+						id: GtSourceCoderEditorId ].
+			aStep
+				doStep: [ :s | 
+					s
+						label: 'Move cursor to test';
+						action: [ :anEditor | anEditor editor moveCursorTo: 1 ];
+						onBreadthFirstChildOfClass: BrSimpleTree;
+						onBreadthFirstChildOfClass: BrInfiniteTreeElement;
+						onChildAt: 2;
+						onBreadthFirstChildOfClass: LePharoSnippetElement;
+						id: GtSourceCoderEditorId ].
+			aStep shortcut
+				combination: BlKeyCombination primaryR;
+				onBreadthFirstChildOfClass: BrSimpleTree;
+				onBreadthFirstChildOfClass: BrInfiniteTreeElement;
+				onChildAt: 2;
+				onBreadthFirstChildOfClass: LePharoSnippetElement;
+				id: GtSourceCoderEditorId;
+				id: GtSourceCoderEditorInnerId;
+				play ].
+
+	aRenameEditorId := GtPharoCoderSettings
+			displayNewRenameImplementationContextMenuItem
+			ifTrue: [ #'variable-editor' ]
+			ifFalse: [ GtRenameEditor ].
+
+	aScripter click
+		label: 'Activate variable editor';
+		// aRenameEditorId;
+		play.
+	aScripter editor
+		label: 'Rename test';
+		selectAll;
+		typeText: 'renamedTest';
+		// aRenameEditorId;
+		play.
+
+	GtPharoCoderSettings displayNewRenameImplementationContextMenuItem
+		ifTrue: [ someOccurrences := (aScripter element query
+					// GtPharoRenameVariableOccurrenceElement) result.
+			self assert: someOccurrences size equals: 2.
+			self
+				assert: (someOccurrences
+						allSatisfy: [ :each | each labelElement text asString = 'renamedTest' ]) ]
+		ifFalse: [ someOccurrences := (aScripter element query
+					// GtSourceCoderEditorInnerId // BrEditorElement) result.
+			self assert: someOccurrences size equals: 3.
+			self
+				assert: (someOccurrences allSatisfy: [ :each | each text asString = 'renamedTest' ]) ].
+
+	aScripter keyPress
+		label: 'Apply rename';
+		key: BlKeyboardKey return;
+		play.
+	self
+		assert: (aPage children collect: #code) asArray
+		equals: #('renamedTest := 1' 'renamedTest + 2' 'renamedTest + 4').
+	^ aScripter
+]
+
 { #category : #'examples - page - pharo snippets' }
 LePharoSnippetByScripterExamples >> scrollDownEnumeradedPharoSnippets [
 	<gtExample>
@@ -478,7 +561,6 @@ LePharoSnippetByScripterExamples >> startRenameLocalVariable [
 	<return: #BlScripter>
 	| aScripter |
 	aScripter := self pageContentElementWithPharoSnippetsSharingSameVariable.
-
 	aScripter
 		substeps: 'Initiate rename local variable'
 		do: [ :aStep | 
@@ -487,27 +569,25 @@ LePharoSnippetByScripterExamples >> startRenameLocalVariable [
 					s
 						label: 'Click on the coder editor to give it focus';
 						id: GtSourceCoderEditorId ].
-
 			aStep
 				doStep: [ :s | 
 					s
 						label: 'Move cursor to variable';
 						action: [ :aSourceEditor | aSourceEditor editor moveCursorTo: 0 ];
 						id: GtSourceCoderEditorId ].
-
 			aStep shortcut
 				combination: BlKeyCombination primaryR;
 				id: GtSourceCoderEditorId;
 				id: GtSourceCoderEditorInnerId;
 				play.
-
 			aStep
 				checkStep: [ :s | 
 					s
 						label: 'Check rename editor exists';
 						exists;
 						id: GtSourceCoderEditorInnerId;
-						onBreadthFirstChildOfClass: GtRenameEditor ] ].
-
+						onBreadthFirstChildOfClass: (GtPharoCoderSettings displayNewRenameImplementationContextMenuItem
+								ifTrue: [ GtPharoRenameVariableEditorElement ]
+								ifFalse: [ GtRenameEditor ]) ] ].
 	^ aScripter
 ]
