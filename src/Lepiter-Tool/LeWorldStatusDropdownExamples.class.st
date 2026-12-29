@@ -1,0 +1,89 @@
+Class {
+	#name : #LeWorldStatusDropdownExamples,
+	#superclass : #Object,
+	#category : #'Lepiter-Tool-Examples'
+}
+
+{ #category : #examples }
+LeWorldStatusDropdownExamples >> databaseStatusBadges [
+	<gtExample>
+	<return: #BrVerticalPane>
+	| panel database colors |
+	panel := BrVerticalPane new
+			fitContent;
+			cellSpacing: 5.
+	colors := panel theme status.
+	database := LeDatabase new monitor: LeLocalStoreMonitor new.
+	{LeLocalSyncMonitorCleanStatus new -> colors successBackgroundColor.
+		LeLocalSyncPendingChangesStatus new -> colors failureBackgroundColor.
+		LeLocalSyncMissingMonitorStatus new -> colors errorBackgroundColor.
+		(LeLocalSyncMonitorStoppedStatus forDatabase: database)
+			-> colors errorBackgroundColor.
+		(LeLocalSyncCorruptedFilesStatus forDatabase: database)
+			-> colors errorBackgroundColor}
+		do: [ :each | 
+			| widget badge |
+			widget := each key statusWidget.
+			badge := (widget query // #'local-sync-status') anyOne.
+			self assert: badge text asString equals: each key shortName.
+			self assert: badge background equals: each value asBlBackground.
+			panel addChild: widget ].
+	^ panel
+]
+
+{ #category : #examples }
+LeWorldStatusDropdownExamples >> databaseStatusIcons [
+	<gtExample>
+	<return: #BrHorizontalPane>
+	| aDropdown aStatus colors aRow |
+	aDropdown := LeWorldStatusDropdown new.
+	colors := aDropdown theme status.
+	aStatus := LeLocalSyncLogicalDatabaseMonitorStatus new.
+	aRow := BrHorizontalPane new fitContent.
+	{LeLocalSyncMonitorCleanStatus new -> colors successBackgroundColor.
+		LeLocalSyncPendingChangesStatus new -> colors failureBackgroundColor.
+		LeLocalSyncMissingMonitorStatus new -> colors errorBackgroundColor}
+		do: [ :each | 
+			| anIcon |
+			aStatus addDatabaseStatus: each key.
+			anIcon := (aDropdown statusIconFor: aStatus) create.
+			self assert: (anIcon geometry isKindOf: BlSvgPath).
+			self assert: anIcon children isEmpty.
+			self assert: anIcon background equals: each value asBlBackground.
+			aRow addChild: anIcon ].
+	^ aRow
+]
+
+{ #category : #examples }
+LeWorldStatusDropdownExamples >> emptyDropdown [
+	<gtExample>
+	<return: #BrVerticalPane>
+	| dropdown content header list firstColumn |
+	dropdown := self withoutDatabase.
+	content := dropdown dropdownContent.
+	header := content childNamed: #header.
+	self assert: header text asString equals: 'Lepiter knowledge bases'.
+	list := (content query // BrColumnedList) anyOne.
+	self assert: list items isEmpty.
+	content forceLayout.
+	firstColumn := (list query // BrLabel) all first.
+	self assert: header bounds inSpace left equals: firstColumn bounds inSpace left.
+	dropdown updateContent.
+	self assert: (dropdown dropdownContent childNamed: #header) == header.
+	^ content
+]
+
+{ #category : #examples }
+LeWorldStatusDropdownExamples >> withoutDatabase [
+	<gtExample>
+	<return: #LeWorldStatusDropdown>
+	| aDropdown anIcon |
+	aDropdown := LeWorldStatusDropdown new.
+	aDropdown updateContent.
+	anIcon := (aDropdown dropdownElement query // #icon) anyOne.
+	self assert: (anIcon geometry isKindOf: BlSvgPath).
+	self
+		assert: anIcon background
+		equals: aDropdown theme status errorBackgroundColor asBlBackground.
+	^ aDropdown
+]

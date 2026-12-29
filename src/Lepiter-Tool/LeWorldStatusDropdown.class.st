@@ -26,10 +26,12 @@ Class {
 
 { #category : #accessing }
 LeWorldStatusDropdown >> databases [
-	leWorldElement database ifNil: [ ^ #() ].
-	^ leWorldElement database isLogicalDatabase
-		ifTrue: [ leWorldElement database databases ]
-		ifFalse: [ { leWorldElement database } ]
+	| aDatabase |
+	aDatabase := leWorldElement ifNotNil: [ :aWorld | aWorld database ].
+	aDatabase ifNil: [ ^ #() ].
+	^ aDatabase isLogicalDatabase
+		ifTrue: [ aDatabase databases ]
+		ifFalse: [ {aDatabase} ]
 ]
 
 { #category : #'building widgets' }
@@ -134,14 +136,24 @@ LeWorldStatusDropdown >> newDropdownButton [
 
 { #category : #'building widgets' }
 LeWorldStatusDropdown >> newDropdownContent [
-	| container |
-	container := BrFrame new
-		exact: 600@400.
 	listElement := self newListElement.
-	container addChild: listElement.
-	container addAptitude:  (BrGlamorousWithVerticalResizerAptitude
-				+ BrGlamorousWithHorizontalResizerAptitude new beLeft).
-	^ container
+	^ BrVerticalPane new
+		exact: 600 @ 400;
+		cellSpacing: 5;
+		padding: (BlInsets
+				top: 10
+				left: 10
+				bottom: 5
+				right: 10);
+		addChild: (BrLabel new
+					aptitude: BrGlamorousMetadataLabelAptitude new;
+					margin: (BlInsets left: BrColumn defaultCellSpacing);
+					text: 'Lepiter knowledge bases')
+			as: #header;
+		addChild: listElement;
+		addAptitude: BrGlamorousWithVerticalResizerAptitude
+				+ BrGlamorousWithHorizontalResizerAptitude new beLeft;
+		yourself
 ]
 
 { #category : #'building widgets' }
@@ -155,13 +167,9 @@ LeWorldStatusDropdown >> newListViewFor: aView [
 	^ aView columnedList
 		title: 'Databases';
 		items: [ self databases ];
-		column: 'Database' 
-			text: [ :aDatabase | 
-				aDatabase databaseName ]
-			width: 300;
+		column: 'Database' text: [ :aDatabase | aDatabase databaseName ];
 		column: 'Local Sync'
-			icon: [ :aDatabase | 
-				aDatabase localSyncMonitorStatus statusWidget ]
+			icon: [ :aDatabase | aDatabase localSyncMonitorStatus statusWidget ]
 			width: 200
 ]
 
@@ -239,15 +247,29 @@ LeWorldStatusDropdown >> reusedDropdownContent [
 ]
 
 { #category : #private }
+LeWorldStatusDropdown >> statusBackgroundColorFor: aMonitorStatus [
+	(aMonitorStatus isNil or: [ aMonitorStatus isErrorStatus ])
+		ifTrue: [ ^ self theme status errorBackgroundColor ].
+	aMonitorStatus hasPendingChanges
+		ifTrue: [ ^ self theme status failureBackgroundColor ].
+	^ self theme status successBackgroundColor
+]
+
+{ #category : #private }
 LeWorldStatusDropdown >> statusIcon [
-	"Answer the icon to display in the receiver's button"
-	
-	"Report an error in case we do not have a database."
-	(leWorldElement isNil or: [ 
-		leWorldElement database isNil ]) 
-			ifTrue: [ ^ BrGlamorousVectorIcons redcircle ].
-	
-	^ leWorldElement database localSyncMonitorStatus statusIcon
+	| aDatabase |
+	aDatabase := leWorldElement ifNotNil: [ :aWorld | aWorld database ].
+	^ self
+		statusIconFor: (aDatabase ifNotNil: [ aDatabase localSyncMonitorStatus ])
+]
+
+{ #category : #private }
+LeWorldStatusDropdown >> statusIconFor: aMonitorStatus [
+	| aColor |
+	aColor := self statusBackgroundColorFor: aMonitorStatus.
+	^ [ BrGlamorousVectorIcons database create
+		background: aColor;
+		yourself ] asStencil
 ]
 
 { #category : #private }
@@ -258,9 +280,7 @@ LeWorldStatusDropdown >> tooltip [
 { #category : #updating }
 LeWorldStatusDropdown >> updateContent [
 	dropdownElement icon: self statusIcon.
-	currentDropdownContent ifNil: [ ^ self ].
-	currentDropdownContent removeChildren.
-	currentDropdownContent addChild: self newDropdownContent
+	listElement ifNotNil: [ listElement phlow update ]
 ]
 
 { #category : #updating }
