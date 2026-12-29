@@ -333,7 +333,7 @@ LePharoSnippetByScripterExamples >> pageContentElementWithPharoSnippetsSharingSa
 LePharoSnippetByScripterExamples >> renameImplicitVariableAcrossLepiterPage [
 	<gtExample>
 	<return: #BlScripter>
-	| aPage aScripter someOccurrences |
+	| aPage aScripter someOccurrences aRenameEditorId |
 	aPage := LePage named: 'Rename implicit variable across snippets'.
 	aPage addSnippet: (LePharoSnippet code: 'test := 1').
 	aPage addSnippet: (LePharoSnippet code: 'test + 2').
@@ -372,22 +372,36 @@ LePharoSnippetByScripterExamples >> renameImplicitVariableAcrossLepiterPage [
 				id: GtSourceCoderEditorId;
 				id: GtSourceCoderEditorInnerId;
 				play ].
+
+	aRenameEditorId := GtPharoCoderSettings
+			displayNewRenameImplementationContextMenuItem
+			ifTrue: [ #'variable-editor' ]
+			ifFalse: [ GtRenameEditor ].
+
 	aScripter click
 		label: 'Activate variable editor';
-		// #'variable-editor';
+		// aRenameEditorId;
 		play.
 	aScripter editor
 		label: 'Rename test';
 		selectAll;
 		typeText: 'renamedTest';
-		// #'variable-editor';
+		// aRenameEditorId;
 		play.
-	someOccurrences := (aScripter element query
-			// GtPharoRenameVariableOccurrenceElement) result.
-	self assert: someOccurrences size equals: 2.
-	self
-		assert: (someOccurrences
-				allSatisfy: [ :each | each labelElement text asString = 'renamedTest' ]).
+
+	GtPharoCoderSettings displayNewRenameImplementationContextMenuItem
+		ifTrue: [ someOccurrences := (aScripter element query
+					// GtPharoRenameVariableOccurrenceElement) result.
+			self assert: someOccurrences size equals: 2.
+			self
+				assert: (someOccurrences
+						allSatisfy: [ :each | each labelElement text asString = 'renamedTest' ]) ]
+		ifFalse: [ someOccurrences := (aScripter element query
+					// GtSourceCoderEditorInnerId // BrEditorElement) result.
+			self assert: someOccurrences size equals: 3.
+			self
+				assert: (someOccurrences allSatisfy: [ :each | each text asString = 'renamedTest' ]) ].
+
 	aScripter keyPress
 		label: 'Apply rename';
 		key: BlKeyboardKey return;
