@@ -5,6 +5,26 @@ Class {
 }
 
 { #category : #examples }
+LeWorldStatusDropdownExamples >> addKnowledgeBaseFromFolder [
+	<gtExample>
+	<return: #LeLogicalDatabase>
+	| fixture logical item folder |
+	fixture := LeInMemoryDatabaseExamples new.
+	logical := LeLogicalDatabase primaryDB: (fixture emptyDatabaseNamed: 'Primary').
+	[ item := LeHomeAddDatabaseItem new database: logical.
+	self assert: item dialogInitialFolder equals: fixture storeRootDirectory.
+	folder := (item dialogInitialFolder / 'Notes') ensureCreateDirectory.
+	item addDatabaseFrom: folder.
+	self assert: logical registeredDBs size equals: 1.
+	self assert: logical registeredDBs first localStoreRootDirectory equals: folder.
+	self assert: logical registeredDBs first monitor isRunning.
+	item addDatabaseFrom: folder.
+	self assert: logical registeredDBs size equals: 1 ]
+		ensure: [ logical databasesDo: #stopMonitoring ].
+	^ logical
+]
+
+{ #category : #examples }
 LeWorldStatusDropdownExamples >> databaseStatusBadges [
 	<gtExample>
 	<return: #BrVerticalPane>
