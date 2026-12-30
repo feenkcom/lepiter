@@ -7,9 +7,8 @@ LeLogicalDatabase class >> asHomeDatabaseElementInstance [
 
 { #category : #'*Lepiter-Tool' }
 LeLogicalDatabase >> databasesToDisplayDo: aBlock [
-	aBlock cull: primaryDB.
-	registeredDBs do: [ :db |
-		aBlock cull: db ].
+	primaryDB ifNotNil: [ aBlock cull: primaryDB ].
+	registeredDBs do: [ :db | aBlock cull: db ].
 	(playgroundDB notNil and: [ playgroundDB ~= primaryDB ])
 		ifTrue: [ aBlock cull: playgroundDB ]
 ]

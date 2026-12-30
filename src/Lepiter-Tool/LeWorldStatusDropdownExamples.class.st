@@ -55,11 +55,14 @@ LeWorldStatusDropdownExamples >> databaseStatusBadges [
 LeWorldStatusDropdownExamples >> databaseStatusIcons [
 	<gtExample>
 	<return: #BrHorizontalPane>
-	| aDropdown aStatus colors aRow |
+	| aDropdown aStatus colors aRow emptyIcon |
 	aDropdown := LeWorldStatusDropdown new.
 	colors := aDropdown theme status.
 	aStatus := LeLocalSyncLogicalDatabaseMonitorStatus new.
 	aRow := BrHorizontalPane new fitContent.
+	emptyIcon := (aDropdown statusIconFor: aStatus) create.
+	self assert: emptyIcon background isTransparent.
+	aRow addChild: emptyIcon.
 	{LeLocalSyncMonitorCleanStatus new -> colors successBackgroundColor.
 		LeLocalSyncPendingChangesStatus new -> colors failureBackgroundColor.
 		LeLocalSyncMissingMonitorStatus new -> colors errorBackgroundColor}
@@ -100,10 +103,9 @@ LeWorldStatusDropdownExamples >> withoutDatabase [
 	| aDropdown anIcon |
 	aDropdown := LeWorldStatusDropdown new.
 	aDropdown updateContent.
+	aDropdown forceLayout.
 	anIcon := (aDropdown dropdownElement query // #icon) anyOne.
-	self assert: (anIcon geometry isKindOf: BlSvgPath).
-	self
-		assert: anIcon background
-		equals: aDropdown theme status errorBackgroundColor asBlBackground.
+	self assert: anIcon extent equals: 0 @ 0.
+	self assert: anIcon background isTransparent.
 	^ aDropdown
 ]

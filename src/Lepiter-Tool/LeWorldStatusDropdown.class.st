@@ -57,6 +57,7 @@ LeWorldStatusDropdown >> gtAddKnowledgeBaseFor: anAction [
 		priority: 1;
 		icon: BrGlamorousVectorIcons add;
 		label: 'Add knowledge base';
+		withDropdownIndicator;
 		tooltip: 'Add a Lepiter knowledge base from a folder';
 		content: [ :aButton | self newKnowledgeBaseSelectorFor: aButton ]
 ]
@@ -114,23 +115,20 @@ LeWorldStatusDropdown >> leWorldElement [
 
 { #category : #accessing }
 LeWorldStatusDropdown >> leWorldElement: aLeWorld [
+	leWorldElement
+		ifNotNil: [ leWorldElement announcer unsubscribe: self.
+			leWorldElement database ifNotNil: [ :database | database unsubscribe: self ] ].
 
-	leWorldElement ifNotNil: [ 
-		leWorldElement announcer unsubscribe: self.
-		leWorldElement database unsubscribe: self ].
-	
 	leWorldElement := aLeWorld.
-	leWorldElement announcer
-		when: LeWorldElementDatabaseChanged 
+	leWorldElement announcer weak
+		when: LeWorldElementDatabaseChanged
 		send: #onDatabaseChanged
 		to: self.
-	leWorldElement announcer
+	leWorldElement announcer weak
 		when: LeWorldElementDatabaseRemoved
 		send: #onDatabaseRemoved:
-		to: self.
-	
-	"It is possible to add the element to a world that already has a database"
-	self onDatabaseChanged.
+		to: self.	"It is possible to add the element to a world that already has a database"
+	self onDatabaseChanged
 ]
 
 { #category : #'building widgets' }
@@ -252,13 +250,12 @@ LeWorldStatusDropdown >> onDatabaseMonitorUpdate [
 ]
 
 { #category : #callbacks }
-LeWorldStatusDropdown >> onDatabaseRemoved: anAnnouncement [ 
-	anAnnouncement database ifNotNil: [ :aKnowledgeBase |
-		aKnowledgeBase unsubscribe: self.
-		aKnowledgeBase databases
-			select: [ :db | db monitor isNotNil ]
-			thenDo: [ :db |
-				db monitor unsubscribe: self ] ]
+LeWorldStatusDropdown >> onDatabaseRemoved: anAnnouncement [
+	anAnnouncement database
+		ifNotNil: [ :aKnowledgeBase | 
+			aKnowledgeBase unsubscribe: self.
+			aKnowledgeBase
+				databasesDo: [ :db | db monitor ifNotNil: [ :monitor | monitor unsubscribe: self ] ] ]
 ]
 
 { #category : #callbacks }
@@ -341,8 +338,9 @@ LeWorldStatusDropdown >> reusedDropdownContent [
 
 { #category : #private }
 LeWorldStatusDropdown >> statusBackgroundColorFor: aMonitorStatus [
-	(aMonitorStatus isNil or: [ aMonitorStatus isErrorStatus ])
+	aMonitorStatus isErrorStatus
 		ifTrue: [ ^ self theme status errorBackgroundColor ].
+	aMonitorStatus isEmptyStatus ifTrue: [ ^ Color transparent ].
 	aMonitorStatus hasPendingChanges
 		ifTrue: [ ^ self theme status failureBackgroundColor ].
 	^ self theme status successBackgroundColor
@@ -359,6 +357,7 @@ LeWorldStatusDropdown >> statusIcon [
 { #category : #private }
 LeWorldStatusDropdown >> statusIconFor: aMonitorStatus [
 	| aColor |
+	aMonitorStatus ifNil: [ ^ BrGlamorousVectorIcons noIcon ].
 	aColor := self statusBackgroundColorFor: aMonitorStatus.
 	^ [ BrGlamorousVectorIcons database create
 		background: aColor;
