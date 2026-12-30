@@ -114,22 +114,7 @@ LeHomeDatabaseHeaderElement >> newImportButton [
 
 { #category : #initialization }
 LeHomeDatabaseHeaderElement >> newRemoveButtonElement [
-	| removeButton |
-	removeButton := BrButton new.
-	removeButton
-		aptitude: BrGlamorousButtonWithIconAptitude
-			+ (BrGlamorousWithExplicitDropdownAptitude
-					handle: [ BrButton new
-						icon: BrGlamorousVectorIcons empty;
-						aptitude: BrGlamorousButtonRectangularAptitude + BrGlamorousButtonIconAptitude ]
-					content: (LeHomeRemoveDatabaseDropdownContentStencil new
-						databaseElement: self; 
-						anchor: removeButton));
-		beTinySize;
-		margin: (BlInsets left: 3);
-		label: 'Remove database';
-		icon: BrGlamorousVectorIcons remove.
-	^ removeButton
+	^ (LeDatabaseOverviewRemoveDropdownContentStencil newButtonFor: self) beTinySize
 ]
 
 { #category : #'private - hooks' }
