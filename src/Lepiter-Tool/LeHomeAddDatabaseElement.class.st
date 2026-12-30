@@ -9,14 +9,11 @@ Class {
 
 { #category : #'private - actions' }
 LeHomeAddDatabaseElement >> addNewDatabaseInDirectory: aDirectory [
-	| aDatabase aFileLocator |
+	| aFileLocator |
 	aFileLocator := aDirectory gtWithClosestFileLocatorParent.
-	aDatabase := LeLocalStoreLoad current loadAndMonitorFrom: aFileLocator.
-	
-	self database addDB: aDatabase.
-	
-	LeDatabasesRegistry defaultLogicalDatabase properties 
-		addRegisteredDirectory: aFileLocator.
+	self database addDatabaseFrom: aFileLocator.
+	LeDatabasesRegistry defaultLogicalDatabase properties
+		addRegisteredDirectory: aFileLocator
 ]
 
 { #category : #'private - accessing' }
@@ -32,14 +29,7 @@ LeHomeAddDatabaseElement >> defaultLayout [
 
 { #category : #'private - accessing' }
 LeHomeAddDatabaseElement >> dialogInitialFolder [
-	| aParentDirectory |
-	
-	self database databasesToDisplayDo: [ :eachDatabase | 
-		eachDatabase localStoreRootDirectory ifNotNil: [ :aDirectory |
-			aDirectory exists ifTrue: [ 
-				aParentDirectory := aDirectory parent ] ] ].
-	
-	^ aParentDirectory ifNil: [ FileLocator documents ]
+	^ self database dialogInitialFolder
 ]
 
 { #category : #initialization }

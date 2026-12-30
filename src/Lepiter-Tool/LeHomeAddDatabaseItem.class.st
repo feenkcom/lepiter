@@ -20,6 +20,15 @@ LeHomeAddDatabaseItem >> addDB: aDatabase [
 	self database saveProperties.
 ]
 
+{ #category : #'public - adding' }
+LeHomeAddDatabaseItem >> addDatabaseFrom: aDirectory [
+	self database
+		databasesDo: [ :each | 
+			each localStoreRootDirectory
+				ifNotNil: [ :root | root resolve = aDirectory resolve ifTrue: [ ^ self ] ] ].
+	self addDB: (LeLocalStoreLoad current loadAndMonitorFrom: aDirectory)
+]
+
 { #category : #announcer }
 LeHomeAddDatabaseItem >> announcer [
 	<return: #Announcer>
@@ -50,6 +59,17 @@ LeHomeAddDatabaseItem >> database: aLogicalDatabase [
 { #category : #'api - accessing' }
 LeHomeAddDatabaseItem >> databasesToDisplayDo: aBlock [
 	self database databasesToDisplayDo: aBlock
+]
+
+{ #category : #accessing }
+LeHomeAddDatabaseItem >> dialogInitialFolder [
+	| aParentDirectory |
+	self
+		databasesToDisplayDo: [ :eachDatabase | 
+			eachDatabase localStoreRootDirectory
+				ifNotNil: [ :aDirectory | aDirectory exists ifTrue: [ aParentDirectory := aDirectory parent ] ] ].
+
+	^ aParentDirectory ifNil: [ FileLocator documents ]
 ]
 
 { #category : #'api - testing' }

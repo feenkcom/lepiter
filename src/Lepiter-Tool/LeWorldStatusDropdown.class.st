@@ -45,6 +45,22 @@ LeWorldStatusDropdown >> dropdownElement [
 	^ dropdownElement
 ]
 
+{ #category : #'gt - extensions' }
+LeWorldStatusDropdown >> gtAddKnowledgeBaseFor: anAction [
+	<gtToolAction>
+	| database |
+	database := leWorldElement ifNotNil: [ :world | world database ].
+	(database isNil or: [ database isLogicalDatabase not ])
+		ifTrue: [ ^ anAction noAction ].
+	^ anAction dropdown
+		id: #'lepiter-add-knowledge-base';
+		priority: 1;
+		icon: BrGlamorousVectorIcons add;
+		label: 'Add knowledge base';
+		tooltip: 'Add a Lepiter knowledge base from a folder';
+		content: [ :aButton | self newKnowledgeBaseSelectorFor: aButton ]
+]
+
 { #category : #testing }
 LeWorldStatusDropdown >> hasPendingChanges [
 	"Answer a boolean indicating whether any database has pending changes"
@@ -151,8 +167,50 @@ LeWorldStatusDropdown >> newDropdownContent [
 					text: 'Lepiter knowledge bases')
 			as: #header;
 		addChild: listElement;
+		addChild: self newFooter as: #footer;
 		addAptitude: BrGlamorousWithVerticalResizerAptitude
 				+ BrGlamorousWithHorizontalResizerAptitude new beLeft;
+		yourself
+]
+
+{ #category : #'building widgets' }
+LeWorldStatusDropdown >> newFooter [
+	| footer actions |
+	footer := BrHorizontalPane new
+			hMatchParent;
+			vFitContent;
+			cellSpacing: 5;
+			alignCenterLeft;
+			yourself.
+	actions := GtPhlowActionsCollector new
+			pragmaName: #gtToolAction;
+			fromObject: self;
+			selectUsing: [ :anAction | (anAction isKindOf: GtPhlowNoAction) not ];
+			collect.
+	actions
+		do: [ :anAction | 
+			anAction
+				asElement: [ :anElement | footer addChild: anElement ]
+				withHostElement: self ].
+	^ footer
+]
+
+{ #category : #'building widgets' }
+LeWorldStatusDropdown >> newKnowledgeBaseSelectorFor: aButton [
+	| item |
+	item := LeHomeAddDatabaseItem new database: leWorldElement database.
+	^ BrFileSelector new
+		folder: item dialogInitialFolder;
+		fileFilterBlock: [ :entry | entry isDirectory ];
+		buttonLabel: 'Add knowledge base';
+		buttonId: #'lepiter-confirm-add-knowledge-base';
+		exact: 464 @ 400;
+		padding: (BlInsets all: 10);
+		addAptitude: BrGlamorousPopoverResizableAptitude new;
+		okAction: [ :directory | 
+			directory isDirectory
+				ifTrue: [ item addDatabaseFrom: directory gtWithClosestFileLocatorParent.
+					aButton dispatchEvent: (BrDropdownHideWish new anchor: aButton) ] ];
 		yourself
 ]
 
@@ -171,6 +229,12 @@ LeWorldStatusDropdown >> newListViewFor: aView [
 		column: 'Local Sync'
 			icon: [ :aDatabase | aDatabase localSyncMonitorStatus statusWidget ]
 			width: 200
+]
+
+{ #category : #callbacks }
+LeWorldStatusDropdown >> onDatabaseAdded: anAnnouncement [
+	self registerMonitorEventsFor: anAnnouncement database.
+	self onDatabaseMonitorUpdate
 ]
 
 { #category : #callbacks }
@@ -215,21 +279,48 @@ LeWorldStatusDropdown >> onPageChanged: anAnnouncement [
 
 { #category : #private }
 LeWorldStatusDropdown >> registerDatabaseEvents [
-	leWorldElement database ifNotNil: [ :database |
-		database weak when: LeSnippetContentChanged send: #onPageChanged: to: self.
-		database weak when: LeContentTreeChanged send: #onPageChanged: to: self.
-		database weak when: LeDatabasePageAdded send: #onPageChanged: to: self.
-		database weak when: LeDatabasePageRemoved send: #onPageChanged: to: self.
-		database weak when: LePageTitleChanged send: #onPageChanged: to: self.
-		
-		database weak when: LeLogicalDatabaseReloaded send: #onLogicalDatabaseReloaded to: self.
-		self databases
-			select: [ :db | db monitor isNotNil ]
-			thenDo: [ :db |
-				db monitor weak
-					when: LeStoreMonitorAnnouncement
-					send: #onDatabaseMonitorUpdate 
-					to: self ] ].
+	leWorldElement database
+		ifNotNil: [ :database | 
+			database weak
+				when: LeSnippetContentChanged
+				send: #onPageChanged:
+				to: self.
+			database weak
+				when: LeContentTreeChanged
+				send: #onPageChanged:
+				to: self.
+			database weak
+				when: LeDatabasePageAdded
+				send: #onPageChanged:
+				to: self.
+			database weak
+				when: LeDatabasePageRemoved
+				send: #onPageChanged:
+				to: self.
+			database weak
+				when: LePageTitleChanged
+				send: #onPageChanged:
+				to: self.
+
+			database weak
+				when: LeLogicalDatabaseReloaded
+				send: #onLogicalDatabaseReloaded
+				to: self.
+			database weak
+				when: LeDatabasesAddedAnnouncement
+				send: #onDatabaseAdded:
+				to: self.
+			self databases do: [ :each | self registerMonitorEventsFor: each ] ]
+]
+
+{ #category : #private }
+LeWorldStatusDropdown >> registerMonitorEventsFor: aDatabase [
+	aDatabase monitor
+		ifNotNil: [ :monitor | 
+			monitor weak
+				when: LeStoreMonitorAnnouncement
+				send: #onDatabaseMonitorUpdate
+				to: self ]
 ]
 
 { #category : #updating }
@@ -240,10 +331,12 @@ LeWorldStatusDropdown >> requestUpdate [
 
 { #category : #'building widgets' }
 LeWorldStatusDropdown >> reusedDropdownContent [
-	| dropdown |
-
-	dropdown := self dropdownContent.
-	^ dropdown removeFromParent
+	currentDropdownContent
+		ifNotNil: [ :content | 
+			content
+				removeChildNamed: #footer;
+				addChild: self newFooter as: #footer ].
+	^ self dropdownContent removeFromParent
 ]
 
 { #category : #private }
