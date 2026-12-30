@@ -57,6 +57,7 @@ LeWorldStatusDropdown >> gtAddKnowledgeBaseFor: anAction [
 		priority: 1;
 		icon: BrGlamorousVectorIcons add;
 		label: 'Add knowledge base';
+		withDropdownIndicator;
 		tooltip: 'Add a Lepiter knowledge base from a folder';
 		content: [ :aButton | self newKnowledgeBaseSelectorFor: aButton ]
 ]
