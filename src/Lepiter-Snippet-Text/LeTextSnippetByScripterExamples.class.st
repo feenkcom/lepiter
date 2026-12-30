@@ -181,6 +181,56 @@ LeTextSnippetByScripterExamples >> changeTextSnippetText [
 	^ aScripter
 ]
 
+{ #category : #examples }
+LeTextSnippetByScripterExamples >> clickAfterLinkPreviewMovesCursorToClickedCharacter [
+	<gtExample>
+	<return: #BlScripter>
+	| aScripter aSource aCharacterOffset |
+	aSource := 'and [name](https://very-long-domain-name.org) something else. '.
+	aCharacterOffset := (aSource indexOf: $g startingAt: (aSource indexOf: $))) - 1.
+	aScripter := self
+			scripterWithModel: [ | aPage |
+				aPage := LeUIExamples new database pageBuilder
+						title: 'Click after a link preview';
+						add.
+				aPage snippetBuilder
+					string: aSource;
+					add.
+				aPage ]
+			element: [ :aPage | LePageToolContentTreeElement new pageViewModel: aPage asContentUIModel ].
+
+	aScripter
+		substep: 'Click on ''g'' in ''something'', after the link preview'
+		do: [ :aStep | 
+			aStep
+				doStep: [ :s | 
+					s
+						label: 'Click on ''g''';
+						block: [ :anEditor | 
+							| aParagraph aRectangle aPoint |
+							aParagraph := (anEditor
+									allChildrenBreadthFirstSelect: [ :each | each class = BrTextEditorParagraphElement ])
+									first.
+							aRectangle := aParagraph cursorRectangleForCharacter: aCharacterOffset.
+							aPoint := aParagraph
+									localPointToGlobal: aRectangle center + aParagraph padding topLeft + (1 @ 0).
+							BlSpace
+								simulateEvents: {BlMouseDownEvent primary position: aPoint.
+										BlMouseUpEvent primary position: aPoint}
+								on: anEditor ];
+						// GtSourceCoderEditorInnerId ].
+
+			aStep
+				checkStep: [ :s | 
+					s
+						label: 'The cursor is before ''g'' in the source';
+						value: [ :anEditor | anEditor cursors first position ]
+							equals: aCharacterOffset;
+						// GtSourceCoderEditorInnerId ] ].
+
+	^ aScripter
+]
+
 { #category : #'examples - support' }
 LeTextSnippetByScripterExamples >> clickOnTextSnippetAt: anIndex step: aStep [
 	<gtExample>
