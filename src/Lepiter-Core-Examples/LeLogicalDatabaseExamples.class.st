@@ -375,6 +375,17 @@ LeLogicalDatabaseExamples >> databasesDoWithPrimaryAndWorkspaceDB [
 	^ database
 ]
 
+{ #category : #'examples - accessing' }
+LeLogicalDatabaseExamples >> emptyLogicalDatabase [
+	<gtExample>
+	<return: #LeLogicalDatabase>
+	| logical |
+	logical := LeLogicalDatabase new.
+	self assert: logical databases isEmpty.
+	logical databasesToDisplayDo: [ :each | self fail ].
+	^ logical
+]
+
 { #category : #'examples - database' }
 LeLogicalDatabaseExamples >> logicalDatabaseWithPrimaryAndWorkspaceDBS [
 	"Answer a logical database with primary and workspace DBs, and:

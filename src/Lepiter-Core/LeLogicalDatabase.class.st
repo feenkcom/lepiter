@@ -322,11 +322,10 @@ LeLogicalDatabase >> databasesDo: aBlock [
 	2. workspaceDB (if different from primaryDB)
 	3. registeredDBs (in the order added)"
 
-	aBlock cull: primaryDB.
-	playgroundDB == primaryDB ifFalse:
-		[ aBlock cull: playgroundDB ].
-	registeredDBs do: [ :db |
-		aBlock cull: db ].
+	primaryDB ifNotNil: [ aBlock cull: primaryDB ].
+	(playgroundDB notNil and: [ playgroundDB ~~ primaryDB ])
+		ifTrue: [ aBlock cull: playgroundDB ].
+	registeredDBs do: [ :db | aBlock cull: db ]
 ]
 
 { #category : #'api - accessing' }

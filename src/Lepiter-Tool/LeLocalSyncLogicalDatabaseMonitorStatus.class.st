@@ -40,6 +40,11 @@ LeLocalSyncLogicalDatabaseMonitorStatus >> initialize [
 ]
 
 { #category : #testing }
+LeLocalSyncLogicalDatabaseMonitorStatus >> isEmptyStatus [
+	^ self databaseStatuses isEmpty
+]
+
+{ #category : #testing }
 LeLocalSyncLogicalDatabaseMonitorStatus >> isErrorStatus [
 	^ self databaseStatuses anySatisfy: [ :aMonitorStatus |
 		aMonitorStatus isErrorStatus ]
