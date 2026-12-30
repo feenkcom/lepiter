@@ -36,6 +36,11 @@ LeLocalSyncStatus >> hasPendingChanges [
 ]
 
 { #category : #testing }
+LeLocalSyncStatus >> isEmptyStatus [
+	^ false
+]
+
+{ #category : #testing }
 LeLocalSyncStatus >> isErrorStatus [
 	^ false
 ]
