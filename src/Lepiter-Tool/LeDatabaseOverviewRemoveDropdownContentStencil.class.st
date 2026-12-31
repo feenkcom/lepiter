@@ -1,5 +1,5 @@
 Class {
-	#name : #LeHomeRemoveDatabaseDropdownContentStencil,
+	#name : #LeDatabaseOverviewRemoveDropdownContentStencil,
 	#superclass : #BrStencil,
 	#instVars : [
 		'anchor',
@@ -11,28 +11,49 @@ Class {
 	#category : #'Lepiter-Tool-Stencils'
 }
 
+{ #category : #'instance creation' }
+LeDatabaseOverviewRemoveDropdownContentStencil class >> newButtonFor: aDatabaseElement [
+	| removeButton |
+	removeButton := BrButton new.
+	removeButton
+		aptitude: BrGlamorousButtonWithIconAptitude
+				+ (BrGlamorousWithExplicitDropdownAptitude
+						handle: [ BrButton new
+								icon: BrGlamorousVectorIcons empty;
+								aptitude: BrGlamorousButtonRectangularAptitude + BrGlamorousButtonIconAptitude ]
+						content: (self new
+								databaseElement: aDatabaseElement;
+								anchor: removeButton));
+		id: #'remove-knowledge-base';
+		beSmallSize;
+		margin: (BlInsets left: 3);
+		label: 'Remove knowledge base';
+		icon: BrGlamorousVectorIcons remove.
+	^ removeButton
+]
+
 { #category : #accessing }
-LeHomeRemoveDatabaseDropdownContentStencil >> action [
+LeDatabaseOverviewRemoveDropdownContentStencil >> action [
 	^ action
 ]
 
 { #category : #accessing }
-LeHomeRemoveDatabaseDropdownContentStencil >> action: anObject [
+LeDatabaseOverviewRemoveDropdownContentStencil >> action: anObject [
 	action := anObject
 ]
 
 { #category : #accessing }
-LeHomeRemoveDatabaseDropdownContentStencil >> anchor [
+LeDatabaseOverviewRemoveDropdownContentStencil >> anchor [
 	^ anchor
 ]
 
 { #category : #accessing }
-LeHomeRemoveDatabaseDropdownContentStencil >> anchor: anObject [
+LeDatabaseOverviewRemoveDropdownContentStencil >> anchor: anObject [
 	anchor := anObject
 ]
 
 { #category : #'api - instantiation' }
-LeHomeRemoveDatabaseDropdownContentStencil >> create [
+LeDatabaseOverviewRemoveDropdownContentStencil >> create [
 	^ BrVerticalPane new
 		hFitContent;
 		alignCenterLeft;
@@ -42,78 +63,78 @@ LeHomeRemoveDatabaseDropdownContentStencil >> create [
 ]
 
 { #category : #'private - accessing' }
-LeHomeRemoveDatabaseDropdownContentStencil >> database [
+LeDatabaseOverviewRemoveDropdownContentStencil >> database [
 	^ self databaseElement 
 		ifNotNil: [ :anElement | anElement database ] 
 		ifNil: [ LeDatabase null ]
 ]
 
 { #category : #accessing }
-LeHomeRemoveDatabaseDropdownContentStencil >> databaseElement [
+LeDatabaseOverviewRemoveDropdownContentStencil >> databaseElement [
 	^ databaseElement
 ]
 
 { #category : #accessing }
-LeHomeRemoveDatabaseDropdownContentStencil >> databaseElement: anElement [
+LeDatabaseOverviewRemoveDropdownContentStencil >> databaseElement: anElement [
 	databaseElement := anElement
 ]
 
 { #category : #'private - accessing' }
-LeHomeRemoveDatabaseDropdownContentStencil >> databaseName [
+LeDatabaseOverviewRemoveDropdownContentStencil >> databaseName [
 	^ self databaseElement databaseName
 ]
 
 { #category : #'private - actions' }
-LeHomeRemoveDatabaseDropdownContentStencil >> hideDropdown [
+LeDatabaseOverviewRemoveDropdownContentStencil >> hideDropdown [
 	self anchor ifNotNil: [ :theAnchor | 
 		theAnchor dispatchEvent: (BrDropdownHideWish new anchor: theAnchor) ]
 ]
 
 { #category : #accessing }
-LeHomeRemoveDatabaseDropdownContentStencil >> icon [
+LeDatabaseOverviewRemoveDropdownContentStencil >> icon [
 	^ icon
 ]
 
 { #category : #accessing }
-LeHomeRemoveDatabaseDropdownContentStencil >> icon: anObject [
+LeDatabaseOverviewRemoveDropdownContentStencil >> icon: anObject [
 	icon := anObject
 ]
 
 { #category : #initialization }
-LeHomeRemoveDatabaseDropdownContentStencil >> initialize [
+LeDatabaseOverviewRemoveDropdownContentStencil >> initialize [
 	super initialize.
 	action := [ :aConfirmationButton | self removeDatabase ].
 	icon := BrGlamorousVectorIcons remove.
-	label := 'Remove Database'.
+	label := 'Remove knowledge base'
 ]
 
 { #category : #accessing }
-LeHomeRemoveDatabaseDropdownContentStencil >> label [
+LeDatabaseOverviewRemoveDropdownContentStencil >> label [
 	^ label
 ]
 
 { #category : #accessing }
-LeHomeRemoveDatabaseDropdownContentStencil >> label: anObject [
+LeDatabaseOverviewRemoveDropdownContentStencil >> label: anObject [
 	label := anObject
 ]
 
 { #category : #'private - accessing' }
-LeHomeRemoveDatabaseDropdownContentStencil >> localStoreRootDirectory [
+LeDatabaseOverviewRemoveDropdownContentStencil >> localStoreRootDirectory [
 	^ self database isDatabase 
 		ifTrue: [ self database localStoreRootDirectory ]
 		ifFalse: [ nil ]
 ]
 
 { #category : #'private - instance creation' }
-LeHomeRemoveDatabaseDropdownContentStencil >> newConfirmationButton [
+LeDatabaseOverviewRemoveDropdownContentStencil >> newConfirmationButton [
 	^ BrButton new
+		id: #'confirm-remove-knowledge-base';
 		icon: self icon;
 		beSmallSize;
 		requestFocus;
-		aptitude: BrGlamorousButtonWithIconAptitude new;
+		aptitude: BrGlamorousButtonWithIconAndLabelAptitude new;
 		label: self label;
-		margin:
-			(BlInsets
+		margin: (BlInsets
 				top: 0
 				left: 10
 				bottom: 10
@@ -124,14 +145,14 @@ LeHomeRemoveDatabaseDropdownContentStencil >> newConfirmationButton [
 ]
 
 { #category : #'private - instance creation' }
-LeHomeRemoveDatabaseDropdownContentStencil >> newDescriptionElement [
+LeDatabaseOverviewRemoveDropdownContentStencil >> newDescriptionElement [
 	^ self localStoreRootDirectory
 		ifNil: [ self newNoStorageDescriptionElement ]
 		ifNotNil: [ self newStorageDescriptionElement ]
 ]
 
 { #category : #'private - instance creation' }
-LeHomeRemoveDatabaseDropdownContentStencil >> newNoStorageDescriptionElement [
+LeDatabaseOverviewRemoveDropdownContentStencil >> newNoStorageDescriptionElement [
 	| aDescription aFile |
 	aDescription := 'Remove database <1s>?' expandMacrosWith: self databaseName.
 	aFile := self localStoreRootDirectory.
@@ -142,9 +163,10 @@ LeHomeRemoveDatabaseDropdownContentStencil >> newNoStorageDescriptionElement [
 ]
 
 { #category : #'private - instance creation' }
-LeHomeRemoveDatabaseDropdownContentStencil >> newStorageDescriptionElement [
+LeDatabaseOverviewRemoveDropdownContentStencil >> newStorageDescriptionElement [
 	| aQuestion aPageCount anExplanation |
-	aQuestion := 'Remove database <1s>?' expandMacrosWith: self databaseName.
+	aQuestion := 'Remove <1s> from your knowledge bases?'
+			expandMacrosWith: self databaseName.
 	aPageCount := self database pageCount.
 	anExplanation := aPageCount isZero
 			ifTrue: [ 'The database is empty.' ]
@@ -162,10 +184,10 @@ LeHomeRemoveDatabaseDropdownContentStencil >> newStorageDescriptionElement [
 				aptitude: (BrGlamorousLabelAptitude new
 						glamorousRegularFont;
 						foreground: BlTheme default label metadataTextForeground);
-				text: anExplanation)
+				text: anExplanation , ' Files will stay on disk.')
 ]
 
 { #category : #'private - actions' }
-LeHomeRemoveDatabaseDropdownContentStencil >> removeDatabase [
+LeDatabaseOverviewRemoveDropdownContentStencil >> removeDatabase [
 	self databaseElement ifNotNil: [ :anElement | anElement removeDatabase ]
 ]

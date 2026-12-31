@@ -14,7 +14,7 @@ LeLepiterToolStencil >> asPreviewElement [
 
 { #category : #'api - instantiation' }
 LeLepiterToolStencil >> create [
-	^ LeHomeDatabasesElement new 
+	^ LeDatabaseOverviewElement new 
 		databaseViewModel: self currentKnowledgeBase asContentUIModel;
 		padding: (BlInsets all: 20);
 		background: BlTheme default default backdropBackground

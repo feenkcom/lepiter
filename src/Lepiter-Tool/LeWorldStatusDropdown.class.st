@@ -195,30 +195,8 @@ LeWorldStatusDropdown >> newFooter [
 
 { #category : #'building widgets' }
 LeWorldStatusDropdown >> newKnowledgeBaseSelectorFor: aButton [
-	| item selector |
-	item := LeHomeAddDatabaseItem new database: leWorldElement database.
-	selector := BrFileSelector new
-			folder: item dialogInitialFolder;
-			fileFilterBlock: [ :entry | entry isDirectory ];
-			buttonLabel: 'Add knowledge base';
-			buttonId: #'lepiter-confirm-add-knowledge-base';
-			okAction: [ :directory | 
-				directory isDirectory
-					ifTrue: [ item addDatabaseFrom: directory gtWithClosestFileLocatorParent.
-						aButton dispatchEvent: (BrDropdownHideWish new anchor: aButton) ] ];
-			yourself.
-	^ BrVerticalPane new
-		exact: 464 @ 400;
-		cellSpacing: 5;
-		padding: (BlInsets all: 10);
-		addChild: (BrLabel new
-					aptitude: BrGlamorousMetadataLabelAptitude new;
-					margin: (BlInsets top: 0 left: 5 bottom: 5 right: 0);
-					text: 'Select the directory')
-			as: #header;
-		addChild: selector;
-		addAptitude: BrGlamorousPopoverResizableAptitude new;
-		yourself
+	^ (LeDatabaseOverviewAddItem new database: leWorldElement database)
+		newKnowledgeBaseSelectorFor: aButton
 ]
 
 { #category : #'building widgets' }

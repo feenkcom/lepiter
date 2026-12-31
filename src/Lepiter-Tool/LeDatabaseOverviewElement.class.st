@@ -1,5 +1,5 @@
 Class {
-	#name : #LeHomeDatabasesElement,
+	#name : #LeDatabaseOverviewElement,
 	#superclass : #LeHomeBasicElement,
 	#instVars : [
 		'listElement'
@@ -8,12 +8,12 @@ Class {
 }
 
 { #category : #initialization }
-LeHomeDatabasesElement >> defaultLayout [
+LeDatabaseOverviewElement >> defaultLayout [
 	^ BlFrameLayout new
 ]
 
 { #category : #initialization }
-LeHomeDatabasesElement >> initialize [
+LeDatabaseOverviewElement >> initialize [
 	super initialize.
 	self initializeListElement.
 	
@@ -24,45 +24,37 @@ LeHomeDatabasesElement >> initialize [
 ]
 
 { #category : #initialization }
-LeHomeDatabasesElement >> initializeListElement [
-	listElement := BrSimpleList new
-		matchParent;
-		itemType: [ :aFactory :aDatabaseUIHolder :anIndex |
-			aDatabaseUIHolder content class ];
-		itemStencil: [ :aDatabaseClass :aListWidget |
-			aDatabaseClass asHomeDatabaseElementInstance
-				hMatchParent;
-				vFitContent ];
-		itemDataBinder: [ :aDatabaseElement :aDatabaseUIModel :anIndex | 
-			aDatabaseElement contentUIModel: aDatabaseUIModel ]
+LeDatabaseOverviewElement >> initializeListElement [
+	listElement := BrFlowList new
+			stencil: [ :aModel | aModel asHomeDatabaseElement ]
 ]
 
 { #category : #'private - accessing' }
-LeHomeDatabasesElement >> listElement [
-	<return: #BrSimpleList>
+LeDatabaseOverviewElement >> listElement [
+	<return: #BrFlowList>
 	^ listElement
 ]
 
 { #category : #'private - hooks' }
-LeHomeDatabasesElement >> onContentUIModelChanged [
+LeDatabaseOverviewElement >> onContentUIModelChanged [
 	super onContentUIModelChanged.
 	self updateElement.
 ]
 
 { #category : #'private - announcement handling' }
-LeHomeDatabasesElement >> onDatabaseAdded: anAnnouncement [
+LeDatabaseOverviewElement >> onDatabaseAdded: anAnnouncement [
 	self enqueueTask: (BlTaskAction new action: [ 
 		self updateElement ]).
 ]
 
 { #category : #'private - announcement handling' }
-LeHomeDatabasesElement >> onDatatabaseRemoved: anAnnouncement [
+LeDatabaseOverviewElement >> onDatatabaseRemoved: anAnnouncement [
 	self enqueueTask: (BlTaskAction new action: [ 
 		self updateElement ]).
 ]
 
 { #category : #'private - subscriptions' }
-LeHomeDatabasesElement >> subscribeToContent [
+LeDatabaseOverviewElement >> subscribeToContent [
 	super subscribeToContent.
 
 	self database weak 
@@ -75,21 +67,21 @@ LeHomeDatabasesElement >> subscribeToContent [
 ]
 
 { #category : #'private - subscriptions' }
-LeHomeDatabasesElement >> unsubscribeFromContent [
+LeDatabaseOverviewElement >> unsubscribeFromContent [
 	super unsubscribeFromContent.
 
 	self database unsubscribe: self
 ]
 
 { #category : #'private - updating' }
-LeHomeDatabasesElement >> updateElement [
+LeDatabaseOverviewElement >> updateElement [
 	| anArray |
 
 	anArray := Array streamContents: [ :aStream | 
 		self database databasesToDisplayDo: [ :aDatabase | 
 			aStream nextPut: aDatabase ].
 		self database isLogicalDatabase ifTrue: [ 
-			aStream nextPut: (LeHomeAddDatabaseItem new database: self database) ] ].
+			aStream nextPut: (LeDatabaseOverviewAddItem new database: self database) ] ].
 
 	self listElement items: (anArray collect: [ :eachItem | eachItem asContentUIModel ])
 ]

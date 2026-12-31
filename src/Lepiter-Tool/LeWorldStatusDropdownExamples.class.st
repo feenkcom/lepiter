@@ -11,7 +11,7 @@ LeWorldStatusDropdownExamples >> addKnowledgeBaseFromFolder [
 	| fixture logical item folder |
 	fixture := LeInMemoryDatabaseExamples new.
 	logical := LeLogicalDatabase primaryDB: (fixture emptyDatabaseNamed: 'Primary').
-	[ item := LeHomeAddDatabaseItem new database: logical.
+	[ item := LeDatabaseOverviewAddItem new database: logical.
 	self assert: item dialogInitialFolder equals: fixture storeRootDirectory.
 	folder := (item dialogInitialFolder / 'Notes') ensureCreateDirectory.
 	item addDatabaseFrom: folder.
