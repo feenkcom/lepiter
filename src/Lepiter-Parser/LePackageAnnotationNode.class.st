@@ -31,11 +31,11 @@ LePackageAnnotationNode >> hasContextMenuModel [
 LePackageAnnotationNode >> imageObject [
 	^ self nameNode
 		ifNotNil: [ :nameNode | 
-			| imageObject |
-			imageObject := nameNode imageObject.
-			self tagNode
-				ifNil: [ imageObject ]
-				ifNotNil: [ :tagNode | tagNode imageObjectOn: imageObject ] ]
+			nameNode imageObject
+				ifNotNil: [ :package | 
+					self tagNode
+						ifNil: [ package ]
+						ifNotNil: [ :tagNode | tagNode imageObjectOn: package ] ] ]
 ]
 
 { #category : #accessing }

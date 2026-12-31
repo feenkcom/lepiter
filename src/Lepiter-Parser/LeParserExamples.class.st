@@ -670,6 +670,19 @@ LeParserExamples >> packageTagAnnotation [
 	^ aNode
 ]
 
+{ #category : #'examples - annotations' }
+LeParserExamples >> packageTagAnnotationOfMissingPackage [
+	<gtExample>
+	<return: #LePackageAnnotationNode>
+	| annotation |
+	(self parse: '{{gtPackage:GToolkit-NoSuchPackage|tag=Examples}}')
+		allNodesDo: [ :each | (each isKindOf: LePackageAnnotationNode) ifTrue: [ annotation := each ] ].
+	self assert: annotation tag notNil.
+	self assert: annotation imageObject isNil.
+	self assert: annotation isDefined not.
+	^ annotation
+]
+
 { #category : #'examples - support' }
 LeParserExamples >> parse: aString [
 	<gtExample>
